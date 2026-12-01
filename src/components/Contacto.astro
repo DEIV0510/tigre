@@ -1,0 +1,195 @@
+---
+import Icono from './Icono.astro';
+import { NEGOCIO, REDES, MAPS, wa } from '../data/negocio';
+---
+<section class="seccion contacto" id="contacto" aria-labelledby="contacto-titulo">
+  <div class="contenedor contacto__in">
+    <div class="contacto__datos">
+      <p class="rotulo" data-revelar><b>04</b> Visítanos</p>
+      <h2 class="display contacto__titulo" id="contacto-titulo" data-revelar>
+        <span class="sr">Dirección: </span><span class="nw">Cra. 39</span> <span class="nw">#39-90</span>
+      </h2>
+      <p class="contacto__barrio" data-revelar>Barrio {NEGOCIO.barrio} · {NEGOCIO.ciudad}, {NEGOCIO.departamento}</p>
+      <span class="trazo" data-revelar></span>
+
+      <dl class="ficha" data-revelar>
+        <div>
+          <dt><Icono nombre="reloj" /> Horario</dt>
+          <dd>
+            {NEGOCIO.horario.map((h) => <span class="ficha__fila"><span>{h.dias}</span><span>{h.horas}</span></span>)}
+          </dd>
+        </div>
+        <div>
+          <dt><Icono nombre="whatsapp" /> WhatsApp</dt>
+          <dd><a class="ficha__enlace" href={wa('general')} target="_blank" rel="noopener noreferrer">{NEGOCIO.whatsappVisible}</a></dd>
+        </div>
+        <div>
+          <dt><Icono nombre="instagram" /> Redes</dt>
+          <dd class="ficha__redes">
+            {REDES.map((r) => <a class="ficha__enlace" href={r.url} target="_blank" rel="noopener noreferrer">{r.nombre} <span>{r.usuario}</span></a>)}
+          </dd>
+        </div>
+      </dl>
+
+      <div class="contacto__acciones" data-revelar>
+        <a class="boton" href={MAPS.comoLlegar} target="_blank" rel="noopener noreferrer">Cómo llegar <Icono nombre="flecha-diag" /></a>
+        <a class="boton boton--linea" href={wa('general')} target="_blank" rel="noopener noreferrer"><Icono nombre="whatsapp" /> Escribir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="mapa" data-mapa data-src={MAPS.embed} data-revelar>
+      <div class="mapa__fachada" data-mapa-fachada>
+        <span class="mapa__eje mapa__eje--h" aria-hidden="true"></span>
+        <span class="mapa__eje mapa__eje--v" aria-hidden="true"></span>
+        <span class="mapa__pin" aria-hidden="true"><Icono nombre="pin" /></span>
+        <p class="mapa__coord" aria-hidden="true">{NEGOCIO.geo.lat.toFixed(4)}° N<br />{Math.abs(NEGOCIO.geo.lng).toFixed(4)}° O</p>
+        <div class="mapa__acciones">
+          <button class="boton boton--sm" type="button" data-mapa-cargar>Ver mapa aquí</button>
+          <a class="enlace" href={MAPS.ficha} target="_blank" rel="noopener noreferrer">Abrir en Google Maps <Icono nombre="flecha-diag" /></a>
+        </div>
+        <p class="mapa__aviso">El mapa se carga desde Google solo si lo pides.</p>
+      </div>
+      <span class="marcas" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contacto__in {
+    display: grid;
+    gap: clamp(3rem, 6vw, 5rem);
+  }
+  .contacto__datos { display: grid; gap: 1.5rem; justify-items: start; align-content: start; }
+  .contacto__titulo { font-size: clamp(3.4rem, 8vw, 7.5rem); line-height: 0.86; }
+  .nw { display: block; white-space: nowrap; }
+  .contacto__barrio {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--texto-2);
+  }
+
+  .ficha {
+    width: 100%;
+    max-width: 34rem;
+    margin-top: 0.75rem;
+    border-top: 1px solid var(--linea);
+  }
+  .ficha > div {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--linea);
+  }
+  .ficha dt {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    align-self: start;
+    padding-top: 0.15rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--texto-3);
+  }
+  .ficha dt :global(svg) { width: 1rem; height: 1rem; color: var(--amarillo); }
+  .ficha dd { display: grid; gap: 0.3rem; }
+  .ficha__fila { display: flex; justify-content: space-between; gap: 1rem; }
+  .ficha__fila span:first-child { color: var(--texto-2); font-weight: 300; }
+  .ficha__redes { display: grid; gap: 0.3rem; }
+  .ficha__enlace {
+    justify-self: start;
+    background: linear-gradient(var(--amarillo), var(--amarillo)) left bottom / 0 1px no-repeat;
+    transition: background-size 0.45s var(--ease), color 0.3s;
+  }
+  .ficha__enlace span { color: var(--texto-3); margin-left: 0.35rem; }
+  .ficha__enlace:hover { background-size: 100% 1px; color: var(--amarillo); }
+
+  .contacto__acciones { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 0.75rem; }
+
+  /* ---------- Mapa (fachada: no se conecta con Google hasta que se pide) ---------- */
+  .mapa { position: relative; align-self: stretch; min-height: 26rem; }
+  .mapa__fachada,
+  .mapa :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .mapa__fachada {
+    display: grid;
+    place-items: center;
+    background:
+      linear-gradient(rgba(246, 244, 239, 0.04) 1px, transparent 1px) 0 0 / 2.5rem 2.5rem,
+      linear-gradient(90deg, rgba(246, 244, 239, 0.04) 1px, transparent 1px) 0 0 / 2.5rem 2.5rem,
+      var(--carbon);
+    border: 1px solid var(--linea);
+    overflow: hidden;
+  }
+  .mapa__eje { position: absolute; background: var(--linea-2); }
+  .mapa__eje--h { left: 0; right: 0; top: 50%; height: 1px; }
+  .mapa__eje--v { top: 0; bottom: 0; left: 50%; width: 1px; }
+  .mapa__pin {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 2.75rem;
+    height: 2.75rem;
+    transform: translate(-50%, -88%);
+    color: var(--amarillo);
+  }
+  .mapa__pin :global(svg) { width: 100%; height: 100%; stroke-width: 1.3; }
+  .mapa__pin::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -0.55rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-left: -0.25rem;
+    background: var(--amarillo);
+    transform: rotate(45deg);
+  }
+  .mapa__coord {
+    position: absolute;
+    top: 1.25rem;
+    left: 1.25rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    line-height: 1.7;
+    color: var(--texto-3);
+  }
+  .mapa__acciones {
+    position: absolute;
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: 2.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .mapa__aviso {
+    position: absolute;
+    left: 1.25rem;
+    bottom: 1rem;
+    font-size: 0.7rem;
+    color: var(--texto-3);
+  }
+  .mapa :global(iframe) { filter: grayscale(0.85) invert(0.9) hue-rotate(180deg) contrast(0.9); background: var(--carbon); }
+
+  @media (min-width: 1024px) {
+    .contacto__in { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
+    .mapa { min-height: 34rem; }
+  }
+  @media (max-width: 639px) {
+    .ficha > div { grid-template-columns: 1fr; gap: 0.5rem; }
+    .contacto__acciones { display: grid; width: 100%; }
+    .mapa { min-height: 24rem; }
+  }
+</style>

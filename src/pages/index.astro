@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Intro from '../components/Intro.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Hero from '../components/Hero.astro';
+import Banda from '../components/Banda.astro';
+import Servicios from '../components/Servicios.astro';
+import Experiencia from '../components/Experiencia.astro';
+import Supply from '../components/Supply.astro';
+import Contacto from '../components/Contacto.astro';
+import Pie from '../components/Pie.astro';
+
+const titulo = 'Tigre Tattoo Supply · Tatuajes, piercings e insumos para tatuadores en Cali';
+const descripcion =
+  'Estudio de tatuajes y piercings y tienda de insumos para tatuadores en Cali: joyería para piercing, gorras, camisas y accesorios. Cra. 39 #39-90, Antonio Nariño. Escríbenos por WhatsApp.';
+---
+<Base titulo={titulo} descripcion={descripcion}>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <Intro />
+  <div class="progreso" aria-hidden="true"></div>
+  <Cabecera />
+  <main id="contenido" tabindex="-1">
+    <Hero />
+    <Banda />
+    <Servicios />
+    <Experiencia />
+    <Supply />
+    <Contacto />
+  </main>
+  <Pie />
+</Base>
+
+<script>
+  import '../scripts/main.ts';
+</script>

@@ -1,0 +1,251 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/marca/logo-tigre.webp';
+import Icono from './Icono.astro';
+import { NAV, REDES, NEGOCIO, wa } from '../data/negocio';
+---
+<header class="cabecera" data-cabecera>
+  <div class="cabecera__in contenedor">
+    <a class="marca" href="#inicio" aria-label="Tigre Tattoo Supply — ir al inicio">
+      <Image src={logo} widths={[48, 96, 144]} sizes="48px" width={48} height={48} alt="" class="marca__logo" loading="eager" />
+      <span class="marca__txt" aria-hidden="true">Tigre<small>Tattoo Supply</small></span>
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+      <ul>
+        {NAV.map((n) => <li><a href={n.href} data-nav>{n.texto}</a></li>)}
+      </ul>
+    </nav>
+
+    <a class="boton boton--sm cabecera__cta" href={wa('general')} target="_blank" rel="noopener noreferrer">
+      <Icono nombre="whatsapp" />
+      <span>Consultar por WhatsApp</span>
+    </a>
+
+    <button class="hamburguesa" type="button" aria-expanded="false" aria-controls="menu-movil" data-hamburguesa>
+      <span class="sr" data-hamburguesa-txt>Abrir menú</span>
+      <i></i><i></i>
+    </button>
+  </div>
+</header>
+
+<div class="menu-movil" id="menu-movil" data-menu hidden>
+  <nav aria-label="Menú móvil">
+    <ol class="menu-movil__lista">
+      {NAV.map((n, i) => (
+        <li>
+          <a href={n.href} data-menu-enlace><span class="menu-movil__num">{String(i + 1).padStart(2, '0')}</span><span class="display">{n.texto}</span></a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+  <div class="menu-movil__pie">
+    <a class="boton" href={wa('general')} target="_blank" rel="noopener noreferrer"><Icono nombre="whatsapp" /> Consultar por WhatsApp</a>
+    <div class="menu-movil__redes">
+      {REDES.map((r) => (
+        <a href={r.url} target="_blank" rel="noopener noreferrer"><Icono nombre={r.id} />{r.nombre}</a>
+      ))}
+    </div>
+    <p class="menu-movil__dir">{NEGOCIO.direccion} · {NEGOCIO.barrio}, {NEGOCIO.ciudad}</p>
+  </div>
+</div>
+
+<style>
+  .cabecera {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 100;
+    height: var(--cab);
+    transition: background-color 0.5s var(--ease), border-color 0.5s var(--ease), height 0.5s var(--ease), transform 0.6s var(--ease);
+    border-bottom: 1px solid transparent;
+  }
+  :global(.cabecera.con-fondo) {
+    background: rgba(10, 10, 10, 0.88);
+    border-bottom-color: var(--linea);
+    -webkit-backdrop-filter: blur(12px) saturate(1.1);
+    backdrop-filter: blur(12px) saturate(1.1);
+  }
+  @media (min-width: 1100px) {
+    :global(.cabecera.con-fondo) { height: 4.25rem; }
+  }
+  .cabecera__in {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .marca {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-right: auto;
+  }
+  .marca :global(.marca__logo) {
+    width: 3rem;
+    height: 3rem;
+    transition: transform 0.6s var(--ease);
+  }
+  :global(.cabecera.con-fondo) .marca :global(.marca__logo) { transform: scale(0.88); }
+  .marca__txt {
+    display: grid;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: 1.3rem;
+    line-height: 0.9;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .marca__txt small {
+    font-family: var(--f-texto);
+    font-weight: 500;
+    font-size: 0.56rem;
+    letter-spacing: 0.3em;
+    color: var(--texto-2);
+    margin-top: 0.3rem;
+  }
+
+  .nav ul {
+    display: flex;
+    gap: clamp(1.1rem, 2vw, 2.1rem);
+  }
+  .nav a {
+    position: relative;
+    display: block;
+    padding-block: 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--texto-2);
+    transition: color 0.3s;
+  }
+  .nav a::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0.1rem;
+    height: 1px;
+    background: var(--amarillo);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.45s var(--ease);
+  }
+  .nav a:hover,
+  .nav a[aria-current='true'] { color: var(--blanco); }
+  .nav a:hover::after,
+  .nav a[aria-current='true']::after { transform: scaleX(1); transform-origin: left; }
+
+  .hamburguesa {
+    position: relative;
+    display: none;
+    width: 2.9rem;
+    height: 2.9rem;
+    border: 1px solid var(--linea-2);
+    z-index: 2;
+  }
+  .hamburguesa i {
+    position: absolute;
+    left: 0.8rem;
+    right: 0.8rem;
+    height: 1.5px;
+    background: var(--blanco);
+    transition: transform 0.45s var(--ease), top 0.45s var(--ease), background-color 0.3s;
+  }
+  .hamburguesa i:first-of-type { top: calc(50% - 4px); }
+  .hamburguesa i:last-of-type { top: calc(50% + 3px); right: 1.25rem; }
+  .hamburguesa[aria-expanded='true'] i { top: 50%; right: 0.8rem; background: var(--amarillo); }
+  .hamburguesa[aria-expanded='true'] i:first-of-type { transform: rotate(45deg); }
+  .hamburguesa[aria-expanded='true'] i:last-of-type { transform: rotate(-45deg); }
+
+  @media (max-width: 1099px) {
+    .nav { display: none; }
+    .hamburguesa { display: block; }
+    .cabecera__in { gap: 0.75rem; }
+  }
+  @media (max-width: 639px) {
+    .cabecera__cta { display: none; }
+    .marca :global(.marca__logo) { width: 2.6rem; height: 2.6rem; }
+    .marca__txt { font-size: 1.15rem; }
+  }
+  @media (min-width: 640px) and (max-width: 1279px) {
+    .cabecera__cta span { display: none; }
+    .cabecera__cta::after { content: 'WhatsApp'; }
+  }
+
+  /* ---------- Menú móvil ---------- */
+  .menu-movil {
+    position: fixed;
+    inset: 0;
+    z-index: 95;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: calc(var(--cab) + 2rem) var(--pad) 2rem;
+    background: var(--negro);
+    overflow-y: auto;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.6s var(--ease-io), visibility 0s 0.6s;
+    visibility: hidden;
+  }
+  :global(.menu-movil.abierto) {
+    clip-path: inset(0 0 0 0);
+    visibility: visible;
+    transition: clip-path 0.6s var(--ease-io);
+  }
+  .menu-movil__lista { display: grid; }
+  .menu-movil__lista li { border-bottom: 1px solid var(--linea); }
+  .menu-movil__lista a {
+    display: flex;
+    align-items: baseline;
+    gap: 1.1rem;
+    padding-block: 0.85rem;
+  }
+  .menu-movil__lista .display {
+    font-size: clamp(2.4rem, 11vw, 4rem);
+    transition: color 0.3s, transform 0.5s var(--ease);
+  }
+  .menu-movil__lista a:hover .display,
+  .menu-movil__lista a:focus-visible .display { color: var(--amarillo); transform: translateX(0.4rem); }
+  .menu-movil__num {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: var(--amarillo);
+  }
+  .menu-movil__lista li {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition: opacity 0.5s var(--ease), transform 0.7s var(--ease);
+  }
+  :global(.menu-movil.abierto) .menu-movil__lista li { opacity: 1; transform: none; }
+  :global(.menu-movil.abierto) .menu-movil__lista li:nth-child(1) { transition-delay: 0.12s; }
+  :global(.menu-movil.abierto) .menu-movil__lista li:nth-child(2) { transition-delay: 0.16s; }
+  :global(.menu-movil.abierto) .menu-movil__lista li:nth-child(3) { transition-delay: 0.2s; }
+  :global(.menu-movil.abierto) .menu-movil__lista li:nth-child(4) { transition-delay: 0.24s; }
+  :global(.menu-movil.abierto) .menu-movil__lista li:nth-child(5) { transition-delay: 0.28s; }
+  :global(.menu-movil.abierto) .menu-movil__lista li:nth-child(6) { transition-delay: 0.32s; }
+
+  .menu-movil__pie { display: grid; gap: 1.4rem; }
+  .menu-movil__pie .boton { width: 100%; }
+  .menu-movil__redes { display: flex; gap: 1.5rem; }
+  .menu-movil__redes a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--texto-2);
+  }
+  .menu-movil__redes :global(svg) { width: 1.1rem; height: 1.1rem; }
+  .menu-movil__dir { font-size: 0.8rem; color: var(--texto-3); }
+
+  @media (min-width: 1100px) {
+    .menu-movil { display: none !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .menu-movil, :global(.menu-movil.abierto) { transition: none; }
+    .menu-movil__lista li { transform: none; }
+  }
+</style>

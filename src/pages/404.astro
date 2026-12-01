@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import logo from '../assets/marca/logo-tigre.webp';
+import { wa } from '../data/negocio';
+---
+<Base titulo="Página no encontrada · Tigre Tattoo Supply" descripcion="La página que buscas no existe. Vuelve al inicio de Tigre Tattoo Supply." indexar={false}>
+  <main class="nf">
+    <Image src={logo} widths={[160, 320]} sizes="160px" width={160} height={160} alt="Logo de Tigre Tattoo Supply" loading="eager" />
+    <p class="nf__cod">Error 404</p>
+    <h1 class="display nf__tit">Esta página<br />no existe<span class="punto">.</span></h1>
+    <div class="nf__acc">
+      <a class="boton" href="/">Volver al inicio</a>
+      <a class="boton boton--linea" href={wa('general')} target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .nf {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 1.5rem;
+    padding: 3rem var(--pad);
+    text-align: center;
+  }
+  .nf :global(img) { width: 8rem; height: 8rem; }
+  .nf__cod { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--amarillo); }
+  .nf__tit { font-size: clamp(3rem, 10vw, 6.5rem); }
+  .nf__acc { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.85rem; margin-top: 0.5rem; }
+</style>

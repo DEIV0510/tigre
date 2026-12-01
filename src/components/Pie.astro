@@ -1,0 +1,185 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/marca/logo-tigre.webp';
+import Icono from './Icono.astro';
+import { NAV, NEGOCIO, REDES, wa } from '../data/negocio';
+const anio = new Date().getFullYear();
+---
+<footer class="pie" aria-labelledby="pie-marca">
+  <div class="contenedor">
+    <div class="pie__arriba">
+      <div class="pie__marca">
+        <Image src={logo} widths={[112, 224]} sizes="112px" width={112} height={112} alt="Logo de Tigre Tattoo Supply" loading="lazy" decoding="async" />
+        <div>
+          <p class="display pie__nombre" id="pie-marca">Tigre Tattoo Supply</p>
+          <p class="pie__lema">{NEGOCIO.lema}.</p>
+        </div>
+      </div>
+
+      <nav class="pie__col" aria-label="Secciones">
+        <p class="pie__tit">Navegación</p>
+        <ul>{NAV.map((n) => <li><a href={n.href}>{n.texto}</a></li>)}</ul>
+      </nav>
+
+      <div class="pie__col">
+        <p class="pie__tit">Contacto</p>
+        <ul>
+          <li><a href={wa('general')} target="_blank" rel="noopener noreferrer">WhatsApp {NEGOCIO.whatsappVisible}</a></li>
+          <li><address>{NEGOCIO.direccion}<br />{NEGOCIO.barrio}, {NEGOCIO.ciudad}</address></li>
+          <li class="pie__suave">Lun–sáb 9:30 a. m. – 7:30 p. m.</li>
+        </ul>
+      </div>
+
+      <div class="pie__col">
+        <p class="pie__tit">Síguenos</p>
+        <ul class="pie__redes">
+          {REDES.map((r) => (
+            <li><a href={r.url} target="_blank" rel="noopener noreferrer"><Icono nombre={r.id} /> {r.nombre}<span class="sr"> {r.usuario}</span></a></li>
+          ))}
+        </ul>
+        <p class="pie__suave">{REDES[0].usuario}</p>
+      </div>
+    </div>
+
+    <div class="pie__gigante" aria-hidden="true"></div>
+
+    <div class="pie__abajo">
+      <p>© {anio} Tigre Tattoo Supply. Todos los derechos reservados.</p>
+      <p>{NEGOCIO.ciudad}, Colombia</p>
+      <a class="pie__subir" href="#inicio">Volver arriba <Icono nombre="arriba" /></a>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-flotante" href={wa('general')} target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp" data-wa-flotante>
+  <Icono nombre="whatsapp" />
+  <span class="wa-flotante__txt" aria-hidden="true">Escríbenos</span>
+</a>
+
+<style>
+  .pie {
+    position: relative;
+    padding-top: clamp(4.5rem, 9vw, 7rem);
+    border-top: 1px solid var(--linea);
+    background: var(--negro);
+    overflow: hidden;
+  }
+  .pie__arriba {
+    display: grid;
+    gap: 2.75rem 2rem;
+  }
+  .pie__marca { display: flex; align-items: flex-start; gap: 1.25rem; }
+  .pie__marca :global(img) { width: 5.5rem; height: 5.5rem; flex: none; }
+  .pie__nombre { font-size: clamp(1.7rem, 2.6vw, 2.25rem); line-height: 0.95; }
+  .pie__lema { margin-top: 0.45rem; color: var(--texto-2); font-weight: 300; font-size: 0.95rem; }
+  .pie__tit {
+    margin-bottom: 1.1rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--amarillo);
+  }
+  .pie__col ul { display: grid; gap: 0.55rem; }
+  .pie__col a, .pie__col address {
+    font-style: normal;
+    color: var(--texto-2);
+    font-weight: 300;
+    transition: color 0.3s;
+  }
+  .pie__col a:hover { color: var(--blanco); }
+  .pie__suave { margin-top: 0.6rem; font-size: 0.85rem; color: var(--texto-3); }
+  .pie__col li.pie__suave { margin-top: 0.1rem; }
+  .pie__redes a { display: inline-flex; align-items: center; gap: 0.6rem; }
+  .pie__redes :global(svg) { width: 1.05rem; height: 1.05rem; }
+
+  .pie__gigante::before { content: 'Tigre'; display: block; }
+  .pie__gigante {
+    font-family: var(--f-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    font-size: clamp(6rem, 26vw, 25rem);
+    line-height: 0.72;
+    color: var(--carbon);
+    -webkit-text-stroke: 1px rgba(246, 244, 239, 0.07);
+    letter-spacing: -0.01em;
+    text-align: center;
+    user-select: none;
+    margin-bottom: -0.02em;
+  }
+
+  .pie__abajo {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem 2rem;
+    padding-block: 1.6rem;
+    border-top: 1px solid var(--linea);
+    font-size: 0.78rem;
+    color: var(--texto-3);
+  }
+  .pie__subir {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--texto-2);
+  }
+  .pie__subir :global(svg) { width: 1rem; height: 1rem; transition: transform 0.35s var(--ease); }
+  .pie__subir:hover { color: var(--amarillo); }
+  .pie__subir:hover :global(svg) { transform: translateY(-3px); }
+
+  @media (min-width: 768px) {
+    .pie__arriba { grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 767px) {
+    .pie__arriba { grid-template-columns: 1fr 1fr; gap: 2.25rem 1.5rem; }
+    .pie__marca { grid-column: 1 / -1; }
+    .pie__col:last-child { grid-column: 1 / -1; }
+    .pie__col ul { gap: 0.4rem; }
+    .pie__redes { display: flex !important; gap: 1.5rem !important; }
+    .pie__abajo { flex-direction: column; align-items: flex-start; }
+  }
+
+  /* ---------- WhatsApp flotante: discreto, aparece al salir del inicio ---------- */
+  .wa-flotante {
+    position: fixed;
+    right: clamp(1rem, 2.4vw, 1.75rem);
+    bottom: clamp(1rem, 2.4vw, 1.75rem);
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: 3.5rem;
+    padding: 0 1.05rem;
+    background: var(--amarillo);
+    color: var(--negro);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    transform: translateY(calc(100% + 2rem));
+    transition: transform 0.6s var(--ease), background-color 0.3s;
+  }
+  :global(.wa-flotante.visible) { transform: none; }
+  .wa-flotante :global(svg) { width: 1.45rem; height: 1.45rem; }
+  .wa-flotante__txt {
+    max-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: max-width 0.5s var(--ease);
+  }
+  @media (hover: hover) {
+    .wa-flotante:hover { background: var(--blanco); }
+    .wa-flotante:hover .wa-flotante__txt { max-width: 8rem; }
+  }
+  :global(html:not(.js)) .wa-flotante { transform: none; }
+  :global(html.menu-abierto) .wa-flotante { transform: translateY(calc(100% + 2rem)); }
+</style>

@@ -1,0 +1,106 @@
+---
+import '../styles/fuentes.css';
+import '../styles/global.css';
+import fuentes from '../data/fuentes.json';
+import { getImage } from 'astro:assets';
+import logo from '../assets/marca/logo-tigre.webp';
+import { NEGOCIO, REDES, MAPS } from '../data/negocio';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  indexar?: boolean;
+}
+const { titulo, descripcion, indexar = true } = Astro.props;
+
+const site = Astro.site;
+const abs = (p: string) => (site ? new URL(p, site).href : undefined);
+// Con build.format 'file' la ruta llega como /index.html: la URL pública es la raíz.
+const ruta = Astro.url.pathname.replace(/(index)?\.html$/, '') || '/';
+const canonical = indexar ? abs(ruta) : undefined;
+const og = abs('/og.jpg');
+const logoSchema = await getImage({ src: logo, width: 512, height: 512, format: 'png' });
+
+// Datos estructurados: solo información verificable (PDF del negocio + ficha de Google Maps).
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': ['TattooParlor', 'Store'],
+  name: NEGOCIO.nombre,
+  description: descripcion,
+  slogan: NEGOCIO.lema,
+  ...(canonical ? { url: canonical, '@id': `${canonical}#negocio` } : {}),
+  ...(og ? { image: og } : {}),
+  ...(site ? { logo: new URL(logoSchema.src, site).href } : {}),
+  telephone: NEGOCIO.telefonoIntl.replace(/\s/g, ''),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: `${NEGOCIO.direccion}, ${NEGOCIO.barrio}`,
+    addressLocality: NEGOCIO.ciudad,
+    addressRegion: NEGOCIO.departamento,
+    addressCountry: NEGOCIO.pais,
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: NEGOCIO.geo.lat, longitude: NEGOCIO.geo.lng },
+  hasMap: MAPS.ficha,
+  areaServed: { '@type': 'City', name: NEGOCIO.ciudad },
+  openingHoursSpecification: NEGOCIO.horarioSchema.map((h) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: h.dias,
+    opens: h.abre,
+    closes: h.cierra,
+  })),
+  sameAs: REDES.map((r) => r.url),
+};
+---
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta name="robots" content={indexar ? 'index, follow, max-image-preview:large' : 'noindex, follow'} />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <link rel="preload" href={fuentes.display} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fuentes.texto} as="font" type="font/woff2" crossorigin />
+
+    <!-- Open Graph / redes -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content={NEGOCIO.nombre} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={og ?? '/og.jpg'} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo de Tigre Tattoo Supply junto a una media manga tatuada en el estudio." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={descripcion} />
+    <meta name="twitter:image" content={og ?? '/og.jpg'} />
+
+    <!-- Ubicación -->
+    <meta name="geo.region" content="CO-VAC" />
+    <meta name="geo.placename" content={`${NEGOCIO.ciudad}, ${NEGOCIO.departamento}`} />
+    <meta name="geo.position" content={`${NEGOCIO.geo.lat};${NEGOCIO.geo.lng}`} />
+    <meta name="ICBM" content={`${NEGOCIO.geo.lat}, ${NEGOCIO.geo.lng}`} />
+
+    <!-- Marca «js» y decide si se muestra la pantalla de carga (1.ª visita de la sesión, sin ahorro de datos). -->
+    <script is:inline>(function(){var d=document.documentElement;d.classList.add('js');try{var c=navigator.connection,lento=!!(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||'')));if(!lento&&!sessionStorage.getItem('tigre-intro')){d.classList.add('con-intro')}}catch(e){}})();</script>
+
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

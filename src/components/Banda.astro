@@ -1,0 +1,54 @@
+---
+// Franja amarilla con todo lo que hay en Tigre (lista del PDF del negocio).
+const items = ['Tatuajes', 'Piercings', 'Insumos para tatuadores', 'Joyería para piercing', 'Gorras', 'Camisas', 'Accesorios para fumadores'];
+---
+<div class="banda" role="presentation">
+  <p class="sr">Tatuajes, piercings, insumos para tatuadores, joyería para piercing, gorras, camisas y accesorios para fumadores.</p>
+  <div class="banda__pista" aria-hidden="true">
+    {[0, 1].map(() => (
+      <ul class="banda__grupo">
+        {items.map((t) => <li><span class="display">{t}</span><i></i></li>)}
+      </ul>
+    ))}
+  </div>
+</div>
+
+<style>
+  .banda {
+    position: relative;
+    overflow: hidden;
+    background: var(--amarillo);
+    color: var(--negro);
+    border-block: 1px solid var(--negro);
+  }
+  .banda__pista {
+    display: flex;
+    width: max-content;
+    animation: banda 46s linear infinite;
+  }
+  .banda:hover .banda__pista { animation-play-state: paused; }
+  .banda__grupo { display: flex; flex: none; }
+  .banda__grupo li {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    padding: 0.95rem 0 0.85rem 1.6rem;
+    white-space: nowrap;
+  }
+  .banda .display {
+    font-size: clamp(1.35rem, 2.1vw, 1.9rem);
+    line-height: 1;
+    letter-spacing: 0.01em;
+  }
+  .banda i {
+    display: block;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--negro);
+    transform: rotate(45deg);
+  }
+  @keyframes banda { to { transform: translate3d(-50%, 0, 0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .banda__pista { animation: none; }
+  }
+</style>

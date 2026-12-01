@@ -1,0 +1,183 @@
+---
+import { Picture } from 'astro:assets';
+import mascota from '../assets/fotos/retrato-mascota.jpg';
+import lettering from '../assets/fotos/lettering-mano.jpg';
+import alas from '../assets/fotos/alas-antebrazo.jpg';
+import Icono from './Icono.astro';
+import { REDES, wa } from '../data/negocio';
+
+const instagram = REDES.find((r) => r.id === 'instagram')!;
+// Títulos tomados de los pies de foto de cada publicación en Instagram.
+const trabajos = [
+  { foto: mascota, titulo: 'Retrato de mascota', detalle: 'En homenaje a Max · @bboygabreak', alt: 'Retrato realista de un perro shih tzu dentro de un círculo, tatuado en el antebrazo.' },
+  { foto: lettering, titulo: 'Lettering', detalle: 'Dorso de la mano', alt: 'Lettering «Honeymoon» en el dorso de la mano; al fondo, el logo de Tigre en la pared del estudio.' },
+  { foto: alas, titulo: 'Alas y lettering', detalle: 'Antebrazo', alt: 'Tatuaje fino de alas con un nombre en letra cursiva, en el antebrazo, con la luz del estudio al fondo.' },
+];
+---
+<section class="seccion experiencia" id="tatuajes" aria-labelledby="experiencia-titulo">
+  <div class="contenedor experiencia__in">
+    <div class="experiencia__texto">
+      <div class="experiencia__fijo">
+        <p class="rotulo" data-revelar><b>02</b> Tattoo Experience</p>
+        <h2 class="display h2 experiencia__titulo" id="experiencia-titulo" data-revelar>Tu idea,<br />con el estilo que<br />te caracteriza<span class="punto">.</span></h2>
+        <span class="trazo" data-revelar></span>
+        <p class="lead" data-revelar>Escríbenos con tu idea —una frase, un retrato o una pieza grande— y la trabajamos contigo, con el estilo que más te caracterice.</p>
+        <div class="experiencia__acciones" data-revelar>
+          <a class="boton" href={wa('disponibilidad')} target="_blank" rel="noopener noreferrer"><Icono nombre="whatsapp" /> Consultar disponibilidad</a>
+        </div>
+      </div>
+    </div>
+
+    <ul class="galeria" aria-label="Trabajos de tatuaje del estudio">
+      {trabajos.map((t, i) => (
+        <li class:list={['galeria__item', `g${i + 1}`]} data-revelar><figure>
+          <div class="marco">
+            <div class="foto foto--viva">
+              <Picture src={t.foto} formats={['avif']} fallbackFormat="webp" widths={[320, 480, 640, 860]} sizes="(min-width: 1440px) 24rem, (min-width: 1024px) 26vw, (min-width: 640px) 45vw, 78vw" quality={52} alt={t.alt} loading="lazy" decoding="async" />
+            </div>
+          </div>
+          <figcaption class="pie-foto"><b>{t.titulo}</b><span>{t.detalle}</span></figcaption>
+        </figure></li>
+      ))}
+      <li class="galeria__item g4" data-revelar><a class="galeria__ig" href={instagram.url} target="_blank" rel="noopener noreferrer">
+        <Icono nombre="instagram" clase="galeria__ig-icono" />
+        <span class="display galeria__ig-titulo">Más trabajos<br />en Instagram</span>
+        <span class="galeria__ig-usuario">{instagram.usuario} <Icono nombre="flecha-diag" /></span>
+      </a></li>
+    </ul>
+  </div>
+
+  <!-- Piercings -->
+  <div class="contenedor">
+    <div class="piercings" id="piercings" data-revelar>
+      <p class="display piercings__palabra" aria-hidden="true">Piercings</p>
+      <div class="piercings__info">
+        <p class="rotulo"><b>02.1</b> Piercing</p>
+        <h3 class="display piercings__titulo">Perforaciones y joyería en un mismo lugar<span class="punto">.</span></h3>
+        <p class="texto-2">Haz tu perforación en el estudio y escoge la joya en la tienda.</p>
+        <a class="boton" href={wa('piercings')} target="_blank" rel="noopener noreferrer"><Icono nombre="whatsapp" /> Consultar por piercings</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .experiencia__in {
+    display: grid;
+    gap: clamp(3rem, 6vw, 5rem);
+  }
+  .experiencia__titulo { font-size: clamp(2.75rem, 5vw, 4.75rem); }
+  .experiencia__fijo { display: grid; gap: 1.75rem; justify-items: start; }
+  .experiencia__acciones { margin-top: 0.5rem; }
+
+  /* ---------- Galería ---------- */
+  .galeria {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2.2vw, 2rem);
+  }
+  .galeria__item .foto { aspect-ratio: 3 / 4; }
+  /* Columna derecha desplazada hacia abajo (sin tocar el flujo: «top», no margen). */
+  .galeria { --desfase: clamp(3rem, 7vw, 6.5rem); padding-bottom: var(--desfase); }
+  .g2, .g4 { position: relative; top: var(--desfase); }
+  .g3 :global(img) { object-position: 50% 45%; }
+
+  .galeria__ig {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    align-self: start;
+    aspect-ratio: 3 / 3.4;
+    padding: clamp(1.4rem, 2.4vw, 2.25rem);
+    background: var(--carbon);
+    border: 1px solid var(--linea);
+    overflow: hidden;
+    transition: background-color 0.45s var(--ease), border-color 0.45s var(--ease);
+  }
+  .galeria__ig::before {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--amarillo);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s var(--ease);
+  }
+  .galeria__ig :global(.galeria__ig-icono) { width: 2rem; height: 2rem; color: var(--amarillo); }
+  .galeria__ig-titulo { font-size: clamp(2.2rem, 3.4vw, 3.4rem); }
+  .galeria__ig-usuario {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--texto-2);
+  }
+  .galeria__ig-usuario :global(svg) { width: 1rem; height: 1rem; transition: transform 0.35s var(--ease); }
+  @media (hover: hover) {
+    .galeria__ig:hover { background: var(--grafito); border-color: var(--linea-2); }
+    .galeria__ig:hover::before { transform: scaleX(1); }
+    .galeria__ig:hover .galeria__ig-usuario :global(svg) { transform: translate(2px, -2px); }
+  }
+
+  @media (min-width: 1024px) {
+    .experiencia__in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+    .experiencia__fijo { position: sticky; top: calc(var(--cab) + 3rem); }
+  }
+
+  /* ---------- Piercings ---------- */
+  .piercings {
+    position: relative;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding: clamp(2rem, 4.5vw, 4rem);
+    border: 1px solid var(--linea);
+    background: var(--carbon);
+    overflow: hidden;
+    display: grid;
+    gap: 2rem;
+    container-type: inline-size;
+  }
+  .piercings__palabra {
+    font-size: clamp(4.5rem, 21cqi, 13rem);
+    line-height: 0.8;
+    color: var(--amarillo);
+    margin-left: -0.04em;
+    white-space: nowrap;
+  }
+  .piercings__info { display: grid; gap: 1.25rem; justify-items: start; max-width: 30rem; }
+  .piercings__titulo { font-size: clamp(2rem, 3vw, 2.9rem); line-height: 0.95; }
+  .piercings__info .boton { margin-top: 0.5rem; }
+  @media (min-width: 1200px) {
+    .piercings { grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); align-items: end; gap: 3rem; }
+    .piercings__palabra { font-size: clamp(5rem, 13.5cqi, 12rem); }
+  }
+
+  /* ---------- Móvil: la galería se desliza en horizontal ---------- */
+  @media (max-width: 639px) {
+    .galeria {
+      display: flex;
+      gap: 0.9rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      margin-inline: calc(var(--pad) * -1);
+      padding-inline: var(--pad);
+      padding-bottom: 0.5rem;
+      scroll-padding-inline: var(--pad);
+      scrollbar-width: none;
+    }
+    .galeria::-webkit-scrollbar { display: none; }
+    .galeria__item { flex: 0 0 78%; scroll-snap-align: start; top: 0 !important; }
+    .g4 { align-self: stretch; display: flex; }
+    .galeria__ig { aspect-ratio: auto; flex: 1; }
+    .galeria__item .foto { aspect-ratio: 3 / 4; }
+    .piercings__palabra { font-size: 22cqi; }
+    .piercings__info .boton { width: 100%; }
+    .galeria :global(.pie-foto) { flex-direction: column; gap: 0.2rem; }
+  }
+</style>

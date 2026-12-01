@@ -1,0 +1,216 @@
+---
+import { Picture } from 'astro:assets';
+import fotoTatuajes from '../assets/fotos/ornamental-flores.jpg';
+import fotoPiercing from '../assets/fotos/piercing-ombligo.jpg';
+import Icono from './Icono.astro';
+import { NEGOCIO, wa } from '../data/negocio';
+---
+<section class="seccion servicios" id="servicios" aria-labelledby="servicios-titulo">
+  <div class="contenedor">
+    <header class="cabeza">
+      <p class="rotulo" data-revelar><b>01</b> Servicios y productos</p>
+      <h2 class="display h2" id="servicios-titulo" data-revelar>Tinta, arte y calidad<br class="solo-amplio" /> en un solo lugar<span class="punto">.</span></h2>
+      <p class="lead" data-revelar>Tatuajes y piercings en el estudio; insumos, joyería y streetwear en la tienda. Todo en {NEGOCIO.direccion}, {NEGOCIO.barrio}, {NEGOCIO.ciudad}.</p>
+    </header>
+
+    <div class="servicios__rejilla">
+      <!-- 01 Tatuajes -->
+      <article class="tile tile--foto t1" data-revelar>
+        <div class="marco">
+          <div class="foto foto--viva t1__foto">
+            <Picture src={fotoTatuajes} formats={['avif']} fallbackFormat="webp" widths={[400, 560, 760, 960, 1200]} sizes="(min-width: 1440px) 47rem, (min-width: 1024px) 55vw, (min-width: 640px) 90vw, calc(100vw - 2.5rem)" quality={52} alt="Tatuaje ornamental de flores y hojas con una luna creciente, en la cadera." loading="lazy" decoding="async" />
+          </div>
+        </div>
+        <div class="tile__cuerpo">
+          <span class="tile__num">01</span>
+          <h3 class="display tile__titulo">Tatuajes</h3>
+          <p class="tile__texto">Diseños personalizados: realismo, lettering, ornamental y retratos.</p>
+          <a class="enlace" href={wa('tatuajes')} target="_blank" rel="noopener noreferrer">Cotizar por WhatsApp <Icono nombre="flecha" /></a>
+        </div>
+      </article>
+
+      <!-- 02 Piercings -->
+      <article class="tile tile--foto t2" data-revelar>
+        <div class="marco">
+          <div class="foto foto--viva t2__foto">
+            <Picture src={fotoPiercing} formats={['avif']} fallbackFormat="webp" widths={[400, 560, 760, 960]} sizes="(min-width: 1440px) 33rem, (min-width: 1024px) 38vw, (min-width: 640px) 45vw, calc(100vw - 2.5rem)" quality={52} alt="Piercing de ombligo con joya de barra curva y piedra." loading="lazy" decoding="async" />
+          </div>
+        </div>
+        <div class="tile__cuerpo">
+          <span class="tile__num">02</span>
+          <h3 class="display tile__titulo">Piercings</h3>
+          <p class="tile__texto">Perforaciones en diferentes estilos.</p>
+          <a class="enlace" href={wa('piercings')} target="_blank" rel="noopener noreferrer">Consultar por WhatsApp <Icono nombre="flecha" /></a>
+        </div>
+      </article>
+
+      <!-- 03 Tattoo supplies -->
+      <article class="tile tile--amarillo t3" data-revelar>
+        <span class="tile__num">03</span>
+        <div>
+          <h3 class="display tile__titulo">Tattoo<br />Supplies</h3>
+          <p class="tile__texto">Insumos para tatuadores. Todo para tatuar.</p>
+        </div>
+        <a class="enlace" href={wa('insumos')} target="_blank" rel="noopener noreferrer">Consultar insumos <Icono nombre="flecha" /></a>
+      </article>
+
+      <!-- 04 Piercing jewelry -->
+      <article class="tile tile--linea t4" data-revelar>
+        <span class="tile__num">04</span>
+        <div>
+          <h3 class="display tile__titulo">Piercing<br />Jewelry</h3>
+          <p class="tile__texto">Joyería para perforaciones.</p>
+        </div>
+        <a class="enlace" href={wa('joyeria')} target="_blank" rel="noopener noreferrer">Ver joyería <Icono nombre="flecha" /></a>
+      </article>
+
+      <!-- 05 Streetwear & accessories -->
+      <article class="tile tile--linea t5" data-revelar>
+        <span class="tile__num">05</span>
+        <div>
+          <h3 class="display tile__titulo">Streetwear &amp;<br />Accessories</h3>
+          <ul class="tile__lista">
+            <li>Gorras</li>
+            <li>Camisas</li>
+            <li>Accesorios para fumadores</li>
+          </ul>
+        </div>
+        <a class="enlace" href={wa('accesorios')} target="_blank" rel="noopener noreferrer">Ver accesorios <Icono nombre="flecha" /></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .servicios__rejilla {
+    display: grid;
+    gap: clamp(1rem, 1.6vw, 1.5rem);
+  }
+
+  .tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .tile__num {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--amarillo);
+  }
+  .tile__titulo {
+    font-size: clamp(2.6rem, 4.4vw, 4.25rem);
+    margin-top: 0.6rem;
+  }
+  .tile__texto {
+    margin-top: 0.9rem;
+    max-width: 22rem;
+    color: var(--texto-2);
+    font-weight: 300;
+  }
+  .tile .enlace { margin-top: 1.4rem; align-self: flex-start; }
+
+  /* --- con foto: el texto pisa la foto por abajo --- */
+  .tile--foto .marco { flex: 1; display: flex; }
+  .tile--foto .foto { flex: 1; min-height: 22rem; }
+  .tile--foto .foto::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(180deg, rgba(10, 10, 10, 0) 38%, rgba(10, 10, 10, 0.86) 100%);
+    pointer-events: none;
+  }
+  .tile--foto .tile__cuerpo {
+    position: absolute;
+    left: clamp(1.25rem, 2.6vw, 2.25rem);
+    right: clamp(1.25rem, 2.6vw, 2.25rem);
+    bottom: clamp(1.25rem, 2.6vw, 2.25rem);
+    z-index: 2;
+  }
+  .tile--foto .tile__texto { color: rgba(246, 244, 239, 0.82); }
+
+  /* --- amarillo: el único bloque de color de la sección --- */
+  .tile--amarillo,
+  .tile--linea {
+    justify-content: space-between;
+    gap: 2.5rem;
+    padding: clamp(1.4rem, 2.6vw, 2.25rem);
+    min-height: 15rem;
+    overflow: hidden;
+  }
+  .tile--amarillo { background: var(--amarillo); color: var(--negro); }
+  .tile--amarillo .tile__num,
+  .tile--amarillo .tile__texto { color: var(--negro); }
+  .tile--amarillo .tile__texto { font-weight: 400; }
+
+  /* --- línea: fondo grafito con filete que se llena al pasar --- */
+  .tile--linea {
+    background: var(--carbon);
+    border: 1px solid var(--linea);
+    transition: border-color 0.4s var(--ease), background-color 0.4s var(--ease);
+  }
+  .tile--linea::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--amarillo);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s var(--ease);
+  }
+  @media (hover: hover) {
+    .tile--linea:hover { background: var(--grafito); border-color: var(--linea-2); }
+    .tile--linea:hover::before { transform: scaleX(1); }
+  }
+  .tile__lista {
+    display: grid;
+    gap: 0.3rem;
+    margin-top: 1rem;
+    color: var(--texto-2);
+    font-weight: 300;
+  }
+  .tile__lista li { display: flex; align-items: center; gap: 0.75rem; }
+  .tile__lista li::before {
+    content: '';
+    flex: none;
+    width: 5px;
+    height: 5px;
+    background: var(--amarillo);
+    transform: rotate(45deg);
+  }
+
+  /* --- composición asimétrica (escritorio) ---
+     [ 01 foto grande ][ 02 foto ]
+     [                ][ 03 amarillo ]
+     [ 04     ][ 05 ancho          ]   */
+  @media (min-width: 1024px) {
+    .servicios__rejilla {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: auto auto auto;
+    }
+    .t1 { grid-column: 1 / 8; grid-row: 1 / 3; }
+    .t1 .foto { min-height: 40rem; }
+    .t2 { grid-column: 8 / 13; grid-row: 1; }
+    .t2 .foto { min-height: 24rem; }
+    .t3 { grid-column: 8 / 13; grid-row: 2; }
+    .t4 { grid-column: 1 / 6; grid-row: 3; }
+    .t5 { grid-column: 6 / 13; grid-row: 3; }
+    .t5 .tile__titulo { font-size: clamp(2.6rem, 4vw, 4rem); }
+    .t1 .tile__titulo { font-size: clamp(4rem, 7vw, 6.75rem); }
+  }
+  /* --- tablet: dos columnas --- */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .servicios__rejilla { grid-template-columns: 1fr 1fr; }
+    .t1 { grid-column: 1 / -1; }
+    .t1 .foto { aspect-ratio: 16 / 11; }
+    .t5 { grid-column: 1 / -1; }
+  }
+  /* --- móvil --- */
+  @media (max-width: 639px) {
+    .tile--foto .foto { aspect-ratio: 4 / 4.6; min-height: 0; }
+    .t2 .foto { aspect-ratio: 4 / 3.8; }
+    .tile--amarillo, .tile--linea { min-height: 0; gap: 1.75rem; }
+  }
+</style>

@@ -1,0 +1,329 @@
+---
+import { Image, Picture } from 'astro:assets';
+import logo from '../assets/marca/logo-tigre.webp';
+import foto from '../assets/fotos/media-manga.jpg';
+import Icono from './Icono.astro';
+import { NEGOCIO, wa } from '../data/negocio';
+---
+<section class="hero" id="inicio" aria-labelledby="hero-titulo">
+  <div class="hero__fondo" aria-hidden="true"><div class="hero__rejilla"></div></div>
+
+  <div class="hero__in contenedor">
+    <div class="hero__texto">
+      <p class="hero__sello"><b>Supply PRO</b> + Estudio de Tattoo &amp; Piercings <span>— {NEGOCIO.ciudad}</span></p>
+      <h1 class="hero__titulo display" id="hero-titulo">
+        <span class="sr">Tigre Tattoo Supply: tatuajes, piercings e insumos para tatuadores en {NEGOCIO.ciudad}. </span>
+        <span class="hero__linea" aria-hidden="true"><span>Tattoo</span></span>
+        <span class="hero__linea" aria-hidden="true"><span>Culture<em class="punto">.</em></span></span>
+        <span class="hero__linea" aria-hidden="true"><span>Built</span></span>
+        <span class="hero__linea" aria-hidden="true"><span>Different<em class="punto">.</em></span></span>
+        <span class="sr">Tattoo culture. Built different.</span>
+      </h1>
+      <p class="hero__sub">Todo para llevar tu estilo y tu arte al siguiente nivel.</p>
+      <div class="hero__acciones">
+        <a class="boton" href="#insumos">Explorar productos <Icono nombre="flecha" /></a>
+        <a class="boton boton--linea" href={wa('reservar')} target="_blank" rel="noopener noreferrer">Reservar tatuaje <Icono nombre="flecha-diag" /></a>
+      </div>
+    </div>
+
+    <figure class="hero__media">
+      <div class="marco hero__marco" data-parallax="0.05">
+        <div class="foto hero__foto">
+          <Picture
+            src={foto}
+            formats={['avif']}
+            fallbackFormat="webp"
+            widths={[420, 640, 860, 1080, 1280, 1440]}
+            sizes="(min-width: 1024px) min(34rem, 38vw), 100vw"
+            quality={52}
+            alt="Media manga en realismo negro y gris: retrato de mujer con penacho, rosa y águila, tatuada en el brazo de una clienta."
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <span class="hero__cortina" aria-hidden="true"></span>
+        </div>
+        <span class="marcas" aria-hidden="true"></span>
+      </div>
+      <div class="hero__insignia" data-parallax="-0.07" aria-hidden="true">
+        <Image src={logo} widths={[120, 180, 240, 340]} sizes="(min-width: 1024px) 10.5rem, 7.5rem" width={180} height={180} alt="" loading="eager" fetchpriority="low" />
+      </div>
+      <figcaption class="pie-foto hero__pie-foto"><span><b>Media manga</b> · Realismo</span><span>Artista @bboygabreak</span></figcaption>
+    </figure>
+  </div>
+
+  <div class="hero__pie contenedor" aria-hidden="true">
+    <a class="hero__scroll" href="#servicios" tabindex="-1"><span class="hero__scroll-linea"></span>Desliza</a>
+    <p class="hero__coord">{NEGOCIO.direccion} · {NEGOCIO.barrio}, {NEGOCIO.ciudad}<span>3.4171° N — 76.5061° O</span></p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-top: calc(var(--cab) + clamp(1.5rem, 4vh, 3rem));
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .hero__fondo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(55% 65% at 74% 42%, #191919 0%, rgba(25, 25, 25, 0) 70%),
+      var(--negro);
+  }
+  .hero__rejilla {
+    height: 100%;
+    max-width: var(--max);
+    margin-inline: auto;
+    padding-inline: var(--pad);
+    background: repeating-linear-gradient(to right, rgba(246, 244, 239, 0.05) 0 1px, transparent 1px calc(100% / 6)) content-box;
+    border-right: 0;
+  }
+  .hero__rejilla::after {
+    content: '';
+    display: block;
+    height: 100%;
+    border-right: 1px solid rgba(246, 244, 239, 0.05);
+  }
+
+  .hero__in {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(2rem, 4vw, 4.5rem);
+    align-items: end;
+  }
+
+  /* ---------- Texto ---------- */
+  .hero__texto { padding-bottom: clamp(0.5rem, 2vh, 1.5rem); position: relative; z-index: 2; }
+  .hero__sello {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--texto-2);
+    margin-bottom: clamp(1.4rem, 3vh, 2.2rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.5em;
+  }
+  .hero__sello::before {
+    content: '';
+    width: 2.25rem;
+    height: 1px;
+    background: var(--amarillo);
+    margin-right: 0.5rem;
+  }
+  .hero__sello b { color: var(--amarillo); font-weight: 700; }
+
+  .hero__titulo {
+    font-size: clamp(4.25rem, min(10vw, 14vh), 10rem);
+    line-height: 0.86;
+  }
+  .hero__linea {
+    display: block;
+    overflow: hidden;
+    /* deja aire para que el corte no muerda los acentos ni el punto */
+    padding-block: 0.02em 0.04em;
+    margin-block: -0.02em -0.04em;
+  }
+  .hero__linea > span { display: block; }
+  .hero__linea:nth-child(4) { padding-left: 0.62em; }
+  .punto { font-style: normal; color: var(--amarillo); }
+
+  .hero__sub {
+    margin-top: clamp(1.5rem, 3.2vh, 2.4rem);
+    max-width: 26rem;
+    font-size: clamp(1.02rem, 1.2vw, 1.18rem);
+    font-weight: 300;
+    line-height: 1.55;
+    color: var(--texto-2);
+  }
+  .hero__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: clamp(1.6rem, 3.4vh, 2.5rem);
+  }
+
+  /* ---------- Foto ---------- */
+  .hero__media {
+    position: relative;
+    justify-self: end;
+    /* El ancho sale del alto disponible (foto 3:4), así las marcas de corte calzan con la foto. */
+    width: min(100%, 34rem, max(18rem, calc((100vh - var(--cab) - 12.5rem) * 0.75)));
+  }
+  .hero__marco { will-change: transform; }
+  .hero__foto { aspect-ratio: 3 / 4; }
+  .hero__foto :global(img) { object-position: 50% 30%; }
+  .hero__foto::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(180deg, rgba(10, 10, 10, 0) 55%, rgba(10, 10, 10, 0.55) 100%);
+    pointer-events: none;
+  }
+  .hero__cortina {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: var(--negro);
+    transform: translateY(-101%);
+    pointer-events: none;
+  }
+  .hero__cortina::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 3px;
+    background: var(--amarillo);
+  }
+  .hero__insignia {
+    position: absolute;
+    z-index: 3;
+    left: clamp(-5.5rem, -5.5vw, -3rem);
+    bottom: 24%;
+    width: clamp(6.5rem, 11vw, 10.5rem);
+    aspect-ratio: 1;
+    filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.55));
+  }
+  .hero__insignia :global(img) { width: 100%; height: 100%; }
+  .hero__pie-foto { padding-right: 0.25rem; }
+
+  /* ---------- Pie del hero ---------- */
+  .hero__pie {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    padding-block: clamp(1.25rem, 3vh, 2rem);
+    margin-top: clamp(1.25rem, 3vh, 2.25rem);
+    border-top: 1px solid var(--linea);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--texto-3);
+  }
+  .hero__scroll {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    color: var(--texto-2);
+  }
+  .hero__scroll-linea {
+    position: relative;
+    width: 3.5rem;
+    height: 1px;
+    background: var(--linea-2);
+    overflow: hidden;
+  }
+  .hero__scroll-linea::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--amarillo);
+    transform: translateX(-100%);
+    animation: scroll-linea 2.4s var(--ease-io) 1.2s infinite;
+  }
+  @keyframes scroll-linea {
+    0% { transform: translateX(-100%); }
+    55% { transform: translateX(0); }
+    100% { transform: translateX(100%); }
+  }
+  .hero__coord { display: flex; gap: 1.5rem; }
+  .hero__coord span { color: var(--texto-3); }
+
+  /* ---------- Entrada (cuando la pantalla de carga se va, o de una si no hay) ---------- */
+  :global(html.listo) .hero__linea > span { animation: hero-sube 1.15s var(--ease) both; animation-delay: var(--base, 0.12s); }
+  :global(html.listo) .hero__linea:nth-child(3) > span { animation-delay: calc(var(--base, 0.12s) + 0.08s); }
+  :global(html.listo) .hero__linea:nth-child(4) > span { animation-delay: calc(var(--base, 0.12s) + 0.16s); }
+  :global(html.listo) .hero__linea:nth-child(5) > span { animation-delay: calc(var(--base, 0.12s) + 0.24s); }
+  :global(html.listo) .hero__sello,
+  :global(html.listo) .hero__sub,
+  :global(html.listo) .hero__acciones,
+  :global(html.listo) .hero__pie-foto,
+  :global(html.listo) .hero__pie { animation: hero-aparece 1s var(--ease) both; animation-delay: calc(var(--base, 0.12s) + 0.45s); }
+  :global(html.listo) .hero__sello { animation-delay: var(--base, 0.12s); }
+  :global(html.listo) .hero__cortina { animation: hero-cortina 1.25s var(--ease-io) both; animation-delay: calc(var(--base, 0.12s) + 0.05s); }
+  :global(html.listo) .hero__foto :global(img) { animation: hero-foto 1.9s var(--ease) both; animation-delay: calc(var(--base, 0.12s) + 0.05s); }
+  :global(html.listo) .hero__insignia :global(img) { animation: hero-insignia 1.2s var(--ease) both; animation-delay: calc(var(--base, 0.12s) + 0.7s); }
+  :global(html.con-intro) .hero { --base: 0.55s; }
+
+  @keyframes hero-sube { from { transform: translate3d(0, 105%, 0); } to { transform: none; } }
+  @keyframes hero-aparece { from { opacity: 0; transform: translate3d(0, 1rem, 0); } to { opacity: 1; transform: none; } }
+  @keyframes hero-cortina { from { transform: translateY(0); } to { transform: translateY(-101%); } }
+  @keyframes hero-foto { from { transform: scale(1.14); } to { transform: none; } }
+  @keyframes hero-insignia { from { opacity: 0; transform: scale(0.8) rotate(-12deg); } to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html.listo) .hero__linea > span,
+    :global(html.listo) .hero__cortina,
+    :global(html.listo) .hero__foto :global(img),
+    :global(html.listo) .hero__insignia :global(img) { animation: none; }
+    .hero__scroll-linea::after { animation: none; transform: none; }
+  }
+
+  /* ---------- Tablet y móvil: la foto arriba, el titular la pisa ---------- */
+  @media (max-width: 1023px) {
+    .hero { padding-top: 0; min-height: 0; }
+    .hero__fondo { background: var(--negro); }
+    .hero__in {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+    .hero__media {
+      order: -1;
+      margin-inline: calc(var(--pad) * -1);
+      width: auto;
+    }
+    .hero__foto { aspect-ratio: 4 / 4.25; }
+    .hero__foto :global(img) { object-position: 52% 32%; }
+    /* La foto se funde con el fondo por máscara (no por capa encima): sin costura en el borde. */
+    .hero__foto {
+      -webkit-mask-image: linear-gradient(180deg, #000 52%, rgba(0, 0, 0, 0.35) 78%, transparent 97%);
+      mask-image: linear-gradient(180deg, #000 52%, rgba(0, 0, 0, 0.35) 78%, transparent 97%);
+    }
+    .hero__foto::after { background: linear-gradient(180deg, rgba(10, 10, 10, 0.55) 0%, rgba(10, 10, 10, 0) 26%); }
+    .hero__marco :global(.marcas) { display: none; }
+    .hero__insignia {
+      left: auto;
+      right: var(--pad);
+      bottom: 30%;
+      width: clamp(5.25rem, 20vw, 7.5rem);
+    }
+    .hero__pie-foto { display: none; }
+    .hero__texto { margin-top: clamp(-9rem, -20vw, -5rem); padding-bottom: 0; }
+    .hero__titulo { font-size: clamp(3.9rem, 17.5vw, 8.5rem); }
+    .hero__sello { font-size: 0.64rem; letter-spacing: 0.18em; margin-bottom: 1.1rem; }
+    .hero__sello span { display: none; }
+    .hero__sello::before { display: none; }
+    .hero__coord span { display: none; }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .hero__foto { aspect-ratio: 16 / 12; }
+    .hero__foto :global(img) { object-position: 50% 26%; }
+    .hero__titulo { font-size: clamp(3.9rem, 12.5vw, 7.5rem); }
+    .hero__texto { margin-top: -7.5rem; }
+    .hero__insignia { bottom: 34%; }
+  }
+  @media (max-width: 639px) {
+    .hero__acciones { display: grid; grid-template-columns: 1fr; }
+    .hero__acciones .boton { width: 100%; }
+    .hero__pie { margin-top: 2rem; }
+    .hero__coord { display: none; }
+  }
+  @media (min-width: 1024px) and (max-height: 760px) {
+    .hero__titulo { font-size: clamp(3.8rem, min(9vw, 13vh), 9rem); }
+    .hero__sub { margin-top: 1.25rem; }
+    .hero__acciones { margin-top: 1.5rem; }
+  }
+</style>

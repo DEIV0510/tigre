@@ -1,0 +1,130 @@
+// Prepara las imágenes del sitio a partir del material original (carpeta _material, fuera de git):
+//   · Logo oficial: se rasteriza el PDF de CorelDRAW con fondo transparente (pdftocairo -transp),
+//     se recorta a su caja y se guarda tal cual (sin redibujar ni cambiar colores).
+//   · Íconos (favicon, apple-touch, manifest) e imagen para redes (og.jpg) con ese logo.
+//   · Fotos reales del Instagram @tigretattoosupply: se corrige la orientación, se quitan los
+//     metadatos y se dejan a 1600 px de ancho máximo en src/assets/fotos. Astro genera luego
+//     las versiones AVIF/WebP por ancho al compilar.
+// Uso: npm run imagenes
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import sharp from 'sharp';
+
+const MATERIAL = '_material';
+const NEGRO = { r: 10, g: 10, b: 10, alpha: 1 };
+const POPPLER = process.env.POPPLER_BIN || 'C:/Users/Lenovo/AppData/Local/poppler/poppler-24.08.0/Library/bin';
+
+fs.mkdirSync('src/assets/marca', { recursive: true });
+fs.mkdirSync('src/assets/fotos', { recursive: true });
+
+// ---------- Logo ----------
+const logoPng = path.join(MATERIAL, 'logo-recorte.png');
+if (!fs.existsSync(logoPng)) {
+  const base = path.join(MATERIAL, 'logo-300-transp');
+  execFileSync(path.join(POPPLER, 'pdftocairo'), ['-png', '-transp', '-r', '300', '-singlefile', path.join(MATERIAL, 'logo-tigre.pdf'), base]);
+  const { info } = await sharp(`${base}.png`).trim({ threshold: 0 }).toFile(logoPng);
+  console.log('logo recortado', info.width, info.height);
+}
+const logo = sharp(logoPng);
+const { width: LW } = await logo.metadata();
+
+// Fuente para Astro (genera tamaños con hash al compilar).
+await sharp(logoPng).resize(1200).webp({ quality: 92, alphaQuality: 100, effort: 6 }).toFile('src/assets/marca/logo-tigre.webp');
+
+// Logo sobre negro, cuadrado y con aire: íconos.
+async function iconoCuadrado(lado, margen, salida) {
+  const interior = Math.round(lado * (1 - margen * 2));
+  const capa = await sharp(logoPng).resize(interior).png().toBuffer();
+  await sharp({ create: { width: lado, height: lado, channels: 4, background: NEGRO } })
+    .composite([{ input: capa, gravity: 'center' }])
+    .png({ compressionLevel: 9 })
+    .toFile(salida);
+}
+await iconoCuadrado(180, 0.06, 'public/apple-touch-icon.png');
+await iconoCuadrado(192, 0.1, 'public/icon-192.png');
+await iconoCuadrado(512, 0.1, 'public/icon-512.png');
+
+// Favicon: el logo redondo con fondo transparente.
+const fav32 = await sharp(logoPng).resize(32).png({ compressionLevel: 9 }).toBuffer();
+const fav48 = await sharp(logoPng).resize(48).png({ compressionLevel: 9 }).toBuffer();
+fs.writeFileSync('public/favicon-32.png', fav32);
+// favicon.ico con PNG incrustados (formato ICO estándar), para quien lo pida por defecto.
+function ico(pngs) {
+  const cab = Buffer.alloc(6);
+  cab.writeUInt16LE(0, 0);
+  cab.writeUInt16LE(1, 2);
+  cab.writeUInt16LE(pngs.length, 4);
+  const entradas = [];
+  let offset = 6 + 16 * pngs.length;
+  for (const { lado, buf } of pngs) {
+    const e = Buffer.alloc(16);
+    e.writeUInt8(lado >= 256 ? 0 : lado, 0);
+    e.writeUInt8(lado >= 256 ? 0 : lado, 1);
+    e.writeUInt16LE(1, 4);
+    e.writeUInt16LE(32, 6);
+    e.writeUInt32LE(buf.length, 8);
+    e.writeUInt32LE(offset, 12);
+    offset += buf.length;
+    entradas.push(e);
+  }
+  return Buffer.concat([cab, ...entradas, ...pngs.map((p) => p.buf)]);
+}
+fs.writeFileSync('public/favicon.ico', ico([{ lado: 32, buf: fav32 }, { lado: 48, buf: fav48 }]));
+
+// ---------- Fotos reales (Instagram del negocio) ----------
+// Se descartaron las que muestran nombre y fecha de un cliente (lettering «Sebastián 20-09-2026»).
+export const FOTOS = [
+  { id: 'media-manga', src: 'instagram/DTn7tUOGOGp-1.jpg' },
+  { id: 'ornamental-flores', src: 'instagram/DgX1f7UFCOI-2.jpg' },
+  { id: 'piercing-ombligo', src: 'instagram/DfmzgDRAYwe-1.jpg' },
+  { id: 'retrato-mascota', src: 'instagram/DUey2ZxjhMh-1.jpg' },
+  { id: 'lettering-mano', src: 'instagram/DfLCq3fGNc9-2.jpg' },
+  { id: 'alas-antebrazo', src: 'instagram/DfmzEyJlGD--2.jpg' },
+];
+for (const f of FOTOS) {
+  const salida = `src/assets/fotos/${f.id}.jpg`;
+  const info = await sharp(path.join(MATERIAL, f.src))
+    .rotate()
+    .resize({ width: 1600, withoutEnlargement: true })
+    .jpeg({ quality: 90, mozjpeg: true })
+    .toFile(salida);
+  console.log(`${salida}: ${info.width}×${info.height} ${(info.size / 1024).toFixed(0)} KB`);
+}
+
+// ---------- Imagen para redes (Open Graph 1200×630) ----------
+// Izquierda: la media manga en blanco y negro. Derecha: el logo sobre negro. Sin texto añadido:
+// el logo ya trae el nombre.
+{
+  const W = 1200;
+  const H = 630;
+  const fotoW = 520;
+  const foto = await sharp('src/assets/fotos/media-manga.jpg')
+    .resize(fotoW, H, { fit: 'cover', position: 'attention' })
+    .grayscale()
+    .linear(1.12, -14)
+    .toBuffer();
+  const logoOg = await sharp(logoPng).resize(470).png().toBuffer();
+  const linea = await sharp({ create: { width: 4, height: H, channels: 4, background: { r: 255, g: 204, b: 0, alpha: 1 } } }).png().toBuffer();
+  await sharp({ create: { width: W, height: H, channels: 4, background: NEGRO } })
+    .composite([
+      { input: foto, left: 0, top: 0 },
+      { input: linea, left: fotoW, top: 0 },
+      { input: logoOg, left: fotoW + Math.round((W - fotoW - 470) / 2), top: Math.round((H - 470) / 2) },
+    ])
+    .jpeg({ quality: 84, mozjpeg: true })
+    .toFile('public/og.jpg');
+  console.log('public/og.jpg');
+}
+
+// ---------- Grano (textura sutil del fondo) ----------
+// Ruido de un canal con 8 niveles: pesa pocos KB y se usa con opacidad muy baja.
+{
+  const L = 128;
+  const px = Buffer.alloc(L * L);
+  for (let i = 0; i < L * L; i++) px[i] = Math.floor(Math.random() * 8) * 36;
+  fs.mkdirSync('public/img', { recursive: true });
+  await sharp(px, { raw: { width: L, height: L, channels: 1 } }).png({ compressionLevel: 9, palette: true, colours: 8 }).toFile('public/img/grano.png');
+}
+
+console.log(`logo fuente ${LW}px → listo`);

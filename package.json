@@ -1,0 +1,28 @@
+{
+  "name": "tigre-tattoo-supply",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Landing de Tigre Tattoo Supply — tatuajes, piercings e insumos para tatuadores en Cali",
+  "scripts": {
+    "dev": "astro dev --port 5740",
+    "build": "astro build && node scripts/csp.mjs",
+    "preview": "node scripts/serve-dist.mjs 5741",
+    "imagenes": "node scripts/imagenes.mjs",
+    "fuentes": "node scripts/fuentes.mjs",
+    "encabezados": "node scripts/encabezados.mjs",
+    "verificar": "node scripts/verificar.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "^5.3.0",
+    "playwright-core": "^1.65.1",
+    "sharp": "^0.35.6",
+    "subset-font": "^2.9.0"
+  }
+}

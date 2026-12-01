@@ -1,0 +1,153 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/marca/logo-tigre.webp';
+import Icono from './Icono.astro';
+import { wa, type Mensaje } from '../data/negocio';
+
+// Líneas de producto del PDF del negocio. Sin fichas individuales ni precios: no hay datos
+// reales de referencias, así que se consulta el catálogo por WhatsApp.
+const lineas: { id?: string; num: string; nombre: string; detalle: string; cta: string; msg: Mensaje }[] = [
+  { num: '01', nombre: 'Insumos para tatuadores', detalle: 'Material y suministros para tatuar.', cta: 'Consultar', msg: 'insumos' },
+  { num: '02', nombre: 'Joyería para piercing', detalle: 'Joyas para perforaciones.', cta: 'Consultar', msg: 'joyeria' },
+  { id: 'accesorios', num: '03', nombre: 'Gorras, camisas y accesorios', detalle: 'Streetwear y accesorios para fumadores.', cta: 'Consultar', msg: 'accesorios' },
+];
+---
+<section class="seccion supply" id="insumos" aria-labelledby="supply-titulo">
+  <div class="contenedor supply__in">
+    <div class="supply__marca" aria-hidden="true">
+      <div class="supply__logo" data-parallax="-0.04">
+        <Image src={logo} widths={[240, 360, 500, 720, 960]} sizes="(min-width: 1024px) min(31rem, 36vw), (min-width: 640px) 22rem, 14rem" width={560} height={560} alt="" loading="lazy" decoding="async" />
+      </div>
+      <p class="supply__nota">Supply PRO</p>
+    </div>
+
+    <div class="supply__contenido">
+      <p class="rotulo" data-revelar><b>03</b> Tienda · Supply</p>
+      <h2 class="display supply__titulo" id="supply-titulo" data-revelar>Todo para<br />tatuar<span class="punto">.</span></h2>
+      <p class="lead" data-revelar>Insumos para tatuadores, joyería para piercing y streetwear. Pregunta por la referencia que buscas y te confirmamos disponibilidad por WhatsApp.</p>
+
+      <ol class="lineas">
+        {lineas.map((l) => (
+          <li class="linea" id={l.id} data-revelar>
+            <span class="linea__num">{l.num}</span>
+            <div class="linea__txt">
+              <h3 class="display linea__nombre">{l.nombre}</h3>
+              <p class="linea__detalle">{l.detalle}</p>
+            </div>
+            <a class="boton boton--sm linea__cta" href={wa(l.msg)} target="_blank" rel="noopener noreferrer" aria-label={`${l.cta} ${l.nombre.toLowerCase()} por WhatsApp`}>{l.cta} <Icono nombre="flecha" /></a>
+          </li>
+        ))}
+      </ol>
+
+      <div class="catalogo" data-revelar>
+        <p><strong>¿Buscas algo puntual?</strong> Envíanos la foto o el nombre del producto y te decimos si lo tenemos.</p>
+        <a class="boton boton--linea" href={wa('catalogo')} target="_blank" rel="noopener noreferrer"><Icono nombre="whatsapp" /> Pedir catálogo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .supply { background: var(--carbon); overflow: hidden; }
+  .supply__in {
+    display: grid;
+    gap: clamp(3rem, 6vw, 5rem);
+  }
+  .supply__marca {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 1.5rem;
+  }
+  .supply__logo {
+    width: min(100%, 31rem);
+    aspect-ratio: 1;
+    filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.6));
+  }
+  .supply__logo :global(img) { width: 100%; height: 100%; }
+  .supply__nota {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--texto-3);
+  }
+
+  .supply__contenido { display: grid; gap: 1.6rem; align-content: start; }
+  .supply__titulo { font-size: clamp(3.6rem, 9vw, 8.75rem); line-height: 0.84; }
+
+  /* ---------- Líneas de producto ---------- */
+  .lineas { margin-top: clamp(1rem, 3vw, 2.5rem); border-top: 1px solid var(--linea-2); }
+  .linea {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    padding: clamp(1.25rem, 2.4vw, 1.9rem) 0;
+    border-bottom: 1px solid var(--linea-2);
+    isolation: isolate;
+  }
+  .linea::before {
+    content: '';
+    position: absolute;
+    inset: 0 calc(var(--pad) * -0.5);
+    z-index: -1;
+    background: var(--grafito-2);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.5s var(--ease);
+  }
+  .linea__num {
+    align-self: start;
+    padding-top: 0.55rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--amarillo);
+  }
+  .linea__nombre {
+    font-size: clamp(1.9rem, 3.3vw, 3.1rem);
+    line-height: 0.92;
+    transition: transform 0.55s var(--ease), color 0.3s;
+  }
+  .linea__detalle {
+    margin-top: 0.45rem;
+    font-size: 0.92rem;
+    color: var(--texto-2);
+    font-weight: 300;
+  }
+  @media (hover: hover) {
+    .linea:hover::before { transform: scaleY(1); }
+    .linea:hover .linea__nombre { transform: translateX(0.6rem); }
+  }
+
+  .catalogo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    margin-top: clamp(1rem, 2vw, 1.5rem);
+    padding: clamp(1.25rem, 2.4vw, 1.75rem);
+    border: 1px dashed var(--linea-2);
+  }
+  .catalogo p { max-width: 30rem; color: var(--texto-2); font-weight: 300; }
+  .catalogo strong { color: var(--blanco); font-weight: 600; }
+
+  @media (min-width: 1024px) {
+    .supply__in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+    .supply__marca { position: sticky; top: calc(var(--cab) + 3rem); padding-top: 1rem; }
+  }
+  @media (max-width: 1023px) {
+    .supply__marca { order: 2; }
+    .supply__logo { width: min(72%, 22rem); }
+  }
+  @media (max-width: 639px) {
+    .supply__logo { width: min(56%, 14rem); }
+    .linea { grid-template-columns: 2rem minmax(0, 1fr); }
+    .linea__cta { grid-column: 2; justify-self: start; }
+    .catalogo .boton { width: 100%; }
+  }
+</style>

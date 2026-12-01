@@ -1,0 +1,350 @@
+/* ==========================================================================
+   TIGRE TATTOO SUPPLY — sistema visual
+   Negro profundo + amarillo del logo (#FFCC00) + blanco cálido. Esquinas rectas.
+   ========================================================================== */
+
+:root {
+  --negro: #0a0a0a;
+  --carbon: #101010;
+  --grafito: #171717;
+  --grafito-2: #1f1f1f;
+  --blanco: #f6f4ef;
+  --texto-2: rgba(246, 244, 239, 0.72);
+  --texto-3: rgba(246, 244, 239, 0.58);
+  --linea: rgba(246, 244, 239, 0.12);
+  --linea-2: rgba(246, 244, 239, 0.24);
+  --amarillo: #ffcc00;
+
+  --f-display: 'Archivo Condensada', 'Condensada Respaldo', 'Arial Narrow', Impact, sans-serif;
+  --f-texto: 'Archivo', 'Texto Respaldo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --pad: clamp(1.25rem, 4.4vw, 4rem);
+  --max: 1440px;
+  --cab: 5.25rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --ease-io: cubic-bezier(0.7, 0, 0.2, 1);
+
+  color-scheme: dark;
+}
+
+@media (max-width: 1099px) {
+  :root { --cab: 4.25rem; }
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--cab) - 1px);
+  background: var(--negro);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+body {
+  min-height: 100vh;
+  background: var(--negro);
+  color: var(--blanco);
+  font-family: var(--f-texto);
+  font-size: 1rem;
+  line-height: 1.6;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+img, picture, svg, video { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+ul, ol { list-style: none; padding: 0; }
+h1, h2, h3, h4 { font-weight: inherit; font-size: inherit; line-height: inherit; }
+[hidden] { display: none !important; }
+::selection { background: var(--amarillo); color: var(--negro); }
+
+:focus-visible {
+  outline: 2px solid var(--amarillo);
+  outline-offset: 3px;
+}
+
+/* Grano muy sutil sobre todo el sitio: da profundidad al negro. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  background: url('/img/grano.png') repeat;
+  background-size: 128px;
+  opacity: 0.035;
+}
+
+.sr {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+.saltar {
+  position: fixed;
+  top: 0.75rem; left: 0.75rem;
+  z-index: 200;
+  padding: 0.75rem 1.1rem;
+  background: var(--amarillo);
+  color: var(--negro);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: translateY(-160%);
+  transition: transform 0.2s;
+}
+.saltar:focus { transform: none; }
+
+.contenedor {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+/* ---------- Tipografía ---------- */
+.display {
+  font-family: var(--f-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.88;
+  letter-spacing: -0.004em;
+  font-kerning: normal;
+}
+.h2 {
+  font-size: clamp(2.75rem, 5.6vw, 5.25rem);
+}
+.rotulo {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--texto-2);
+}
+.rotulo b {
+  color: var(--amarillo);
+  font-weight: 700;
+}
+.rotulo::after {
+  content: '';
+  width: 3.5rem;
+  height: 1px;
+  background: var(--linea-2);
+}
+.texto-2 { color: var(--texto-2); }
+@media (max-width: 639px) {
+  .solo-amplio { display: none; }
+}
+.lead {
+  font-size: clamp(1.02rem, 1.15vw, 1.14rem);
+  line-height: 1.6;
+  color: var(--texto-2);
+  max-width: 34rem;
+  font-weight: 300;
+}
+.punto { color: var(--amarillo); }
+
+/* ---------- Botones y enlaces ---------- */
+.boton {
+  --bg: var(--amarillo);
+  --fg: var(--negro);
+  --bg-hover: var(--blanco);
+  --fg-hover: var(--negro);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  min-height: 3.25rem;
+  padding: 0.9rem 1.6rem;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--bg);
+  font-family: var(--f-texto);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+  transition: color 0.35s var(--ease), border-color 0.35s var(--ease), transform 0.15s;
+}
+.boton::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: var(--bg-hover);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.5s var(--ease);
+}
+.boton:active { transform: translateY(1px); }
+.boton svg { flex: none; width: 1.05em; height: 1.05em; transition: transform 0.35s var(--ease); }
+@media (hover: hover) {
+  .boton:hover { color: var(--fg-hover); border-color: var(--bg-hover); }
+  .boton:hover::before { transform: scaleX(1); transform-origin: left center; }
+  .boton:hover .flecha { transform: translateX(4px); }
+  .boton:hover .flecha-diag { transform: translate(2px, -2px); }
+}
+.boton--linea {
+  --bg: transparent;
+  --fg: var(--blanco);
+  --bg-hover: var(--blanco);
+  border-color: var(--linea-2);
+}
+.boton--negro {
+  --bg: var(--negro);
+  --fg: var(--amarillo);
+  --bg-hover: var(--blanco);
+  --fg-hover: var(--negro);
+}
+.boton--sm { min-height: 2.75rem; padding: 0.7rem 1.15rem; font-size: 0.7rem; }
+
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding-block: 0.4rem;
+  background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
+  transition: background-size 0.45s var(--ease), color 0.3s;
+}
+.enlace svg { width: 1em; height: 1em; transition: transform 0.35s var(--ease); }
+@media (hover: hover) {
+  .enlace:hover { background-size: 0% 1px; background-position: right bottom; }
+  .enlace:hover .flecha { transform: translateX(4px); }
+  .enlace:hover .flecha-diag { transform: translate(2px, -2px); }
+}
+
+/* ---------- Fotos: blanco y negro editorial; color al pasar el cursor ---------- */
+.marco { position: relative; }
+.foto {
+  position: relative;
+  overflow: hidden;
+  background: var(--grafito);
+}
+.foto picture { position: absolute; inset: 0; }
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.08) brightness(0.9);
+  transition: filter 0.8s var(--ease), transform 1.4s var(--ease);
+}
+@media (hover: hover) {
+  .foto--viva:hover img,
+  a:hover > .marco .foto--viva img,
+  .tile:hover .foto--viva img { filter: grayscale(0) contrast(1.02) brightness(0.96); transform: scale(1.035); }
+}
+/* Marcas de corte (guiño a la plancha de impresión / al esténcil). */
+.marcas {
+  --c: var(--amarillo);
+  --l: 14px;
+  position: absolute;
+  inset: -9px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--c), var(--c)) left top / var(--l) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) left top / 1px var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) right top / var(--l) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) right top / 1px var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) left bottom / var(--l) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) left bottom / 1px var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) right bottom / var(--l) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) right bottom / 1px var(--l) no-repeat;
+}
+.pie-foto {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.85rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--texto-3);
+}
+.pie-foto b { color: var(--blanco); font-weight: 600; }
+
+/* ---------- Secciones ---------- */
+.seccion {
+  position: relative;
+  padding-block: clamp(4.5rem, 9vw, 7.5rem);
+}
+.seccion + .seccion { border-top: 1px solid var(--linea); }
+.cabeza {
+  display: grid;
+  gap: 1.75rem 3rem;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+@media (min-width: 1024px) {
+  .cabeza { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; }
+  .cabeza .lead { justify-self: end; }
+}
+.cabeza .rotulo { grid-column: 1 / -1; }
+
+/* Línea amarilla que se dibuja al entrar en pantalla. */
+.trazo {
+  display: block;
+  height: 2px;
+  width: 4.5rem;
+  background: var(--amarillo);
+  transform-origin: left center;
+}
+
+/* ---------- Aparición al hacer scroll ---------- */
+html.js [data-revelar] {
+  transition: opacity 0.9s var(--ease), transform 1s var(--ease);
+  transition-delay: var(--retraso, 0s);
+}
+html.js [data-revelar]:not(.visible) {
+  opacity: 0;
+  transform: translate3d(0, 2rem, 0);
+}
+html.js .trazo[data-revelar] { transition: transform 1.1s var(--ease-io); transition-delay: var(--retraso, 0.15s); }
+html.js .trazo[data-revelar]:not(.visible) { opacity: 1; transform: scaleX(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-revelar]:not(.visible) { transform: none; }
+  html.js [data-revelar] { transition-duration: 0.5s; }
+  .foto img { transition: filter 0.3s; }
+  .foto--viva:hover img, .tile:hover .foto--viva img { transform: none; }
+}
+
+/* ---------- Barra de progreso de lectura (CSS puro donde hay scroll-timeline) ---------- */
+.progreso {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 120;
+  height: 2px;
+  background: var(--amarillo);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  .progreso { animation: progreso linear both; animation-timeline: scroll(root block); }
+}
+@keyframes progreso { to { transform: scaleX(1); } }
+@supports not (animation-timeline: scroll()) {
+  .progreso { display: none; }
+}

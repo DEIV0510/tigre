@@ -1,0 +1,27 @@
+/* Generado por scripts/fuentes.mjs — no editar a mano. */
+@font-face {
+  font-family: 'Archivo Condensada';
+  src: url('/fonts/archivo-condensada.5279b425.woff2') format('woff2');
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Archivo';
+  src: url('/fonts/archivo.eddbd2b4.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+/* Respaldos con métricas parecidas mientras llega la fuente (menos salto de texto). */
+@font-face {
+  font-family: 'Condensada Respaldo';
+  src: local('Arial Narrow Bold'), local('ArialNarrow-Bold'), local('Roboto Condensed Bold'), local('Arial Bold');
+  font-weight: 700 900;
+  size-adjust: 92%;
+}
+@font-face {
+  font-family: 'Texto Respaldo';
+  src: local('Arial'), local('Helvetica'), local('Roboto');
+  size-adjust: 102%;
+}
