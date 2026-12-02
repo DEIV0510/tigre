@@ -304,21 +304,21 @@ body::after {
 /* Altos medidos con scripts/qa/capturas.mjs (2026-12-02). */
 #servicios { --alto-estimado: 1749px; }
 #tatuajes { --alto-estimado: 1607px; }
-#piercings { --alto-estimado: 2271px; }
+#piercings { --alto-estimado: 2537px; }
 #perfumes { --alto-estimado: 1025px; }
 #insumos { --alto-estimado: 1375px; }
 #contacto { --alto-estimado: 923px; }
 @media (min-width: 640px) and (max-width: 1023px) {
   #servicios { --alto-estimado: 1983px; }
   #tatuajes { --alto-estimado: 1670px; }
-  #piercings { --alto-estimado: 2130px; }
+  #piercings { --alto-estimado: 2319px; }
   #perfumes { --alto-estimado: 1615px; }
   #contacto { --alto-estimado: 1200px; }
 }
 @media (max-width: 639px) {
   #servicios { --alto-estimado: 2200px; }
   #tatuajes { --alto-estimado: 950px; }
-  #piercings { --alto-estimado: 1400px; }
+  #piercings { --alto-estimado: 1427px; }
   #perfumes { --alto-estimado: 1190px; }
   #insumos { --alto-estimado: 1490px; }
   #contacto { --alto-estimado: 1330px; }

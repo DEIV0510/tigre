@@ -11,6 +11,7 @@ import palomas from '../assets/fotos/tatuajes/cuello-palomas.jpg';
 import planetas from '../assets/fotos/tatuajes/fine-line-planetas.jpg';
 import pareja from '../assets/fotos/tatuajes/fine-line-pareja.jpg';
 import blessed from '../assets/fotos/tatuajes/lettering-blessed.jpg';
+import manos from '../assets/fotos/tatuajes/manos-fine-line.jpg';
 import Icono from './Icono.astro';
 import { REDES, wa } from '../data/negocio';
 
@@ -29,9 +30,11 @@ const trabajos = [
   { foto: planetas, titulo: 'Fine line', detalle: 'Hombro', alt: 'Luna, planeta y estrellas en línea fina sobre el hombro.', pos: '55% 45%' },
   { foto: pareja, titulo: 'Fine line a juego', detalle: 'Antebrazos', alt: 'Dos antebrazos con tatuajes finos a juego de luna y estrellas.', pos: '50% 45%' },
   { foto: blessed, titulo: 'Lettering «blessed»', detalle: 'Mano', alt: 'Palabra «blessed» en letra cursiva sobre el canto de la mano, con el logo de Tigre al fondo.', pos: '50% 50%' },
+  // Traía el nombre y la fecha de una persona: se publican tapados (scripts/imagenes.mjs, TAPADAS).
+  { foto: manos, titulo: 'Manos en fine line', detalle: 'Brazo', alt: 'Tatuaje en línea fina de una mano adulta que sostiene la mano de un bebé, con un corazón rojo, en el brazo. El nombre y la fecha están tapados con una franja negra.', pos: '50% 35%' },
 ];
 const VISIBLES = 8;
-const extra = trabajos.length - VISIBLES + 1; // + la tarjeta de Instagram
+const extra = trabajos.length - VISIBLES;
 ---
 <section class="seccion experiencia" id="tatuajes" aria-labelledby="experiencia-titulo">
   <div class="contenedor">
@@ -57,10 +60,10 @@ const extra = trabajos.length - VISIBLES + 1; // + la tarjeta de Instagram
           </figure>
         </li>
       ))}
-      <li class="galeria__item extra" data-revelar>
+      <li class="galeria__item galeria__item--ig extra" data-revelar>
         <a class="galeria__ig" href={instagram.url} target="_blank" rel="noopener noreferrer">
           <Icono nombre="instagram" clase="galeria__ig-icono" />
-          <span class="display galeria__ig-titulo">Más trabajos<br />en Instagram</span>
+          <span class="display galeria__ig-titulo">Más trabajos <br />en Instagram</span>
           <span class="galeria__ig-usuario">{instagram.usuario} <Icono nombre="flecha-diag" /></span>
         </a>
       </li>
@@ -89,7 +92,8 @@ const extra = trabajos.length - VISIBLES + 1; // + la tarjeta de Instagram
     --desfase: clamp(2rem, 4.5vw, 4rem);
     padding-bottom: var(--desfase);
   }
-  .galeria__item:nth-child(even) { position: relative; top: var(--desfase); }
+  .galeria__item { position: relative; }
+  .galeria__item:nth-child(even) { top: var(--desfase); }
   .galeria__item .foto { aspect-ratio: 3 / 4; }
   .foto[data-pos='50% 40%'] :global(img) { object-position: 50% 40%; }
   .foto[data-pos='50% 35%'] :global(img) { object-position: 50% 35%; }
@@ -143,6 +147,22 @@ const extra = trabajos.length - VISIBLES + 1; // + la tarjeta de Instagram
     .galeria__ig:hover { background: var(--grafito); border-color: var(--linea-2); }
     .galeria__ig:hover::before { transform: scaleX(1); }
     .galeria__ig:hover .galeria__ig-usuario :global(svg) { transform: translate(2px, -2px); }
+  }
+
+  /* Con 12 trabajos (3 filas de 4 o 4 de 3), Instagram cierra la galería en una franja a lo ancho.
+     El margen deja pasar el desfase de las columnas pares de la fila anterior. */
+  @media (min-width: 640px) {
+    .galeria__item--ig { grid-column: 1 / -1; top: 0 !important; margin-top: var(--desfase); }
+    .galeria.abierta { padding-bottom: 0; }
+    .galeria__ig {
+      aspect-ratio: auto;
+      flex-direction: row;
+      align-items: center;
+      gap: clamp(1rem, 2vw, 1.75rem);
+      padding: clamp(1.25rem, 2vw, 1.75rem) clamp(1.25rem, 2.5vw, 2.25rem);
+    }
+    .galeria__ig-titulo { margin-right: auto; font-size: clamp(1.6rem, 2.6vw, 2.5rem); }
+    .galeria__ig-titulo br { display: none; }
   }
 
   @media (min-width: 640px) and (max-width: 1023px) {

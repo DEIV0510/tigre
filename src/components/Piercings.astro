@@ -11,6 +11,9 @@ import labret from '../assets/fotos/piercings/labret.jpg';
 import lengua from '../assets/fotos/piercings/lengua.jpg';
 import industrial from '../assets/fotos/piercings/industrial.jpg';
 import ombligo from '../assets/fotos/piercings/ombligo.jpg';
+import pezonBarra from '../assets/fotos/piercings/pezon-barra.jpg';
+import pezonCorazones from '../assets/fotos/piercings/pezon-corazones.jpg';
+import pezonOmbligo from '../assets/fotos/piercings/pezon-ombligo.jpg';
 import Icono from './Icono.astro';
 import { wa } from '../data/negocio';
 
@@ -29,6 +32,10 @@ const otras = [
   { foto: lengua, nombre: 'Lengua', alt: 'Piercing en la punta de la lengua.' },
   { foto: labret, nombre: 'Labret', alt: 'Labret lateral en el labio inferior.' },
   { foto: ombligo, nombre: 'Ombligo', alt: 'Piercing de ombligo con joya colgante.' },
+  // Pezón: el cliente pidió publicarlas con el pezón tapado (scripts/imagenes.mjs, TAPADAS).
+  { foto: pezonBarra, nombre: 'Pezón', alt: 'Piercing de pezón con barra recta; el pezón está tapado con un círculo negro.', pos: '50% 37%' },
+  { foto: pezonCorazones, nombre: 'Pezón con corazones', alt: 'Piercing de pezón con joyas en forma de corazón con piedras rosadas; el pezón está tapado con un círculo negro.', pos: '50% 34%' },
+  { foto: pezonOmbligo, nombre: 'Pezón y ombligo', alt: 'Piercing de pezón con barra recta y piercing de ombligo; el pezón está tapado con un círculo negro.', pos: '50% 78%' },
 ];
 ---
 <section class="seccion piercings" id="piercings" aria-labelledby="piercings-titulo">
@@ -62,18 +69,24 @@ const otras = [
 
     <!-- Otras perforaciones -->
     <div class="otras">
-      <p class="otras__tit" data-revelar><span class="display">Otras perforaciones</span><span class="otras__cuenta">{otras.length} estilos</span></p>
+      <p class="otras__tit" data-revelar><span class="display">Otras perforaciones</span><span class="otras__cuenta">{otras.length} trabajos</span></p>
       <ul class="otras__lista">
         {otras.map((o) => (
           <li data-revelar>
             <figure>
-              <div class="foto foto--viva">
+              <div class="foto foto--viva" data-pos={o.pos}>
                 <Picture src={o.foto} formats={['avif']} fallbackFormat="webp" widths={[240, 360, 480, 640]} sizes="(min-width: 1024px) 22vw, (min-width: 640px) 30vw, 60vw" quality={56} alt={o.alt} loading="lazy" decoding="async" />
               </div>
               <figcaption class="pie-foto"><b>{o.nombre}</b></figcaption>
             </figure>
           </li>
         ))}
+        <li class="otras__mas" data-revelar>
+          <a class="otras__mas-enlace" href={wa('piercings')} target="_blank" rel="noopener noreferrer">
+            <span class="display otras__mas-tit">¿Buscas otra<br /> perforación?</span>
+            <span class="otras__mas-pie"><Icono nombre="whatsapp" /> Pregúntanos <Icono nombre="flecha-diag" /></span>
+          </a>
+        </li>
       </ul>
       <div class="otras__accion" data-revelar>
         <a class="boton boton--linea" href={wa('piercings')} target="_blank" rel="noopener noreferrer"><Icono nombre="whatsapp" /> Consultar por piercings</a>
@@ -185,7 +198,58 @@ const otras = [
   }
   .otras__lista .foto { aspect-ratio: 1 / 1; }
   .otras__lista :global(img) { object-position: 50% 42%; }
+  .foto[data-pos='50% 37%'] :global(img) { object-position: 50% 37%; }
+  .foto[data-pos='50% 34%'] :global(img) { object-position: 50% 34%; }
+  .foto[data-pos='50% 78%'] :global(img) { object-position: 50% 78%; }
   .otras__accion { display: flex; justify-content: center; margin-top: clamp(2rem, 3.5vw, 3rem); }
+
+  /* Cierre de la cuadrícula: completa la última fila (11 fotos + esta = 12, en 4 o 3 columnas). */
+  .otras__mas-enlace {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    aspect-ratio: 1 / 1;
+    padding: clamp(1rem, 1.8vw, 1.6rem);
+    background: var(--carbon);
+    border: 1px solid var(--linea);
+    overflow: hidden;
+    transition: background-color 0.45s var(--ease), border-color 0.45s var(--ease);
+  }
+  .otras__mas-enlace::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--amarillo);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s var(--ease);
+  }
+  .otras__mas-tit { font-size: clamp(1.7rem, 2.5vw, 2.5rem); line-height: 0.92; }
+  .otras__mas-pie {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--texto-2);
+  }
+  .otras__mas-pie :global(svg) { width: 1rem; height: 1rem; transition: transform 0.35s var(--ease); }
+  .otras__mas-pie :global(svg:first-child) { color: var(--amarillo); }
+  @media (hover: hover) {
+    .otras__mas-enlace:hover { background: var(--grafito); border-color: var(--linea-2); }
+    .otras__mas-enlace:hover::before { transform: scaleX(1); }
+    .otras__mas-enlace:hover .otras__mas-pie :global(svg:last-child) { transform: translate(2px, -2px); }
+  }
+  @media (min-width: 640px) {
+    .otras__accion { display: none; }
+  }
 
   @media (min-width: 640px) and (max-width: 1023px) {
     .otras__lista { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -203,6 +267,7 @@ const otras = [
     }
     .otras__lista::-webkit-scrollbar { display: none; }
     .otras__lista li { flex: 0 0 56%; scroll-snap-align: start; }
+    .otras__lista .otras__mas { display: none; }
     .otras__accion .boton { width: 100%; }
   }
 </style>

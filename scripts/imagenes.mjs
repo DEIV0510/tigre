@@ -84,8 +84,9 @@ const FOTOS = [
 ].map((f) => ({ ...f, carpeta: f.id.startsWith('piercing') ? 'piercings' : 'tatuajes' }));
 
 // Fotos que mandó el cliente por WhatsApp (2026-12-02), en _material/whatsapp/wa-NN.jpg.
-// Fuera: 5 con el pecho descubierto (wa-04, 05, 09, 10, 19), una con nombre y fecha de un
-// cliente (wa-23) y repetidas o menos claras (wa-06, 26, 29, 33).
+// Las de piercing de pezón (wa-05, 10, 19) y la del tatuaje con nombre y fecha (wa-23) se
+// publican con la zona tapada (más abajo, TAPADAS). Fuera: wa-04 y wa-09 (el mismo piercing que
+// wa-05 y wa-10, desde otro ángulo) y repetidas o menos claras (wa-06, 26, 29, 33).
 const WA = [
   // Tatuajes
   ['tatuajes', 'lettering-columna', 7],
@@ -126,6 +127,36 @@ for (const f of FOTOS) {
     .jpeg({ quality: 90, mozjpeg: true })
     .toFile(salida);
   console.log(`${salida}: ${info.width}×${info.height} ${(info.size / 1024).toFixed(0)} KB`);
+}
+
+// ---------- Fotos con una zona tapada (pedido del cliente, 2026-12-02) ----------
+// · Piercing de pezón: una elipse negra tapa el pezón; la joya queda a la vista.
+// · Tatuaje con nombre y fecha de una persona: una franja negra tapa el texto.
+// Relleno opaco, no desenfoque (no se puede revertir), y se aplica sobre el original antes de
+// guardar: lo tapado no llega al repositorio. Medidas en píxeles del original (720×1280).
+const TAPADAS = [
+  { carpeta: 'piercings', id: 'pezon-barra', n: 5, elipses: [[394, 565, 33, 36]] },
+  { carpeta: 'piercings', id: 'pezon-corazones', n: 10, elipses: [[351, 547, 35, 37]] },
+  { carpeta: 'piercings', id: 'pezon-ombligo', n: 19, elipses: [[363, 575, 27, 30]] },
+  { carpeta: 'tatuajes', id: 'manos-fine-line', n: 23, rects: [[281, 566, 149, 80]] },
+];
+for (const t of TAPADAS) {
+  const src = path.join(MATERIAL, `whatsapp/wa-${String(t.n).padStart(2, '0')}.jpg`);
+  const base = sharp(src).rotate();
+  const { width, height } = await base.metadata();
+  const formas = [
+    ...(t.elipses || []).map(([cx, cy, rx, ry]) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`),
+    ...(t.rects || []).map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`),
+  ].join('');
+  const capa = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><g fill="#0A0A0A">${formas}</g></svg>`);
+  const tapada = await base.composite([{ input: capa, left: 0, top: 0 }]).png().toBuffer();
+  fs.mkdirSync(`src/assets/fotos/${t.carpeta}`, { recursive: true });
+  const salida = `src/assets/fotos/${t.carpeta}/${t.id}.jpg`;
+  const info = await sharp(tapada)
+    .resize({ width: 1600, withoutEnlargement: true })
+    .jpeg({ quality: 90, mozjpeg: true })
+    .toFile(salida);
+  console.log(`${salida} (tapada): ${info.width}×${info.height} ${(info.size / 1024).toFixed(0)} KB`);
 }
 
 // ---------- Imagen para redes (Open Graph 1200×630) ----------
