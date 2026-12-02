@@ -6,13 +6,15 @@ import Hero from '../components/Hero.astro';
 import Banda from '../components/Banda.astro';
 import Servicios from '../components/Servicios.astro';
 import Experiencia from '../components/Experiencia.astro';
+import Piercings from '../components/Piercings.astro';
+import Perfumes from '../components/Perfumes.astro';
 import Supply from '../components/Supply.astro';
 import Contacto from '../components/Contacto.astro';
 import Pie from '../components/Pie.astro';
 
-const titulo = 'Tigre Tattoo Supply · Tatuajes, piercings e insumos para tatuadores en Cali';
+const titulo = 'Tigre Tattoo Supply · Tatuajes, piercings, perfumes e insumos en Cali';
 const descripcion =
-  'Estudio de tatuajes y piercings y tienda de insumos para tatuadores en Cali: joyería para piercing, gorras, camisas y accesorios. Cra. 39 #39-90, Antonio Nariño. Escríbenos por WhatsApp.';
+  'Tatuajes, piercings y micro dermal en Cali. Tienda de insumos para tatuadores, joyería para piercing, perfumes y streetwear. Cra. 39 #39-90, Antonio Nariño.';
 ---
 <Base titulo={titulo} descripcion={descripcion}>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -24,6 +26,8 @@ const descripcion =
     <Banda />
     <Servicios />
     <Experiencia />
+    <Piercings />
+    <Perfumes />
     <Supply />
     <Contacto />
   </main>

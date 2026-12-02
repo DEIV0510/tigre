@@ -74,16 +74,52 @@ fs.writeFileSync('public/favicon.ico', ico([{ lado: 32, buf: fav32 }, { lado: 48
 
 // ---------- Fotos reales (Instagram del negocio) ----------
 // Se descartaron las que muestran nombre y fecha de un cliente (lettering «Sebastián 20-09-2026»).
-export const FOTOS = [
+const FOTOS = [
   { id: 'media-manga', src: 'instagram/DTn7tUOGOGp-1.jpg' },
   { id: 'ornamental-flores', src: 'instagram/DgX1f7UFCOI-2.jpg' },
   { id: 'piercing-ombligo', src: 'instagram/DfmzgDRAYwe-1.jpg' },
   { id: 'retrato-mascota', src: 'instagram/DUey2ZxjhMh-1.jpg' },
   { id: 'lettering-mano', src: 'instagram/DfLCq3fGNc9-2.jpg' },
   { id: 'alas-antebrazo', src: 'instagram/DfmzEyJlGD--2.jpg' },
+].map((f) => ({ ...f, carpeta: f.id.startsWith('piercing') ? 'piercings' : 'tatuajes' }));
+
+// Fotos que mandó el cliente por WhatsApp (2026-12-02), en _material/whatsapp/wa-NN.jpg.
+// Fuera: 5 con el pecho descubierto (wa-04, 05, 09, 10, 19), una con nombre y fecha de un
+// cliente (wa-23) y repetidas o menos claras (wa-06, 26, 29, 33).
+const WA = [
+  // Tatuajes
+  ['tatuajes', 'lettering-columna', 7],
+  ['tatuajes', 'fine-line-pareja', 12],
+  ['tatuajes', 'mariposas-costillas', 13],
+  ['tatuajes', 'cerezo-cuello', 18],
+  ['tatuajes', 'lettering-blessed', 20],
+  ['tatuajes', 'fine-line-planetas', 21],
+  ['tatuajes', 'flores-costado', 27],
+  ['tatuajes', 'cuello-palomas', 32],
+  // Micro dermal (lo más pedido según el cliente)
+  ['piercings', 'dermal-espalda-baja', 3],
+  ['piercings', 'dermal-pomulo', 31],
+  ['piercings', 'dermal-pomulo-hombre', 28],
+  // Otras perforaciones
+  ['piercings', 'nostril-estrella', 2],
+  ['piercings', 'nostril-aro', 25],
+  ['piercings', 'septum-medusa', 17],
+  ['piercings', 'ceja-labret', 16],
+  ['piercings', 'labret', 30],
+  ['piercings', 'lengua', 22],
+  ['piercings', 'industrial', 11],
+  ['piercings', 'ombligo', 24],
+  // Perfumes
+  ['perfumes', 'perfume-dolce-gabbana', 1],
+  ['perfumes', 'perfume-game-of-spades', 8],
+  ['perfumes', 'perfume-la-vie-est-belle', 14],
+  ['perfumes', 'perfume-hawas', 15],
 ];
+for (const [carpeta, id, n] of WA) FOTOS.push({ carpeta, id, src: `whatsapp/wa-${String(n).padStart(2, '0')}.jpg` });
+
 for (const f of FOTOS) {
-  const salida = `src/assets/fotos/${f.id}.jpg`;
+  fs.mkdirSync(`src/assets/fotos/${f.carpeta}`, { recursive: true });
+  const salida = `src/assets/fotos/${f.carpeta}/${f.id}.jpg`;
   const info = await sharp(path.join(MATERIAL, f.src))
     .rotate()
     .resize({ width: 1600, withoutEnlargement: true })
@@ -99,7 +135,7 @@ for (const f of FOTOS) {
   const W = 1200;
   const H = 630;
   const fotoW = 520;
-  const foto = await sharp('src/assets/fotos/media-manga.jpg')
+  const foto = await sharp('src/assets/fotos/tatuajes/media-manga.jpg')
     .resize(fotoW, H, { fit: 'cover', position: 'attention' })
     .grayscale()
     .linear(1.12, -14)

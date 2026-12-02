@@ -17,7 +17,7 @@ import { NAV, REDES, NEGOCIO, wa } from '../data/negocio';
       </ul>
     </nav>
 
-    <a class="boton boton--sm cabecera__cta" href={wa('general')} target="_blank" rel="noopener noreferrer">
+    <a class="boton boton--sm cabecera__cta" href={wa('general')} target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp">
       <Icono nombre="whatsapp" />
       <span>Consultar por WhatsApp</span>
     </a>
@@ -65,7 +65,7 @@ import { NAV, REDES, NEGOCIO, wa } from '../data/negocio';
     -webkit-backdrop-filter: blur(12px) saturate(1.1);
     backdrop-filter: blur(12px) saturate(1.1);
   }
-  @media (min-width: 1100px) {
+  @media (min-width: 1200px) {
     :global(.cabecera.con-fondo) { height: 4.25rem; }
   }
   .cabecera__in {
@@ -157,7 +157,7 @@ import { NAV, REDES, NEGOCIO, wa } from '../data/negocio';
   .hamburguesa[aria-expanded='true'] i:first-of-type { transform: rotate(45deg); }
   .hamburguesa[aria-expanded='true'] i:last-of-type { transform: rotate(-45deg); }
 
-  @media (max-width: 1099px) {
+  @media (max-width: 1199px) {
     .nav { display: none; }
     .hamburguesa { display: block; }
     .cabecera__in { gap: 0.75rem; }
@@ -167,7 +167,7 @@ import { NAV, REDES, NEGOCIO, wa } from '../data/negocio';
     .marca :global(.marca__logo) { width: 2.6rem; height: 2.6rem; }
     .marca__txt { font-size: 1.15rem; }
   }
-  @media (min-width: 640px) and (max-width: 1279px) {
+  @media (min-width: 640px) and (max-width: 1439px) {
     .cabecera__cta span { display: none; }
     .cabecera__cta::after { content: 'WhatsApp'; }
   }
@@ -241,7 +241,7 @@ import { NAV, REDES, NEGOCIO, wa } from '../data/negocio';
   .menu-movil__redes :global(svg) { width: 1.1rem; height: 1.1rem; }
   .menu-movil__dir { font-size: 0.8rem; color: var(--texto-3); }
 
-  @media (min-width: 1100px) {
+  @media (min-width: 1200px) {
     .menu-movil { display: none !important; }
   }
   @media (prefers-reduced-motion: reduce) {

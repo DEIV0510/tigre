@@ -27,7 +27,7 @@
   color-scheme: dark;
 }
 
-@media (max-width: 1099px) {
+@media (max-width: 1199px) {
   :root { --cab: 4.25rem; }
 }
 
@@ -288,9 +288,41 @@ body::after {
 /* ---------- Secciones ---------- */
 .seccion {
   position: relative;
-  padding-block: clamp(4.5rem, 9vw, 7.5rem);
+  --pad-seccion: clamp(4.5rem, 9vw, 7.5rem);
+  padding-block: var(--pad-seccion);
 }
 .seccion + .seccion { border-top: 1px solid var(--linea); }
+/* Las secciones fuera de pantalla no se calculan hasta que se acercan (carga más liviana).
+   El alto estimado se ajusta por tamaño de pantalla para que los saltos del menú caigan justo. */
+@supports (content-visibility: auto) {
+  main > .seccion:not(:first-child) {
+    content-visibility: auto;
+    /* El tamaño intrínseco es el de la caja de contenido: se resta el relleno de la sección. */
+    contain-intrinsic-size: auto calc(var(--alto-estimado, 1400px) - 2 * var(--pad-seccion));
+  }
+}
+/* Altos medidos con scripts/qa/capturas.mjs (2026-12-02). */
+#servicios { --alto-estimado: 1749px; }
+#tatuajes { --alto-estimado: 1607px; }
+#piercings { --alto-estimado: 2271px; }
+#perfumes { --alto-estimado: 1025px; }
+#insumos { --alto-estimado: 1375px; }
+#contacto { --alto-estimado: 923px; }
+@media (min-width: 640px) and (max-width: 1023px) {
+  #servicios { --alto-estimado: 1983px; }
+  #tatuajes { --alto-estimado: 1670px; }
+  #piercings { --alto-estimado: 2130px; }
+  #perfumes { --alto-estimado: 1615px; }
+  #contacto { --alto-estimado: 1200px; }
+}
+@media (max-width: 639px) {
+  #servicios { --alto-estimado: 2200px; }
+  #tatuajes { --alto-estimado: 950px; }
+  #piercings { --alto-estimado: 1400px; }
+  #perfumes { --alto-estimado: 1190px; }
+  #insumos { --alto-estimado: 1490px; }
+  #contacto { --alto-estimado: 1330px; }
+}
 .cabeza {
   display: grid;
   gap: 1.75rem 3rem;

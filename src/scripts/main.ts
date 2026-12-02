@@ -46,7 +46,7 @@ if (menu && boton) {
       boton.focus();
     }
   });
-  window.matchMedia('(min-width: 1100px)').addEventListener('change', (m) => m.matches && abrirMenu(false));
+  window.matchMedia('(min-width: 1200px)').addEventListener('change', (m) => m.matches && abrirMenu(false));
 }
 
 /* ---------- Aparición al entrar en pantalla ---------- */
@@ -178,3 +178,22 @@ mapa?.querySelector('[data-mapa-cargar]')?.addEventListener('click', () => {
   mapa.querySelector('[data-mapa-fachada]')?.remove();
   mapa.prepend(iframe);
 });
+
+/* ---------- Galería de tatuajes: «Ver más trabajos» ---------- */
+const verMas = document.querySelector<HTMLButtonElement>('[data-ver-mas]');
+const galeria = verMas ? document.getElementById(verMas.getAttribute('aria-controls') || '') : null;
+if (verMas && galeria) {
+  verMas.hidden = false;
+  verMas.addEventListener('click', () => {
+    galeria.classList.add('abierta');
+    verMas.setAttribute('aria-expanded', 'true');
+    verMas.hidden = true;
+    // El foco pasa al primer trabajo que aparece, para seguir leyendo desde ahí.
+    const primero = galeria.querySelector<HTMLElement>('.extra');
+    if (primero) {
+      primero.tabIndex = -1;
+      primero.focus({ preventScroll: true });
+      primero.scrollIntoView({ behavior: reducido.matches ? 'auto' : 'smooth', block: 'nearest' });
+    }
+  });
+}

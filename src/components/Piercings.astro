@@ -1,0 +1,208 @@
+---
+import { Picture } from 'astro:assets';
+import pomulo from '../assets/fotos/piercings/dermal-pomulo.jpg';
+import espalda from '../assets/fotos/piercings/dermal-espalda-baja.jpg';
+import pomuloHombre from '../assets/fotos/piercings/dermal-pomulo-hombre.jpg';
+import nostrilEstrella from '../assets/fotos/piercings/nostril-estrella.jpg';
+import nostrilAro from '../assets/fotos/piercings/nostril-aro.jpg';
+import septum from '../assets/fotos/piercings/septum-medusa.jpg';
+import cejaLabret from '../assets/fotos/piercings/ceja-labret.jpg';
+import labret from '../assets/fotos/piercings/labret.jpg';
+import lengua from '../assets/fotos/piercings/lengua.jpg';
+import industrial from '../assets/fotos/piercings/industrial.jpg';
+import ombligo from '../assets/fotos/piercings/ombligo.jpg';
+import Icono from './Icono.astro';
+import { wa } from '../data/negocio';
+
+// Micro dermal: lo más pedido según el cliente (pómulo y espalda baja).
+const dermal = [
+  { foto: pomulo, zona: 'Pómulo', alt: 'Micro dermal con brillante en el pómulo de una mujer.', clase: 'd1' },
+  { foto: espalda, zona: 'Espalda baja', alt: 'Dos micro dermal en la espalda baja, sobre la cintura del jean.', clase: 'd2' },
+  { foto: pomuloHombre, zona: 'Pómulo', alt: 'Micro dermal en el pómulo de un hombre con barba.', clase: 'd3' },
+];
+const otras = [
+  { foto: septum, nombre: 'Septum y medusa', alt: 'Aro en el septum, joya en el labio superior y nostril.' },
+  { foto: nostrilEstrella, nombre: 'Nostril', alt: 'Nostril con joya en forma de estrella.' },
+  { foto: industrial, nombre: 'Industrial', alt: 'Barra industrial en la parte alta de la oreja.' },
+  { foto: cejaLabret, nombre: 'Ceja y labret', alt: 'Piercing en la ceja y labret en el labio inferior.' },
+  { foto: nostrilAro, nombre: 'Nostril con aro', alt: 'Aro fino en la aleta de la nariz.' },
+  { foto: lengua, nombre: 'Lengua', alt: 'Piercing en la punta de la lengua.' },
+  { foto: labret, nombre: 'Labret', alt: 'Labret lateral en el labio inferior.' },
+  { foto: ombligo, nombre: 'Ombligo', alt: 'Piercing de ombligo con joya colgante.' },
+];
+---
+<section class="seccion piercings" id="piercings" aria-labelledby="piercings-titulo">
+  <div class="contenedor">
+    <header class="cabeza">
+      <p class="rotulo" data-revelar><b>03</b> Piercings</p>
+      <h2 class="display h2" id="piercings-titulo" data-revelar>Perforaciones y joyería en un mismo lugar<span class="punto">.</span></h2>
+      <p class="lead" data-revelar>Haz tu perforación en el estudio y escoge la joya en la tienda.</p>
+    </header>
+
+    <!-- Micro dermal destacado -->
+    <div class="dermal">
+      <div class="dermal__texto" data-revelar>
+        <p class="dermal__tendencia">En tendencia</p>
+        <h3 class="display dermal__titulo">Micro<br />dermal<span class="punto">.</span></h3>
+        <p class="texto-2">El más pedido del estudio: en el pómulo y en la espalda baja.</p>
+        <a class="boton" href={wa('dermal')} target="_blank" rel="noopener noreferrer"><Icono nombre="whatsapp" /> Agendar micro dermal</a>
+      </div>
+      {dermal.map((d) => (
+        <figure class:list={['dermal__foto', d.clase]} data-revelar>
+          <div class="marco">
+            <div class="foto foto--viva">
+              <Picture src={d.foto} formats={['avif']} fallbackFormat="webp" widths={[300, 440, 600, 720]} sizes={d.clase === 'd3' ? '(min-width: 1024px) 26vw, 45vw' : '(min-width: 1024px) 28vw, 45vw'} quality={56} alt={d.alt} loading="lazy" decoding="async" />
+            </div>
+            <span class="marcas" aria-hidden="true"></span>
+          </div>
+          <figcaption class="dermal__zona">{d.zona}</figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <!-- Otras perforaciones -->
+    <div class="otras">
+      <p class="otras__tit" data-revelar><span class="display">Otras perforaciones</span><span class="otras__cuenta">{otras.length} estilos</span></p>
+      <ul class="otras__lista">
+        {otras.map((o) => (
+          <li data-revelar>
+            <figure>
+              <div class="foto foto--viva">
+                <Picture src={o.foto} formats={['avif']} fallbackFormat="webp" widths={[240, 360, 480, 640]} sizes="(min-width: 1024px) 22vw, (min-width: 640px) 30vw, 60vw" quality={56} alt={o.alt} loading="lazy" decoding="async" />
+              </div>
+              <figcaption class="pie-foto"><b>{o.nombre}</b></figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      <div class="otras__accion" data-revelar>
+        <a class="boton boton--linea" href={wa('piercings')} target="_blank" rel="noopener noreferrer"><Icono nombre="whatsapp" /> Consultar por piercings</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ---------- Micro dermal ---------- */
+  .dermal {
+    display: grid;
+    gap: clamp(1rem, 1.8vw, 1.5rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dermal__texto {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 1.1rem;
+    justify-items: start;
+    align-content: start;
+  }
+  .dermal__tendencia {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--amarillo);
+  }
+  .dermal__tendencia::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--amarillo);
+    transform: rotate(45deg);
+  }
+  .dermal__titulo { font-size: clamp(3.4rem, 7vw, 7rem); line-height: 0.84; }
+  .dermal__texto .texto-2 { max-width: 22rem; font-weight: 300; }
+  .dermal__texto .boton { margin-top: 0.5rem; }
+
+  .dermal__foto { position: relative; }
+  .dermal__foto .foto { aspect-ratio: 3 / 4; }
+  .dermal__foto .foto::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(180deg, rgba(10, 10, 10, 0) 60%, rgba(10, 10, 10, 0.75) 100%);
+    pointer-events: none;
+  }
+  .dermal__zona {
+    position: absolute;
+    left: 1rem;
+    bottom: 0.9rem;
+    z-index: 2;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(1.4rem, 2.2vw, 2rem);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .d1 :global(img) { object-position: 50% 38%; }
+  .d2 :global(img) { object-position: 50% 42%; }
+  .d3 { display: none; }
+  @media (max-width: 1023px) {
+    .dermal__foto :global(.marcas) { display: none; }
+  }
+
+  @media (min-width: 1024px) {
+    .dermal {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr);
+      grid-template-rows: auto auto;
+      align-items: start;
+    }
+    .dermal__texto { grid-column: 1; grid-row: 1; padding-top: 0.5rem; }
+    .d1 { grid-column: 2; grid-row: 1 / 3; }
+    .d2 { grid-column: 3; grid-row: 1 / 3; position: relative; top: clamp(2rem, 4vw, 3.5rem); }
+    .d3 { display: block; grid-column: 1; grid-row: 2; align-self: end; max-width: 72%; }
+    .d3 .foto { aspect-ratio: 1 / 1; }
+    .d3 :global(img) { object-position: 50% 30%; }
+    .dermal__foto.d1 .foto, .dermal__foto.d2 .foto { aspect-ratio: 3 / 4.3; }
+  }
+
+  /* ---------- Otras perforaciones ---------- */
+  .otras { margin-top: clamp(4.5rem, 8vw, 7rem); }
+  .otras__tit {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: clamp(1.25rem, 2vw, 1.75rem);
+    border-bottom: 1px solid var(--linea-2);
+  }
+  .otras__tit .display { font-size: clamp(1.8rem, 3vw, 2.75rem); }
+  .otras__cuenta {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--texto-3);
+  }
+  .otras__lista {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 1.6vw, 1.5rem);
+  }
+  .otras__lista .foto { aspect-ratio: 1 / 1; }
+  .otras__lista :global(img) { object-position: 50% 42%; }
+  .otras__accion { display: flex; justify-content: center; margin-top: clamp(2rem, 3.5vw, 3rem); }
+
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .otras__lista { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 639px) {
+    .otras__lista {
+      display: flex;
+      gap: 0.75rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--pad);
+      margin-inline: calc(var(--pad) * -1);
+      padding: 0 var(--pad) 0.5rem;
+      scrollbar-width: none;
+    }
+    .otras__lista::-webkit-scrollbar { display: none; }
+    .otras__lista li { flex: 0 0 56%; scroll-snap-align: start; }
+    .otras__accion .boton { width: 100%; }
+  }
+</style>

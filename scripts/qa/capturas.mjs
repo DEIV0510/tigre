@@ -53,7 +53,7 @@ for (const t of TAMANOS) {
     const desbordes = [...document.querySelectorAll('body *')]
       .filter((el) => {
         const r = el.getBoundingClientRect();
-        return r.right > window.innerWidth + 1 && getComputedStyle(el).position !== 'fixed' && !el.closest('.banda, .galeria, .pie__gigante, .menu-movil, .intro');
+        return r.right > window.innerWidth + 1 && getComputedStyle(el).position !== 'fixed' && !el.closest('.banda, .galeria, .otras__lista, .pie__gigante, .menu-movil, .intro');
       })
       .slice(0, 8)
       .map((el) => `${el.tagName.toLowerCase()}.${[...el.classList].join('.')} → ${Math.round(el.getBoundingClientRect().right)}`);

@@ -22,7 +22,7 @@ const lineas: { id?: string; num: string; nombre: string; detalle: string; cta: 
     </div>
 
     <div class="supply__contenido">
-      <p class="rotulo" data-revelar><b>03</b> Tienda · Supply</p>
+      <p class="rotulo" data-revelar><b>05</b> Tienda · Supply</p>
       <h2 class="display supply__titulo" id="supply-titulo" data-revelar>Todo para<br />tatuar<span class="punto">.</span></h2>
       <p class="lead" data-revelar>Insumos para tatuadores, joyería para piercing y streetwear. Pregunta por la referencia que buscas y te confirmamos disponibilidad por WhatsApp.</p>
 
@@ -99,6 +99,9 @@ const lineas: { id?: string; num: string; nombre: string; detalle: string; cta: 
     transform-origin: bottom;
     transition: transform 0.5s var(--ease);
   }
+  /* Las filas aparecen solo con fundido: #accesorios es ancla del menú y un desplazamiento
+     pendiente haría que el salto quede corrido. */
+  :global(html.js) .linea[data-revelar]:not(.visible) { transform: none; }
   .linea__num {
     align-self: start;
     padding-top: 0.55rem;

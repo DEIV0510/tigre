@@ -7,6 +7,8 @@
 //   · Biografía del Instagram @tigretattoosupply: «Tinta, arte y calidad en un solo lugar»,
 //     «Supply PRO + Estudio de Tattoo & Piercings», «Todo para tatuar».
 //   · Pies de foto de las publicaciones (títulos de los trabajos y el artista @bboygabreak).
+//   · El usuario (2026-12-02): también venden perfumes (destacado «Perfumes» en su Instagram) y
+//     lo más pedido en piercing es el micro dermal de pómulo y de espalda baja. Fotos por WhatsApp.
 
 export const NEGOCIO = {
   nombre: 'Tigre Tattoo Supply',
@@ -43,6 +45,8 @@ export const MENSAJES = {
   reservar: 'Hola, quiero reservar una cita para un tatuaje.',
   disponibilidad: 'Hola, quiero consultar disponibilidad para un tatuaje.',
   piercings: 'Hola, quiero consultar por piercings.',
+  dermal: 'Hola, quiero agendar un micro dermal.',
+  perfumes: 'Hola, quiero consultar los perfumes disponibles.',
   insumos: 'Hola, estoy interesado en insumos para tatuadores.',
   joyeria: 'Hola, quiero consultar la joyería para piercing disponible.',
   accesorios: 'Hola, quiero conocer los accesorios disponibles.',
@@ -52,6 +56,8 @@ export const MENSAJES = {
 export type Mensaje = keyof typeof MENSAJES;
 
 export const wa = (m: Mensaje = 'general') => `https://wa.me/${NEGOCIO.whatsapp}?text=${encodeURIComponent(MENSAJES[m])}`;
+// Mensaje libre (p. ej. un perfume concreto).
+export const waTexto = (texto: string) => `https://wa.me/${NEGOCIO.whatsapp}?text=${encodeURIComponent(texto)}`;
 
 const destino = `${NEGOCIO.nombre}, ${NEGOCIO.direccion}, ${NEGOCIO.barrio}, ${NEGOCIO.ciudad}`;
 export const MAPS = {
@@ -64,6 +70,7 @@ export const NAV = [
   { href: '#inicio', texto: 'Inicio' },
   { href: '#tatuajes', texto: 'Tatuajes' },
   { href: '#piercings', texto: 'Piercings' },
+  { href: '#perfumes', texto: 'Perfumes' },
   { href: '#insumos', texto: 'Insumos' },
   { href: '#accesorios', texto: 'Accesorios' },
   { href: '#contacto', texto: 'Contacto' },
