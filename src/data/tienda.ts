@@ -1,0 +1,57 @@
+// Productos con foto que mandó el cliente el 2026-12-03 (fotos en src/assets/fotos/tienda,
+// preparadas con scripts/imagenes.mjs). El nombre es el de la etiqueta o lo que se ve en la foto;
+// sin precios ni referencias inventadas: cada tarjeta abre WhatsApp preguntando por ese producto.
+export type Producto = { id: string; nombre: string; detalle?: string; alt: string };
+
+export const INSUMOS: Producto[] = [
+  { id: 'vice-colors', nombre: 'Tintas Vice Colors', detalle: 'Frascos de 8,5 oz', alt: 'Tres frascos de tinta Vice Colors sobre una repisa de madera.' },
+  { id: 'cartuchos', nombre: 'Cartuchos', alt: 'Caja de cartuchos y un blíster con cinco cartuchos.' },
+  { id: 'agujas-punteras', nombre: 'Agujas y punteras', alt: 'Agujas en empaque individual y punteras verdes, delante de su caja.' },
+  { id: 'impresora-yilong', nombre: 'Impresora de stencil', detalle: 'Yilong ATS886', alt: 'Impresora de stencil Yilong ATS886 junto a su caja.' },
+  { id: 'papel-spirit', nombre: 'Papel de stencil', detalle: 'Spirit', alt: 'Paquete de papel de stencil Spirit con una hoja al frente.' },
+  { id: 'stencil-royal-three', nombre: 'Gel de stencil', detalle: 'Royal Three', alt: 'Dos tubos de gel para stencil Royal Three.' },
+  { id: 'proton-gel', nombre: 'Protón', detalle: 'Gel de stencil', alt: 'Tres frascos azules de gel de stencil Protón.' },
+  { id: 'guantes-nitrilo', nombre: 'Guantes de nitrilo', detalle: 'Cajas de 100', alt: 'Dos cajas de guantes de nitrilo de 100 unidades.' },
+  { id: 'dermalplus', nombre: 'Dermalplus+', detalle: 'Film protector', alt: 'Sobre de film protector Dermalplus+ con una lámina al frente.' },
+  { id: 'piel-sintetica', nombre: 'Piel sintética', detalle: 'Para practicar', alt: 'Láminas de piel sintética para practicar; una tiene un retrato tatuado.' },
+  { id: 'tktx-tattoonumb', nombre: 'TKTX Tattoonumb', detalle: 'Uso externo', alt: 'Caja de TKTX Tattoonumb.' },
+  { id: 'bactine-max', nombre: 'Bactine Max', detalle: 'Spray limpiador', alt: 'Frasco de Bactine Max en spray.' },
+  { id: 'skum', nombre: 'Skum #1', detalle: 'Royal Three', alt: 'Dos envases de espuma limpiadora Skum #1 de Royal Three.' },
+  { id: 'ixoye-foam', nombre: 'Ixoye Foam', detalle: 'Espuma', alt: 'Envase verde de Ixoye Foam.' },
+  { id: 'orange-soap', nombre: 'Orange Soap', detalle: 'Royal Three', alt: 'Dos frascos de Orange Soap de Royal Three, jabón antibacterial.' },
+  { id: 'locion-rck', nombre: 'Loción tónica RCK', detalle: 'Para tatuadores', alt: 'Dos frascos de loción tónica RCK para tatuadores.' },
+  { id: 'aloe-ink', nombre: 'Aloe Ink #1', detalle: 'Royal Three', alt: 'Dos frascos de Aloe Ink #1 de Royal Three, de 70 y 350 ml.' },
+  { id: 'cocoa-cream', nombre: 'Cocoa Cream', detalle: 'Royal Three', alt: 'Tres potes de Cocoa Cream de Royal Three.' },
+  { id: 'tropical-cream', nombre: 'Tropical Cream', detalle: 'Crema para el tatuaje', alt: 'Pote de Tropical Cream, crema para el tatuaje.' },
+  { id: 'a-d', nombre: 'A&D', detalle: 'Caja de sobres', alt: 'Caja negra de sobres A&D con un sobre al frente.' },
+  { id: 'mixer-perpetual', nombre: 'Mixer', detalle: 'Perpetual Artistic Ink', alt: 'Tres frascos de Mixer de Perpetual Artistic Ink.' },
+  { id: 'proton-cristal-blue', nombre: 'Protón Cristal Blue', detalle: 'Mixer multipropósito', alt: 'Frasco de Protón Cristal Blue, mixer multipropósito.' },
+  { id: 'k10-superficies', nombre: 'K10 Superficies', detalle: 'Royal Three · 500 ml', alt: 'Botella de K10 Superficies de Royal Three, de 500 ml.' },
+  { id: 'frascos-lavadores', nombre: 'Frascos lavadores', alt: 'Dos frascos lavadores de pico curvo, uno rosado y otro blanco.' },
+  { id: 'panos-scott', nombre: 'Paños Scott Duramax', detalle: 'Reutilizables', alt: 'Rollo de paños reutilizables Scott Duramax.' },
+  { id: 'gafas-clip-polarizado', nombre: 'Gafas con clip polarizado', alt: 'Gafas de marco negro con un clip de lentes polarizados.' },
+  { id: 'filtro-polarizador', nombre: 'Filtro polarizador con clip', detalle: 'Para celular', alt: 'Filtro redondo con clip para la cámara del celular.' },
+];
+
+export const JOYERIA: Producto[] = [
+  { id: 'clicker-filigrana', nombre: 'Clicker filigrana', detalle: 'Dorado con circonias', alt: 'Clicker dorado de filigrana con circonias, sostenido con pinzas.' },
+  { id: 'clicker-abanico', nombre: 'Clicker abanico', detalle: 'Dorado con circonias', alt: 'Clicker dorado con circonias en forma de abanico, sostenido con pinzas.' },
+  { id: 'barra-dorada', nombre: 'Barra recta', detalle: 'Dorada con circonias', alt: 'Barra recta con terminales dorados de circonias, sostenida con pinzas.' },
+  { id: 'nostril-dorado', nombre: 'Nostril', detalle: 'Dorado', alt: 'Nostril dorado sobre un exhibidor.' },
+  { id: 'herraduras', nombre: 'Herraduras', detalle: 'Turquesa y blanca', alt: 'Dos herraduras, una con bolitas turquesa y otra con bolitas blancas.' },
+  { id: 'argollas', nombre: 'Argollas', detalle: 'Plateadas y doradas', alt: 'Argollas plateadas y doradas en un exhibidor de madera.' },
+  { id: 'barras-curvas', nombre: 'Barras curvas', detalle: 'Estrella y flor', alt: 'Dos barras curvas, una dorada con estrella y otra plateada con flor.' },
+  { id: 'barra-flores', nombre: 'Barra recta', detalle: 'Plateada con flores', alt: 'Barra recta con terminales plateados en forma de flor, sostenida con pinzas.' },
+  { id: 'clicker-dorado', nombre: 'Clicker dorado', alt: 'Clicker dorado sostenido con pinzas; atrás, más joyas en el exhibidor.' },
+];
+
+export const GORRAS: Producto[] = [
+  { id: 'gorras-visera-plana', nombre: 'Gorras de visera plana', alt: 'Gorras de visera plana de los Yankees y los Mets bajo el letrero de Tigre Tattoo Supply.' },
+  { id: 'gorras-47', nombre: 'Gorras ’47', detalle: 'Visera curva', alt: 'Cuatro gorras ’47 de visera curva con logos de NY, LA y P.' },
+  { id: 'gorras-monastery', nombre: 'Gorras Monastery', alt: 'Gorras negras y blancas de Monastery.' },
+  { id: 'gorras-monograma', nombre: 'Gorras con monograma', alt: 'Dos gorras con estampado de monograma, una clara y otra color camel.' },
+];
+
+/** Mensaje de WhatsApp para preguntar por un producto de la tienda. */
+export const textoProducto = (p: Producto) =>
+  `Hola, vi en la página «${p.nombre}${p.detalle ? ` · ${p.detalle}` : ''}» y quiero saber si está disponible.`;

@@ -2,47 +2,68 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/marca/logo-tigre.webp';
 import Icono from './Icono.astro';
-import { wa, type Mensaje } from '../data/negocio';
+import Vitrina from './Vitrina.astro';
+import { wa } from '../data/negocio';
+import { INSUMOS, JOYERIA, GORRAS } from '../data/tienda';
 
-// Líneas de producto del PDF del negocio. Sin fichas individuales ni precios: no hay datos
-// reales de referencias, así que se consulta el catálogo por WhatsApp.
-const lineas: { id?: string; num: string; nombre: string; detalle: string; cta: string; msg: Mensaje }[] = [
-  { num: '01', nombre: 'Insumos para tatuadores', detalle: 'Material y suministros para tatuar.', cta: 'Consultar', msg: 'insumos' },
-  { num: '02', nombre: 'Joyería para piercing', detalle: 'Joyas para perforaciones.', cta: 'Consultar', msg: 'joyeria' },
-  { id: 'accesorios', num: '03', nombre: 'Gorras, camisas y accesorios', detalle: 'Streetwear y accesorios para fumadores.', cta: 'Consultar', msg: 'accesorios' },
-];
+// Líneas de producto del PDF del negocio, con las fotos que mandó el cliente (2026-12-03).
+// Sin precios: cada producto se consulta por WhatsApp. Camisas y accesorios 420 aún sin fotos.
 ---
 <section class="seccion supply" id="insumos" aria-labelledby="supply-titulo">
-  <div class="contenedor supply__in">
-    <div class="supply__marca" aria-hidden="true">
-      <div class="supply__logo" data-parallax="-0.04">
-        <Image src={logo} widths={[240, 360, 500, 720, 960]} sizes="(min-width: 1024px) min(31rem, 36vw), (min-width: 640px) 22rem, 14rem" width={560} height={560} alt="" loading="lazy" decoding="async" />
+  <div class="contenedor">
+    <div class="supply__in">
+      <div class="supply__marca" aria-hidden="true">
+        <div class="supply__logo" data-parallax="-0.04">
+          <Image src={logo} widths={[240, 360, 500, 720]} sizes="(min-width: 1024px) min(24rem, 30vw), 14rem" width={480} height={480} alt="" loading="lazy" decoding="async" />
+        </div>
+        <p class="supply__nota">Supply PRO</p>
       </div>
-      <p class="supply__nota">Supply PRO</p>
+
+      <div class="supply__contenido">
+        <p class="rotulo" data-revelar><b>05</b> Tienda · Supply</p>
+        <h2 class="display supply__titulo" id="supply-titulo" data-revelar>Todo para<br />tatuar<span class="punto">.</span></h2>
+        <p class="lead" data-revelar>Insumos para tatuadores, joyería para piercing y streetwear. Toca un producto y te confirmamos disponibilidad por WhatsApp.</p>
+      </div>
     </div>
 
-    <div class="supply__contenido">
-      <p class="rotulo" data-revelar><b>05</b> Tienda · Supply</p>
-      <h2 class="display supply__titulo" id="supply-titulo" data-revelar>Todo para<br />tatuar<span class="punto">.</span></h2>
-      <p class="lead" data-revelar>Insumos para tatuadores, joyería para piercing y streetwear. Pregunta por la referencia que buscas y te confirmamos disponibilidad por WhatsApp.</p>
+    <Vitrina
+      num="01"
+      nombre="Insumos para tatuadores"
+      detalle="Tintas, cartuchos, agujas, stencil, cuidado y limpieza."
+      cuenta={`${INSUMOS.length} productos`}
+      msg="insumos"
+      productos={INSUMOS}
+      visibles={{ d: 10, t: 8, m: 4 }}
+      verTexto={`Ver los ${INSUMOS.length} insumos`}
+    />
 
-      <ol class="lineas">
-        {lineas.map((l) => (
-          <li class="linea" id={l.id} data-revelar>
-            <span class="linea__num">{l.num}</span>
-            <div class="linea__txt">
-              <h3 class="display linea__nombre">{l.nombre}</h3>
-              <p class="linea__detalle">{l.detalle}</p>
-            </div>
-            <a class="boton boton--sm linea__cta" href={wa(l.msg)} target="_blank" rel="noopener noreferrer" aria-label={`${l.cta} ${l.nombre.toLowerCase()} por WhatsApp`}>{l.cta} <Icono nombre="flecha" /></a>
-          </li>
-        ))}
-      </ol>
+    <Vitrina
+      id="joyeria"
+      num="02"
+      nombre="Joyería para piercing"
+      detalle="Clickers, barras, nostrils, herraduras y argollas."
+      cuenta={`${JOYERIA.length} joyas`}
+      msg="joyeria"
+      productos={JOYERIA}
+      visibles={{ m: 4 }}
+      colsTablet={3}
+      verTexto={`Ver las ${JOYERIA.length} joyas`}
+    />
 
-      <div class="catalogo" data-revelar>
-        <p><strong>¿Buscas algo puntual?</strong> Envíanos la foto o el nombre del producto y te decimos si lo tenemos.</p>
-        <a class="boton boton--linea" href={wa('catalogo')} target="_blank" rel="noopener noreferrer"><Icono nombre="whatsapp" /> Pedir catálogo</a>
-      </div>
+    <Vitrina
+      id="accesorios"
+      num="03"
+      nombre="Gorras, camisas y accesorios 420"
+      detalle="Streetwear y accesorios 420."
+      msg="accesorios"
+      productos={GORRAS}
+    >
+      <p class="supply__aparte" data-revelar>¿Buscas camisas o accesorios 420? <a href={wa('accesorios')} target="_blank" rel="noopener noreferrer">Escríbenos</a> y te mostramos lo disponible.</p>
+    </Vitrina>
+
+    <div class="catalogo" data-revelar>
+      <p><strong>¿Buscas algo puntual?</strong> Envíanos la foto o el nombre del producto y te decimos si lo tenemos.</p>
+      <a class="boton boton--linea" href={wa('catalogo')} target="_blank" rel="noopener noreferrer"><Icono nombre="whatsapp" /> Pedir catálogo</a>
     </div>
   </div>
 </section>
@@ -52,16 +73,16 @@ const lineas: { id?: string; num: string; nombre: string; detalle: string; cta: 
   .supply__in {
     display: grid;
     gap: clamp(3rem, 6vw, 5rem);
+    align-items: center;
   }
   .supply__marca {
     position: relative;
     display: grid;
     justify-items: center;
-    align-content: start;
     gap: 1.5rem;
   }
   .supply__logo {
-    width: min(100%, 31rem);
+    width: min(100%, 24rem);
     aspect-ratio: 1;
     filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.6));
   }
@@ -76,55 +97,21 @@ const lineas: { id?: string; num: string; nombre: string; detalle: string; cta: 
 
   .supply__contenido { display: grid; gap: 1.6rem; align-content: start; }
   .supply__titulo { font-size: clamp(3.6rem, 9vw, 8.75rem); line-height: 0.84; }
+  .supply__contenido .lead { max-width: 36rem; }
 
-  /* ---------- Líneas de producto ---------- */
-  .lineas { margin-top: clamp(1rem, 3vw, 2.5rem); border-top: 1px solid var(--linea-2); }
-  .linea {
-    position: relative;
-    display: grid;
-    grid-template-columns: 2.75rem minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 1rem 1.5rem;
-    padding: clamp(1.25rem, 2.4vw, 1.9rem) 0;
-    border-bottom: 1px solid var(--linea-2);
-    isolation: isolate;
-  }
-  .linea::before {
-    content: '';
-    position: absolute;
-    inset: 0 calc(var(--pad) * -0.5);
-    z-index: -1;
-    background: var(--grafito-2);
-    transform: scaleY(0);
-    transform-origin: bottom;
-    transition: transform 0.5s var(--ease);
-  }
-  /* Las filas aparecen solo con fundido: #accesorios es ancla del menú y un desplazamiento
-     pendiente haría que el salto quede corrido. */
-  :global(html.js) .linea[data-revelar]:not(.visible) { transform: none; }
-  .linea__num {
-    align-self: start;
-    padding-top: 0.55rem;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    color: var(--amarillo);
-  }
-  .linea__nombre {
-    font-size: clamp(1.9rem, 3.3vw, 3.1rem);
-    line-height: 0.92;
-    transition: transform 0.55s var(--ease), color 0.3s;
-  }
-  .linea__detalle {
-    margin-top: 0.45rem;
-    font-size: 0.92rem;
+  .supply__aparte {
+    margin-top: clamp(1.25rem, 2vw, 1.75rem);
+    text-align: center;
     color: var(--texto-2);
     font-weight: 300;
   }
-  @media (hover: hover) {
-    .linea:hover::before { transform: scaleY(1); }
-    .linea:hover .linea__nombre { transform: translateX(0.6rem); }
+  .supply__aparte a {
+    color: var(--blanco);
+    font-weight: 500;
+    background: linear-gradient(var(--amarillo), var(--amarillo)) left bottom / 100% 1px no-repeat;
+    transition: color 0.3s;
   }
+  .supply__aparte a:hover { color: var(--amarillo); }
 
   .catalogo {
     display: flex;
@@ -132,7 +119,7 @@ const lineas: { id?: string; num: string; nombre: string; detalle: string; cta: 
     align-items: center;
     justify-content: space-between;
     gap: 1.25rem 2rem;
-    margin-top: clamp(1rem, 2vw, 1.5rem);
+    margin-top: clamp(3.5rem, 6vw, 5rem);
     padding: clamp(1.25rem, 2.4vw, 1.75rem);
     border: 1px dashed var(--linea-2);
   }
@@ -140,17 +127,13 @@ const lineas: { id?: string; num: string; nombre: string; detalle: string; cta: 
   .catalogo strong { color: var(--blanco); font-weight: 600; }
 
   @media (min-width: 1024px) {
-    .supply__in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
-    .supply__marca { position: sticky; top: calc(var(--cab) + 3rem); padding-top: 1rem; }
+    .supply__in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   }
+  /* En tablet y celular el logo grande sobra: ya está en la cabecera y el inicio. */
   @media (max-width: 1023px) {
-    .supply__marca { order: 2; }
-    .supply__logo { width: min(72%, 22rem); }
+    .supply__marca { display: none; }
   }
   @media (max-width: 639px) {
-    .supply__logo { width: min(56%, 14rem); }
-    .linea { grid-template-columns: 2rem minmax(0, 1fr); }
-    .linea__cta { grid-column: 2; justify-self: start; }
     .catalogo .boton { width: 100%; }
   }
 </style>

@@ -1,0 +1,215 @@
+---
+// Una línea de la tienda: encabezado (número, nombre, consulta general) y las fotos de producto.
+// Cada tarjeta abre WhatsApp preguntando por ese producto. Si hay muchas, se ven las primeras
+// (según el ancho de pantalla) y el resto con «Ver todos».
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icono from './Icono.astro';
+import { wa, waTexto, type Mensaje } from '../data/negocio';
+import { textoProducto, type Producto } from '../data/tienda';
+
+interface Props {
+  id?: string;
+  num: string;
+  nombre: string;
+  detalle: string;
+  cuenta?: string;
+  msg: Mensaje;
+  productos: Producto[];
+  /** Cuántas se ven antes de «Ver todos»: escritorio, tablet y celular. */
+  visibles?: { d?: number; t?: number; m?: number };
+  verTexto?: string;
+  /** Columnas en tablet (por defecto 4); 3 deja 9 productos en filas completas. */
+  colsTablet?: 3 | 4;
+}
+const { id, num, nombre, detalle, cuenta, msg, productos, visibles = {}, verTexto, colsTablet = 4 } = Astro.props;
+const total = productos.length;
+const vis = { d: visibles.d ?? total, t: visibles.t ?? total, m: visibles.m ?? total };
+const listaId = `lista-${id ?? nombre.toLowerCase().split(' ')[0]}`;
+const hayMas = { d: total > vis.d, t: total > vis.t, m: total > vis.m };
+
+const fotos = import.meta.glob<{ default: ImageMetadata }>('../assets/fotos/tienda/*.jpg', { eager: true });
+const foto = (pid: string) => {
+  const f = fotos[`../assets/fotos/tienda/${pid}.jpg`];
+  if (!f) throw new Error(`Falta la foto de tienda «${pid}»`);
+  return f.default;
+};
+---
+<div class:list={['vitrina', { 'vitrina--t3': colsTablet === 3 }]} id={id}>
+  <header class="vitrina__cab" data-revelar>
+    <span class="vitrina__num">{num}</span>
+    <div class="vitrina__txt">
+      <h3 class="display vitrina__nombre">{nombre}</h3>
+      <p class="vitrina__detalle">{detalle}{cuenta && <span class="vitrina__cuenta">{cuenta}</span>}</p>
+    </div>
+    <a class="boton boton--sm vitrina__cta" href={wa(msg)} target="_blank" rel="noopener noreferrer" aria-label={`Consultar ${nombre.toLowerCase()} por WhatsApp`}>Consultar <Icono nombre="flecha" /></a>
+  </header>
+
+  <ul class="vitrina__lista" id={listaId} aria-label={nombre}>
+    {productos.map((p, i) => (
+      <li class:list={{ 'oculto-d': i >= vis.d, 'oculto-t': i >= vis.t, 'oculto-m': i >= vis.m }} data-revelar>
+        <a class="prod" href={waTexto(textoProducto(p))} target="_blank" rel="noopener noreferrer" aria-label={`Consultar por ${p.nombre}${p.detalle ? ` (${p.detalle})` : ''} en WhatsApp`}>
+          <div class="foto">
+            <Picture src={foto(p.id)} formats={['avif']} fallbackFormat="webp" widths={[240, 360, 480, 640]} sizes="(min-width: 1440px) 15rem, (min-width: 1024px) 18vw, (min-width: 640px) 23vw, 46vw" quality={58} alt={p.alt} loading="lazy" decoding="async" />
+          </div>
+          <span class="prod__txt">
+            <b>{p.nombre}</b>
+            {p.detalle && <span>{p.detalle}</span>}
+          </span>
+          <span class="prod__cta">Consultar <Icono nombre="flecha-diag" /></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  {verTexto && (
+    <div class:list={['vitrina__mas', { 'mas-d': hayMas.d, 'mas-t': hayMas.t, 'mas-m': hayMas.m }]}>
+      <button class="boton boton--linea" type="button" aria-controls={listaId} aria-expanded="false" data-ver-mas hidden>
+        {verTexto} <Icono nombre="abajo" />
+      </button>
+    </div>
+  )}
+
+  <slot />
+</div>
+
+<style>
+  .vitrina { margin-top: clamp(3.5rem, 6vw, 5.5rem); }
+
+  /* ---------- Encabezado de la línea ---------- */
+  .vitrina__cab {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    padding-block: 1.25rem;
+    margin-bottom: clamp(1.25rem, 2.2vw, 1.75rem);
+    border-block: 1px solid var(--linea-2);
+  }
+  /* Solo fundido: #joyeria y #accesorios son anclas y un desplazamiento pendiente correría el salto. */
+  :global(html.js) .vitrina__cab[data-revelar]:not(.visible) { transform: none; }
+  .vitrina__num {
+    align-self: start;
+    padding-top: 0.55rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--amarillo);
+  }
+  .vitrina__nombre { font-size: clamp(1.9rem, 3.3vw, 3.1rem); line-height: 0.92; }
+  .vitrina__detalle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 1rem;
+    margin-top: 0.45rem;
+    font-size: 0.92rem;
+    font-weight: 300;
+    color: var(--texto-2);
+  }
+  .vitrina__cuenta {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--texto-3);
+  }
+
+  /* ---------- Tarjetas (filas incompletas quedan centradas) ---------- */
+  .vitrina__lista {
+    --cols: 5;
+    --g: clamp(0.75rem, 1.4vw, 1.25rem);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--g);
+  }
+  .vitrina__lista > li {
+    flex: 0 0 calc((100% - (var(--cols) - 1) * var(--g)) / var(--cols));
+    min-width: 0;
+  }
+  .prod {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--negro);
+    border: 1px solid var(--linea);
+    transition: border-color 0.4s var(--ease);
+  }
+  .prod::before {
+    content: '';
+    position: absolute;
+    left: -1px; right: -1px; top: -1px;
+    height: 2px;
+    z-index: 2;
+    background: var(--amarillo);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s var(--ease);
+  }
+  /* Producto a color (no en blanco y negro como los trabajos). */
+  .prod .foto { aspect-ratio: 3 / 4; }
+  .prod .foto :global(img) { filter: none; }
+  .prod__txt {
+    flex: 1;
+    display: grid;
+    align-content: start;
+    gap: 0.3rem;
+    padding: 0.9rem 0.95rem 0.35rem;
+  }
+  .prod__txt b {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+    line-height: 1.02;
+    text-transform: uppercase;
+  }
+  .prod__txt span {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--texto-3);
+  }
+  .prod__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.95rem 0.95rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--amarillo);
+  }
+  .prod__cta :global(svg) { width: 0.9rem; height: 0.9rem; transition: transform 0.35s var(--ease); }
+  @media (hover: hover) {
+    .prod:hover { border-color: var(--linea-2); }
+    .prod:hover::before { transform: scaleX(1); }
+    .prod:hover .foto :global(img) { transform: scale(1.04); }
+    .prod:hover .prod__cta :global(svg) { transform: translate(2px, -2px); }
+  }
+
+  /* ---------- «Ver todos» ---------- */
+  .vitrina__mas { display: none; justify-content: center; margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+  @media (min-width: 1024px) {
+    :global(html.js) .vitrina__lista:not(.abierta) .oculto-d { display: none; }
+    .vitrina__mas.mas-d { display: flex; }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .vitrina__lista { --cols: 4; }
+    .vitrina--t3 .vitrina__lista { --cols: 3; }
+    :global(html.js) .vitrina__lista:not(.abierta) .oculto-t { display: none; }
+    .vitrina__mas.mas-t { display: flex; }
+  }
+  @media (max-width: 639px) {
+    .vitrina__lista { --cols: 2; --g: 0.75rem; }
+    :global(html.js) .vitrina__lista:not(.abierta) .oculto-m { display: none; }
+    .vitrina__mas.mas-m { display: flex; }
+    .vitrina__mas .boton { width: 100%; }
+    .vitrina__cab { grid-template-columns: 2rem minmax(0, 1fr); }
+    .vitrina__cta { grid-column: 2; justify-self: start; }
+    .prod__txt { padding: 0.75rem 0.75rem 0.3rem; }
+    .prod__cta { padding: 0.45rem 0.75rem 0.8rem; }
+  }
+</style>

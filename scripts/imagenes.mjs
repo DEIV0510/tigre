@@ -159,6 +159,46 @@ for (const t of TAPADAS) {
   console.log(`${salida} (tapada): ${info.width}×${info.height} ${(info.size / 1024).toFixed(0)} KB`);
 }
 
+// ---------- Tienda: fotos de producto que mandó el cliente (2026-12-03) ----------
+// En _material/dic03/d-NN.jpg (copias de Desktop/tigre). Se recortan a 3:4 (el formato de las
+// tarjetas) con el punto de interés en [x, y] (0–1) y se dejan a 1200 px de ancho máximo.
+// d-01 a d-14: joyería y gorras (d-03 es copia exacta de d-02). d-15 a d-41: insumos.
+const TIENDA = [
+  // Insumos para tatuadores
+  ['vice-colors', 15], ['cartuchos', 16], ['agujas-punteras', 17], ['impresora-yilong', 28],
+  ['papel-spirit', 38], ['stencil-royal-three', 30], ['proton-gel', 18], ['guantes-nitrilo', 25],
+  ['dermalplus', 23], ['piel-sintetica', 24], ['tktx-tattoonumb', 26], ['bactine-max', 27],
+  ['skum', 41], ['ixoye-foam', 22], ['orange-soap', 39], ['locion-rck', 32], ['aloe-ink', 19],
+  ['cocoa-cream', 37], ['tropical-cream', 36], ['a-d', 33], ['mixer-perpetual', 35],
+  ['proton-cristal-blue', 40], ['k10-superficies', 31], ['frascos-lavadores', 29], ['panos-scott', 34],
+  ['gafas-clip-polarizado', 20], ['filtro-polarizador', 21],
+  // Joyería para piercing
+  ['clicker-filigrana', 1, 0.5, 0.5], ['clicker-abanico', 2, 0.5, 0.5], ['clicker-dorado', 11, 0.5, 0.7],
+  ['barra-dorada', 4, 0.5, 0], ['barra-flores', 14, 0.5, 0.34], ['nostril-dorado', 5, 0.5, 0.17],
+  ['barras-curvas', 6, 0.5, 0.74], ['herraduras', 7, 0.5, 0.3], ['argollas', 8, 0.5, 0.3],
+  // Gorras
+  ['gorras-visera-plana', 9, 0.5, 0.25], ['gorras-47', 10, 0.5, 0.78], ['gorras-monastery', 12, 0.5, 0.5],
+  ['gorras-monograma', 13, 0.5, 0.95],
+];
+fs.mkdirSync('src/assets/fotos/tienda', { recursive: true });
+for (const [id, n, px = 0.5, py = 0.5] of TIENDA) {
+  const src = path.join(MATERIAL, `dic03/d-${String(n).padStart(2, '0')}.jpg`);
+  const girada = await sharp(src).rotate().toBuffer();
+  const { width: W, height: H } = await sharp(girada).metadata();
+  // Caja 3:4 lo más grande posible dentro de la foto, desplazada según [px, py].
+  const w = Math.min(W, Math.round((H * 3) / 4));
+  const h = Math.min(H, Math.round((w * 4) / 3));
+  const left = Math.round((W - w) * px);
+  const top = Math.round((H - h) * py);
+  const salida = `src/assets/fotos/tienda/${id}.jpg`;
+  const info = await sharp(girada)
+    .extract({ left, top, width: w, height: h })
+    .resize({ width: 1200, withoutEnlargement: true })
+    .jpeg({ quality: 88, mozjpeg: true })
+    .toFile(salida);
+  console.log(`${salida}: ${info.width}×${info.height} ${(info.size / 1024).toFixed(0)} KB`);
+}
+
 // ---------- Imagen para redes (Open Graph 1200×630) ----------
 // Izquierda: la media manga en blanco y negro. Derecha: el logo sobre negro. Sin texto añadido:
 // el logo ya trae el nombre.

@@ -179,21 +179,23 @@ mapa?.querySelector('[data-mapa-cargar]')?.addEventListener('click', () => {
   mapa.prepend(iframe);
 });
 
-/* ---------- Galería de tatuajes: «Ver más trabajos» ---------- */
-const verMas = document.querySelector<HTMLButtonElement>('[data-ver-mas]');
-const galeria = verMas ? document.getElementById(verMas.getAttribute('aria-controls') || '') : null;
-if (verMas && galeria) {
-  verMas.hidden = false;
-  verMas.addEventListener('click', () => {
-    galeria.classList.add('abierta');
-    verMas.setAttribute('aria-expanded', 'true');
-    verMas.hidden = true;
-    // El foco pasa al primer trabajo que aparece, para seguir leyendo desde ahí.
-    const primero = galeria.querySelector<HTMLElement>('.extra');
-    if (primero) {
-      primero.tabIndex = -1;
-      primero.focus({ preventScroll: true });
-      primero.scrollIntoView({ behavior: reducido.matches ? 'auto' : 'smooth', block: 'nearest' });
-    }
+/* ---------- «Ver más» (galería de tatuajes y líneas de la tienda) ---------- */
+document.querySelectorAll<HTMLButtonElement>('[data-ver-mas]').forEach((boton) => {
+  const lista = document.getElementById(boton.getAttribute('aria-controls') || '');
+  if (!lista) return;
+  boton.hidden = false;
+  boton.addEventListener('click', () => {
+    // Lo que estaba oculto en este ancho de pantalla (cada lista oculta distinto según el ancho).
+    const ocultos = Array.from(lista.children).filter((el): el is HTMLElement => (el as HTMLElement).offsetParent === null);
+    lista.classList.add('abierta');
+    boton.setAttribute('aria-expanded', 'true');
+    boton.hidden = true;
+    // El foco pasa a lo primero que aparece, para seguir desde ahí.
+    const primero = ocultos[0];
+    if (!primero) return;
+    const destino = primero.querySelector<HTMLElement>('a[href]') ?? primero;
+    if (destino === primero) primero.tabIndex = -1;
+    destino.focus({ preventScroll: true });
+    primero.scrollIntoView({ behavior: reducido.matches ? 'auto' : 'smooth', block: 'nearest' });
   });
-}
+});
