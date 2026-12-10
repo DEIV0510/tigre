@@ -25,8 +25,12 @@ import sharp from 'sharp';
 const BASE = 0.18;
 const TOPE_BASE = 0.035;
 // Croma que se busca en la piel de la zona (mediana). Con la luz cálida del estudio la piel de
-// algunas fotos llega a 0,35 y a ese nivel se ve como un brillo naranja; se escala hasta este.
-const OBJETIVO = 0.15;
+// algunas fotos llega a 0,35 y se ve como una mancha naranja; se escala hasta un tono natural.
+// En piercings más bajo aún: piel muy cálida alrededor de la joya parece irritación.
+const OBJETIVO = { tatuajes: 0.1, piercings: 0.095 };
+// Lo que es bastante más saturado que la piel (tinta de color, gemas, corazones) conserva su
+// color aunque la piel se baje: entre 1,6× y 3× la mediana de la piel pasa de un factor al otro.
+const suave01 = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const ACENTOS = [
   // ---------- Tatuajes ----------
   { carpeta: 'tatuajes', id: 'media-manga', suave: 0.015, soloPiel: true, zonas: [
@@ -62,7 +66,7 @@ const ACENTOS = [
   { carpeta: 'piercings', id: 'ombligo', suave: 0.035, zonas: [{ e: [0.498, 0.525, 0.05, 0.028] }] },
   // Pezón: solo los extremos de la joya, no la areola (la foto ya va con el pezón tapado).
   { carpeta: 'piercings', id: 'pezon-barra', suave: 0.02, zonas: [{ e: [0.484, 0.441, 0.03, 0.017] }, { e: [0.624, 0.441, 0.03, 0.017] }] },
-  { carpeta: 'piercings', id: 'pezon-corazones', suave: 0.02, zonas: [{ e: [0.409, 0.43, 0.045, 0.025] }, { e: [0.568, 0.43, 0.045, 0.025] }] },
+  { carpeta: 'piercings', id: 'pezon-corazones', suave: 0.02, gemas: true, zonas: [{ e: [0.409, 0.43, 0.045, 0.025] }, { e: [0.568, 0.43, 0.045, 0.025] }] },
   { carpeta: 'piercings', id: 'pezon-ombligo', suave: 0.02, zonas: [{ e: [0.43, 0.449, 0.03, 0.017] }, { e: [0.575, 0.449, 0.03, 0.017] }, { e: [0.939, 0.796, 0.06, 0.035] }] },
 ];
 
@@ -113,7 +117,8 @@ for (const a of ACENTOS) {
   }
   cromas.sort((x, y) => x - y);
   const mediana = cromas[cromas.length >> 1] || 0.15;
-  const croma = Math.min(a.croma ?? 0.95, OBJETIVO / mediana);
+  const tope = a.croma ?? 0.95;
+  const croma = Math.min(tope, (a.objetivo ?? OBJETIVO[a.carpeta]) / mediana);
 
   const salida = Buffer.alloc(W * H * 3);
   for (let i = 0, p = 0; i < W * H; i++, p += 3) {
@@ -127,7 +132,11 @@ for (const a of ACENTOS) {
     const c = Math.hypot(r - l, g - l, b - l);
     const base = c > 0 ? Math.min(BASE, TOPE_BASE / c) : BASE;
     const m = (mascara[i] / 255) * (a.soloPiel ? tonoPiel(r, g, b) : 1);
-    const k = base + (croma - base) * m;
+    // En piercings solo con «gemas»: si no, lo más rojo junto a la joya (piel recién perforada)
+    // quedaría resaltado como irritación.
+    const vivo = a.carpeta === 'tatuajes' || a.gemas ? suave01(1.6 * mediana, 3 * mediana, c) : 0;
+    const kz = croma + (Math.max(croma, tope) - croma) * vivo;
+    const k = base + (kz - base) * m;
     salida[p] = Math.round(lim(lg + (r - l) * k) * 255);
     salida[p + 1] = Math.round(lim(lg + (g - l) * k) * 255);
     salida[p + 2] = Math.round(lim(lg + (b - l) * k) * 255);

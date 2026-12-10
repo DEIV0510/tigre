@@ -45,9 +45,10 @@ await iconoCuadrado(180, 0.06, 'public/apple-touch-icon.png');
 await iconoCuadrado(192, 0.1, 'public/icon-192.png');
 await iconoCuadrado(512, 0.1, 'public/icon-512.png');
 
-// Favicon: el logo redondo con fondo transparente.
-const fav32 = await sharp(logoPng).resize(32).png({ compressionLevel: 9 }).toBuffer();
-const fav48 = await sharp(logoPng).resize(48).png({ compressionLevel: 9 }).toBuffer();
+// Favicon: el logo redondo completo con fondo transparente (sin recortar ni redibujar). Lanczos y
+// un enfoque leve: a 16–48 px el logo es muy detallado y sin enfoque queda como una mancha.
+const favicon = (lado) => sharp(logoPng).resize(lado, lado, { kernel: 'lanczos3' }).sharpen({ sigma: 0.6, m1: 0.6, m2: 1.2 }).png({ compressionLevel: 9 }).toBuffer();
+const [fav16, fav32, fav48] = await Promise.all([16, 32, 48].map(favicon));
 fs.writeFileSync('public/favicon-32.png', fav32);
 // favicon.ico con PNG incrustados (formato ICO estándar), para quien lo pida por defecto.
 function ico(pngs) {
@@ -70,7 +71,7 @@ function ico(pngs) {
   }
   return Buffer.concat([cab, ...entradas, ...pngs.map((p) => p.buf)]);
 }
-fs.writeFileSync('public/favicon.ico', ico([{ lado: 32, buf: fav32 }, { lado: 48, buf: fav48 }]));
+fs.writeFileSync('public/favicon.ico', ico([{ lado: 16, buf: fav16 }, { lado: 32, buf: fav32 }, { lado: 48, buf: fav48 }]));
 
 // ---------- Fotos reales (Instagram del negocio) ----------
 // Se descartaron las que muestran nombre y fecha de un cliente (lettering «Sebastián 20-09-2026»).

@@ -58,9 +58,13 @@ const perfumes = [
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: clamp(1rem, 1.8vw, 1.5rem);
   }
+  /* Tarjetas de la misma fila con el mismo alto: «Consultar» siempre abajo. */
+  .estante > li { display: flex; }
   .frasco {
     position: relative;
-    display: block;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
     background: var(--carbon);
     border: 1px solid var(--linea);
     transition: border-color 0.4s var(--ease);
@@ -98,6 +102,8 @@ const perfumes = [
     color: var(--texto-3);
   }
   .frasco__cta {
+    margin-top: auto;
+    align-self: flex-start;
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;

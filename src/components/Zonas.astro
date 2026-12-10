@@ -85,6 +85,16 @@ const { id, lista, zonas, total, todos = 'Todos' } = Astro.props;
     .zonas__btn:hover { color: var(--blanco); }
   }
 
+  /* Tablet: el rótulo arriba y las zonas en una sola línea (al lado no cabían y se partían). */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .zonas {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+    }
+    .zonas__tit { padding-top: 0.25rem; }
+  }
+
   /* Celular: la fila se desliza en horizontal (sin saltos de línea). */
   @media (max-width: 767px) {
     .zonas {

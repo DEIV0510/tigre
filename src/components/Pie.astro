@@ -24,9 +24,9 @@ const anio = new Date().getFullYear();
       <div class="pie__col">
         <p class="pie__tit">Contacto</p>
         <ul>
-          <li><a href={wa('general')} target="_blank" rel="noopener noreferrer">WhatsApp {NEGOCIO.whatsappVisible}</a></li>
+          <li><a href={wa('general')} target="_blank" rel="noopener noreferrer">WhatsApp <span class="pie__nw">{NEGOCIO.whatsappVisible}</span></a></li>
           <li><address>{NEGOCIO.direccion}<br />{NEGOCIO.barrio}, {NEGOCIO.ciudad}</address></li>
-          <li class="pie__suave">Lun–sáb 9:30 a. m. – 7:30 p. m.</li>
+          <li class="pie__suave"><span class="pie__nw">Lun–sáb</span> <span class="pie__nw">9:30 a. m. – 7:30 p. m.</span></li>
         </ul>
       </div>
 
@@ -90,6 +90,8 @@ const anio = new Date().getFullYear();
   .pie__col a:hover { color: var(--blanco); }
   .pie__suave { margin-top: 0.6rem; font-size: 0.85rem; color: var(--texto-3); }
   .pie__col li.pie__suave { margin-top: 0.1rem; }
+  /* Teléfono y horario no se parten a mitad (en el celular la columna es angosta). */
+  .pie__nw { white-space: nowrap; }
   .pie__redes a { display: inline-flex; align-items: center; gap: 0.6rem; }
   .pie__redes :global(svg) { width: 1.05rem; height: 1.05rem; }
 

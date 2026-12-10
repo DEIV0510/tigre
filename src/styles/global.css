@@ -305,19 +305,21 @@ body::after {
     /* El tamaño intrínseco es el de la caja de contenido: se resta el relleno de la sección. */
     contain-intrinsic-size: auto calc(var(--alto-estimado, 1400px) - 2 * var(--pad-seccion));
   }
+  /* Al pulsar un enlace interno (main.ts): altos reales para que el salto caiga exacto. */
+  html.secciones-reales main > .seccion:not(:first-child) { content-visibility: visible; }
 }
 /* Altos medidos con scripts/qa/capturas.mjs (2026-12-02; tienda con fotos el 2026-12-04; barra de
    zonas en tatuajes y piercings el 2026-12-10). */
 #servicios { --alto-estimado: 1749px; }
 #tatuajes { --alto-estimado: 1691px; }
-#piercings { --alto-estimado: 2620px; }
+#piercings { --alto-estimado: 2606px; }
 #perfumes { --alto-estimado: 1025px; }
 #insumos { --alto-estimado: 3884px; }
 #contacto { --alto-estimado: 923px; }
 @media (min-width: 640px) and (max-width: 1023px) {
   #servicios { --alto-estimado: 1983px; }
-  #tatuajes { --alto-estimado: 1788px; }
-  #piercings { --alto-estimado: 2436px; }
+  #tatuajes { --alto-estimado: 1762px; }
+  #piercings { --alto-estimado: 2410px; }
   #perfumes { --alto-estimado: 1615px; }
   #insumos { --alto-estimado: 3494px; }
   #contacto { --alto-estimado: 1200px; }
@@ -326,9 +328,9 @@ body::after {
   #servicios { --alto-estimado: 2200px; }
   #tatuajes { --alto-estimado: 1045px; }
   #piercings { --alto-estimado: 1520px; }
-  #perfumes { --alto-estimado: 1190px; }
+  #perfumes { --alto-estimado: 1188px; }
   #insumos { --alto-estimado: 3711px; }
-  #contacto { --alto-estimado: 1330px; }
+  #contacto { --alto-estimado: 1325px; }
 }
 .cabeza {
   display: grid;

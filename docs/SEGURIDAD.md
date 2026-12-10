@@ -17,7 +17,7 @@ medidas aplicadas y las que dependen del proveedor de hosting.
 | Secretos | No hay claves, tokens ni contraseñas en el código ni en el sitio publicado (lo revisa `npm run verificar`). `.env*` está en `.gitignore`. |
 | Datos personales | No se recoge ni guarda información de visitantes. Sin cookies, sin analítica, sin píxeles de terceros. Las fotos se publican sin metadatos (EXIF). Se descartaron fotos con nombre y fecha de un cliente. |
 | Terceros | Ninguna librería en el navegador. Fuentes autoalojadas (sin Google Fonts). Google Maps solo se conecta si la persona pulsa «Ver mapa aquí». |
-| Dependencias | Solo `astro` y `sharp` en producción. `npm audit`: 0 vulnerabilidades (2026-12-01). Revisar con `npm audit` y `npm outdated` antes de cada cambio grande. |
+| Dependencias | Solo `astro` y `sharp` en producción. `npm audit`: 0 vulnerabilidades (2026-12-10, Astro 7.5.0). `css-what` 7 (avisos moderados, dentro de `svgo`, que Astro usa solo al compilar) se fuerza a 8.1.0 con `overrides` en `package.json`; el sitio compilado salió idéntico. Quitar el override cuando `svgo` lo actualice. Revisar con `npm audit` y `npm outdated` antes de cada cambio grande. |
 | Listado de carpetas y rutas | El sitio no expone carpetas (Vercel no lista directorios; el servidor local tampoco). Rutas inexistentes → 404 propia. |
 
 ### Lo que NO aplica (y por qué)

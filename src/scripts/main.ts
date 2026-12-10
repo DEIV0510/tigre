@@ -16,8 +16,21 @@ function cabeceraSegunScroll() {
   cabecera?.classList.toggle('con-fondo', y > 24);
 }
 
+/* ---------- Saltos internos exactos ----------
+   Las secciones usan content-visibility con un alto estimado, medido a 1440, 768 y 390 px. En
+   anchos intermedios (1280, 360) la sección real es más baja y el salto quedaba corrido, con el
+   título bajo la cabecera. Antes de seguir un enlace interno se calculan todas con su alto real
+   (una sola vez; la carga inicial sigue igual de liviana). */
+document.addEventListener(
+  'click',
+  (e) => {
+    if ((e.target as Element | null)?.closest?.('a[href^="#"]')) html.classList.add('secciones-reales');
+  },
+  { capture: true },
+);
+
 /* ---------- Menú móvil ---------- */
-const boton = document.querySelector<HTMLButtonElement>('[data-hamburguesa]');
+const boton =document.querySelector<HTMLButtonElement>('[data-hamburguesa]');
 const botonTxt = document.querySelector<HTMLElement>('[data-hamburguesa-txt]');
 const menu = document.querySelector<HTMLElement>('[data-menu]');
 const fuera = Array.from(document.querySelectorAll<HTMLElement>('main, footer, [data-wa-flotante]'));
