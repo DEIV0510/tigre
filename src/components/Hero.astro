@@ -1,7 +1,8 @@
 ---
 import { Image, Picture } from 'astro:assets';
 import logo from '../assets/marca/logo-tigre.webp';
-import foto from '../assets/fotos/tatuajes/media-manga.jpg';
+// La persona en blanco y negro y la manga a color (scripts/acento.mjs).
+import foto from '../assets/fotos/acento/media-manga.jpg';
 import Icono from './Icono.astro';
 import { NEGOCIO, wa } from '../data/negocio';
 ---
@@ -28,7 +29,7 @@ import { NEGOCIO, wa } from '../data/negocio';
 
     <figure class="hero__media">
       <div class="marco hero__marco" data-parallax="0.05">
-        <div class="foto hero__foto">
+        <div class="foto foto--acento hero__foto">
           <Picture
             src={foto}
             formats={['avif']}

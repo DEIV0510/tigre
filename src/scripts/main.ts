@@ -179,6 +179,138 @@ mapa?.querySelector('[data-mapa-cargar]')?.addEventListener('click', () => {
   mapa.prepend(iframe);
 });
 
+/* ---------- Cierre de una cuadrícula: la última tarjeta (Instagram, «¿Buscas otra perforación?»)
+   ocupa las columnas que quedan libres en la última fila ---------- */
+function cerrarFila(lista: HTMLElement) {
+  const cierre = lista.querySelector<HTMLElement>(':scope > [data-cierre]');
+  if (!cierre) return;
+  // Si la sección todavía no se pintó (content-visibility), el valor llega como «repeat(4, …)».
+  const estilo = getComputedStyle(lista);
+  const pistas = estilo.gridTemplateColumns;
+  const repetidas = /repeat\((\d+)/.exec(pistas);
+  const cols = estilo.display !== 'grid' ? 0 : repetidas ? Number(repetidas[1]) : pistas.split(' ').filter(Boolean).length;
+  if (cols < 2) {
+    cierre.style.gridColumn = '';
+    cierre.classList.remove('en-fila');
+    return;
+  }
+  const n = Array.from(lista.children).filter((el) => el !== cierre && getComputedStyle(el).display !== 'none').length;
+  const resto = n % cols ? cols - (n % cols) : 0;
+  if (cierre.dataset.cierre === 'tarjeta') {
+    // Tarjeta: si la fila está llena, va sola en la siguiente.
+    cierre.style.gridColumn = resto > 1 ? `span ${resto}` : '';
+    cierre.classList.toggle('en-fila', resto > 1);
+  } else {
+    // Franja: si la fila está llena, ocupa una fila entera (lo define el CSS); si comparte fila,
+    // pasa a tarjeta del alto de la fila.
+    cierre.style.gridColumn = resto ? `span ${resto}` : '';
+    cierre.classList.toggle('en-fila', resto > 0);
+  }
+}
+const listasConCierre = Array.from(document.querySelectorAll<HTMLElement>('[data-cierre]'))
+  .map((c) => c.parentElement)
+  .filter((l): l is HTMLElement => !!l);
+listasConCierre.forEach(cerrarFila);
+let temporizadorCierre = 0;
+window.addEventListener('resize', () => {
+  clearTimeout(temporizadorCierre);
+  temporizadorCierre = window.setTimeout(() => listasConCierre.forEach(cerrarFila), 120);
+});
+
+/* ---------- Ver los trabajos por zona (tatuajes y piercings) ---------- */
+const filtros = new Map<string, (zona: string) => void>();
+document.querySelectorAll<HTMLElement>('[data-zonas]').forEach((barra) => {
+  const lista = document.getElementById(barra.dataset.zonas || '');
+  if (!lista) return;
+  const botones = Array.from(barra.querySelectorAll<HTMLButtonElement>('[data-zona]'));
+  const items = Array.from(lista.querySelectorAll<HTMLElement>(':scope > [data-zonas-item]'));
+  const aviso = barra.querySelector<HTMLElement>('[data-zonas-aviso]');
+  const cuenta = document.querySelector<HTMLElement>(`[data-zonas-cuenta="${lista.id}"]`);
+  const verMas = document.querySelector<HTMLButtonElement>(`[data-ver-mas][aria-controls="${lista.id}"]`);
+  barra.hidden = false;
+
+  function aplicar(zona: string) {
+    let n = 0;
+    items.forEach((li) => {
+      const entra = !zona || (li.dataset.zonasItem || '').split(' ').includes(zona);
+      li.hidden = !entra;
+      if (entra) n++;
+    });
+    lista!.classList.toggle('filtrada', !!zona);
+    botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.zona === zona)));
+    // «Ver más» solo tiene sentido con todos los trabajos y la lista sin abrir.
+    if (verMas) verMas.hidden = !!zona || lista!.classList.contains('abierta');
+    const texto = `${n} ${n === 1 ? 'trabajo' : 'trabajos'}`;
+    if (cuenta) cuenta.textContent = texto;
+    const nombre = botones.find((b) => b.dataset.zona === zona)?.firstChild?.textContent?.trim() || '';
+    if (aviso) aviso.textContent = `${nombre}: ${texto}`;
+    // En el celular la fila se desliza: vuelve al inicio.
+    lista!.scrollLeft = 0;
+    cerrarFila(lista!);
+  }
+  botones.forEach((b) => b.addEventListener('click', () => aplicar(b.dataset.zona || '')));
+  filtros.set(lista.id, (zona) => {
+    aplicar(zona);
+    botones.find((b) => b.dataset.zona === zona)?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  });
+});
+
+/* ---------- Submenús de la cabecera y del menú del celular ---------- */
+const desplegables = Array.from(document.querySelectorAll<HTMLElement>('[data-desp]'));
+function cerrarDesplegables(excepto?: HTMLElement) {
+  desplegables.forEach((d) => {
+    if (d === excepto) return;
+    d.classList.remove('abierto');
+    d.querySelector('[data-desp-boton]')?.setAttribute('aria-expanded', 'false');
+  });
+}
+desplegables.forEach((d) => {
+  const btn = d.querySelector<HTMLButtonElement>('[data-desp-boton]');
+  btn?.addEventListener('click', () => {
+    const abrir = !d.classList.contains('abierto');
+    cerrarDesplegables(d);
+    d.classList.toggle('abierto', abrir);
+    btn.setAttribute('aria-expanded', String(abrir));
+  });
+  // Al elegir una opción, la lista se esconde aunque el cursor siga encima (vuelve al salir).
+  d.querySelectorAll('.nav__sub a').forEach((a) => a.addEventListener('click', () => d.classList.add('elegido')));
+  d.addEventListener('mouseleave', () => d.classList.remove('elegido'));
+  d.addEventListener('focusout', (e) => {
+    if (!d.contains(e.relatedTarget as Node | null)) cerrarDesplegables();
+  });
+  d.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !d.classList.contains('abierto')) return;
+    cerrarDesplegables();
+    btn?.focus();
+  });
+});
+document.addEventListener('click', (e) => {
+  if (!(e.target as HTMLElement).closest('[data-desp]')) cerrarDesplegables();
+});
+document.querySelectorAll<HTMLButtonElement>('[data-desp-movil]').forEach((btn) => {
+  const sub = document.getElementById(btn.getAttribute('aria-controls') || '');
+  btn.addEventListener('click', () => {
+    const abrir = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(abrir));
+    if (sub) sub.hidden = !abrir;
+  });
+});
+// Un enlace de zona filtra la lista y baja hasta la barra de zonas.
+document.querySelectorAll<HTMLAnchorElement>('[data-zona-ir]').forEach((a) => {
+  const [listaId, zona = ''] = (a.dataset.zonaIr || '').split(':');
+  const filtrar = filtros.get(listaId);
+  const barra = document.querySelector<HTMLElement>(`[data-zonas="${listaId}"]`);
+  if (!filtrar || !barra) return;
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    filtrar(zona);
+    cerrarDesplegables();
+    (document.activeElement as HTMLElement | null)?.blur();
+    // Después de que el menú del celular se cierre (su clic corre a continuación).
+    requestAnimationFrame(() => barra.scrollIntoView({ behavior: reducido.matches ? 'auto' : 'smooth', block: 'start' }));
+  });
+});
+
 /* ---------- «Ver más» (galería de tatuajes y líneas de la tienda) ---------- */
 document.querySelectorAll<HTMLButtonElement>('[data-ver-mas]').forEach((boton) => {
   const lista = document.getElementById(boton.getAttribute('aria-controls') || '');
@@ -190,6 +322,7 @@ document.querySelectorAll<HTMLButtonElement>('[data-ver-mas]').forEach((boton) =
     lista.classList.add('abierta');
     boton.setAttribute('aria-expanded', 'true');
     boton.hidden = true;
+    cerrarFila(lista);
     // El foco pasa a lo primero que aparece, para seguir desde ahí.
     const primero = ocultos[0];
     if (!primero) return;

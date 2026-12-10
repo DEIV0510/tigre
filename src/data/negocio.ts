@@ -68,8 +68,8 @@ export const MAPS = {
 
 export const NAV = [
   { href: '#inicio', texto: 'Inicio' },
-  { href: '#tatuajes', texto: 'Tatuajes' },
-  { href: '#piercings', texto: 'Piercings' },
+  { href: '#tatuajes', texto: 'Tatuajes', sub: 'tatuajes' },
+  { href: '#piercings', texto: 'Piercings', sub: 'piercings' },
   { href: '#perfumes', texto: 'Perfumes' },
   { href: '#insumos', texto: 'Insumos' },
   { href: '#accesorios', texto: 'Accesorios' },

@@ -3,6 +3,10 @@ import { Image } from 'astro:assets';
 import logo from '../assets/marca/logo-tigre.webp';
 import Icono from './Icono.astro';
 import { NAV, REDES, NEGOCIO, wa } from '../data/negocio';
+import { SUBMENUS } from '../data/zonas';
+
+// Tatuajes y Piercings despliegan sus zonas (pedido del cliente, 2026-12-10).
+const sub = (n: (typeof NAV)[number]) => ('sub' in n ? SUBMENUS[n.sub] : null);
 ---
 <header class="cabecera" data-cabecera>
   <div class="cabecera__in contenedor">
@@ -13,7 +17,22 @@ import { NAV, REDES, NEGOCIO, wa } from '../data/negocio';
 
     <nav class="nav" aria-label="Principal">
       <ul>
-        {NAV.map((n) => <li><a href={n.href} data-nav>{n.texto}</a></li>)}
+        {NAV.map((n) => {
+          const items = sub(n);
+          if (!items) return <li><a href={n.href} data-nav>{n.texto}</a></li>;
+          return (
+            <li class="nav__desp" data-desp>
+              <a href={n.href} data-nav>{n.texto}</a>
+              <button class="nav__abrir" type="button" aria-expanded="false" aria-controls={`desp-${n.sub}`} data-desp-boton>
+                <span class="sr">Ver {n.texto.toLowerCase()} por zona</span>
+                <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3" /></svg>
+              </button>
+              <ul class="nav__sub" id={`desp-${n.sub}`}>
+                {items.map((s) => <li><a href={s.href} data-zona-ir={s.ir || undefined}>{s.texto}</a></li>)}
+              </ul>
+            </li>
+          );
+        })}
       </ul>
     </nav>
 
@@ -32,11 +51,25 @@ import { NAV, REDES, NEGOCIO, wa } from '../data/negocio';
 <div class="menu-movil" id="menu-movil" data-menu hidden>
   <nav aria-label="Menú móvil">
     <ol class="menu-movil__lista">
-      {NAV.map((n, i) => (
-        <li>
-          <a href={n.href} data-menu-enlace><span class="menu-movil__num">{String(i + 1).padStart(2, '0')}</span><span class="display">{n.texto}</span></a>
-        </li>
-      ))}
+      {NAV.map((n, i) => {
+        const items = sub(n);
+        return (
+          <li class:list={{ 'menu-movil__desp': !!items }}>
+            <a href={n.href} data-menu-enlace><span class="menu-movil__num">{String(i + 1).padStart(2, '0')}</span><span class="display">{n.texto}</span></a>
+            {items && (
+              <>
+                <button class="menu-movil__abrir" type="button" aria-expanded="false" aria-controls={`movil-${n.sub}`} data-desp-movil>
+                  <span class="sr">Ver {n.texto.toLowerCase()} por zona</span>
+                  <i aria-hidden="true"></i>
+                </button>
+                <ul class="menu-movil__sub" id={`movil-${n.sub}`} hidden>
+                  {items.map((s) => <li><a href={s.href} data-zona-ir={s.ir || undefined}>{s.texto}</a></li>)}
+                </ul>
+              </>
+            )}
+          </li>
+        );
+      })}
     </ol>
   </nav>
   <div class="menu-movil__pie">
@@ -135,6 +168,63 @@ import { NAV, REDES, NEGOCIO, wa } from '../data/negocio';
   .nav a:hover::after,
   .nav a[aria-current='true']::after { transform: scaleX(1); transform-origin: left; }
 
+  /* ---------- Desplegable (zonas de tatuajes y piercings) ---------- */
+  .nav__desp { position: relative; display: flex; align-items: center; gap: 0.15rem; }
+  .nav__abrir {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 2rem;
+    margin-right: -0.4rem;
+    color: var(--texto-3);
+    transition: color 0.3s;
+  }
+  .nav__abrir svg { width: 0.6rem; height: 0.4rem; transition: transform 0.35s var(--ease); }
+  .nav__abrir[aria-expanded='true'] { color: var(--amarillo); }
+  .nav__abrir[aria-expanded='true'] svg { transform: rotate(180deg); }
+  .nav .nav__sub {
+    position: absolute;
+    top: calc(100% + 0.6rem);
+    left: -1.25rem;
+    display: grid;
+    gap: 0;
+    min-width: 13.5rem;
+    padding: 0.6rem 0;
+    background: rgba(10, 10, 10, 0.97);
+    border: 1px solid var(--linea-2);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-0.35rem);
+    transition: opacity 0.25s var(--ease), transform 0.35s var(--ease), visibility 0s 0.35s;
+  }
+  /* Puente invisible entre el enlace y la lista: el cursor no la cierra al bajar. */
+  .nav__sub::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 0.7rem; }
+  .nav__desp.abierto .nav__sub {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.25s var(--ease), transform 0.35s var(--ease);
+  }
+  @media (hover: hover) {
+    .nav__desp:hover:not(.elegido) .nav__sub {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition: opacity 0.25s var(--ease), transform 0.35s var(--ease);
+    }
+    .nav__desp:hover .nav__abrir { color: var(--blanco); }
+  }
+  .nav .nav__sub a {
+    padding: 0.6rem 1.25rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    white-space: nowrap;
+    color: var(--texto-2);
+  }
+  .nav .nav__sub a::after { left: 1.25rem; right: auto; width: 1.1rem; bottom: 0.35rem; }
+  .nav .nav__sub li:first-child a { color: var(--blanco); }
+  .nav .nav__sub li:first-child { border-bottom: 1px solid var(--linea); margin-bottom: 0.35rem; padding-bottom: 0.35rem; }
+
   .hamburguesa {
     position: relative;
     display: none;
@@ -207,6 +297,47 @@ import { NAV, REDES, NEGOCIO, wa } from '../data/negocio';
   }
   .menu-movil__lista a:hover .display,
   .menu-movil__lista a:focus-visible .display { color: var(--amarillo); transform: translateX(0.4rem); }
+  /* Zonas dentro del menú del celular: se abren con el botón «+». */
+  .menu-movil__desp { position: relative; }
+  .menu-movil__desp > a { padding-right: 3.5rem; }
+  .menu-movil__abrir {
+    position: absolute;
+    top: 0.55rem;
+    right: 0;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid var(--linea-2);
+  }
+  .menu-movil__abrir i::before,
+  .menu-movil__abrir i::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0.9rem;
+    height: 1.5px;
+    margin: -0.75px 0 0 -0.45rem;
+    background: var(--amarillo);
+    transition: transform 0.4s var(--ease);
+  }
+  .menu-movil__abrir i::after { transform: rotate(90deg); }
+  .menu-movil__abrir[aria-expanded='true'] i::after { transform: rotate(0deg); }
+  .menu-movil__sub {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.4rem;
+    padding: 0 0 1rem 2.15rem;
+  }
+  .menu-movil__lista .menu-movil__sub li { border: 0; opacity: 1; transform: none; }
+  .menu-movil__lista .menu-movil__sub a {
+    display: block;
+    padding-block: 0.6rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--texto-2);
+  }
+  .menu-movil__lista .menu-movil__sub li:first-child a { color: var(--blanco); }
   .menu-movil__num {
     font-size: 0.7rem;
     font-weight: 600;

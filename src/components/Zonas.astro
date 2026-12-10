@@ -1,0 +1,106 @@
+---
+// Barra para ver los trabajos por zona del cuerpo. Sin JS no aparece (se ven todos los trabajos).
+// La lista asociada marca cada elemento con data-zonas-item="zona1 zona2".
+import type { Zona } from '../data/zonas';
+
+interface Props {
+  id: string;
+  lista: string;
+  zonas: readonly (Zona & { cuenta: number })[];
+  total: number;
+  todos?: string;
+}
+const { id, lista, zonas, total, todos = 'Todos' } = Astro.props;
+---
+<div class="zonas" id={id} data-zonas={lista} hidden>
+  <p class="zonas__tit" id={`${id}-tit`}>Ver por zona</p>
+  <div class="zonas__lista" role="group" aria-labelledby={`${id}-tit`}>
+    <button class="zonas__btn" type="button" data-zona="" aria-pressed="true">{todos}<span class="zonas__n">{total}</span></button>
+    {zonas.map((z) => (
+      <button class="zonas__btn" type="button" data-zona={z.id} aria-pressed="false">{z.nombre}<span class="zonas__n">{z.cuenta}</span></button>
+    ))}
+  </div>
+  <p class="sr" aria-live="polite" data-zonas-aviso></p>
+</div>
+
+<style>
+  .zonas {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem 1.75rem;
+    margin-bottom: clamp(1.5rem, 2.6vw, 2.25rem);
+    border-bottom: 1px solid var(--linea);
+    scroll-margin-top: 1.75rem; /* se suma al scroll-padding-top del html (la cabecera) */
+  }
+  .zonas__tit {
+    flex: none;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--texto-3);
+  }
+  .zonas__lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 clamp(1.1rem, 2vw, 1.9rem);
+  }
+  .zonas__btn {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    padding-block: 0.85rem;
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--texto-2);
+    white-space: nowrap;
+    transition: color 0.3s;
+  }
+  .zonas__btn::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--amarillo);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.45s var(--ease);
+  }
+  .zonas__n {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    color: var(--texto-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .zonas__btn[aria-pressed='true'] { color: var(--blanco); }
+  .zonas__btn[aria-pressed='true']::after { transform: scaleX(1); transform-origin: left; }
+  .zonas__btn[aria-pressed='true'] .zonas__n { color: var(--amarillo); }
+  @media (hover: hover) {
+    .zonas__btn:hover { color: var(--blanco); }
+  }
+
+  /* Celular: la fila se desliza en horizontal (sin saltos de línea). */
+  @media (max-width: 767px) {
+    .zonas {
+      flex-direction: column;
+      align-items: flex-start; /* con «baseline» en columna, el margen negativo de la fila no se aplica */
+      gap: 0.25rem;
+    }
+    .zonas__lista {
+      flex-wrap: nowrap;
+      max-width: none;
+      width: calc(100% + 2 * var(--pad));
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-inline: calc(var(--pad) * -1);
+      padding-inline: var(--pad);
+    }
+    .zonas__lista::-webkit-scrollbar { display: none; }
+  }
+</style>

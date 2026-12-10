@@ -1,40 +1,49 @@
 ---
 import { Picture } from 'astro:assets';
-import mascota from '../assets/fotos/tatuajes/retrato-mascota.jpg';
-import cerezo from '../assets/fotos/tatuajes/cerezo-cuello.jpg';
-import columna from '../assets/fotos/tatuajes/lettering-columna.jpg';
-import mariposas from '../assets/fotos/tatuajes/mariposas-costillas.jpg';
-import alas from '../assets/fotos/tatuajes/alas-antebrazo.jpg';
-import flores from '../assets/fotos/tatuajes/flores-costado.jpg';
-import lettering from '../assets/fotos/tatuajes/lettering-mano.jpg';
-import palomas from '../assets/fotos/tatuajes/cuello-palomas.jpg';
-import planetas from '../assets/fotos/tatuajes/fine-line-planetas.jpg';
-import pareja from '../assets/fotos/tatuajes/fine-line-pareja.jpg';
-import blessed from '../assets/fotos/tatuajes/lettering-blessed.jpg';
-import manos from '../assets/fotos/tatuajes/manos-fine-line.jpg';
+import mascota from '../assets/fotos/acento/retrato-mascota.jpg';
+import cerezo from '../assets/fotos/acento/cerezo-cuello.jpg';
+import columna from '../assets/fotos/acento/lettering-columna.jpg';
+import mariposas from '../assets/fotos/acento/mariposas-costillas.jpg';
+import alas from '../assets/fotos/acento/alas-antebrazo.jpg';
+import flores from '../assets/fotos/acento/flores-costado.jpg';
+import lettering from '../assets/fotos/acento/lettering-mano.jpg';
+import palomas from '../assets/fotos/acento/cuello-palomas.jpg';
+import planetas from '../assets/fotos/acento/fine-line-planetas.jpg';
+import pareja from '../assets/fotos/acento/fine-line-pareja.jpg';
+import blessed from '../assets/fotos/acento/lettering-blessed.jpg';
+import manos from '../assets/fotos/acento/manos-fine-line.jpg';
+import mediaManga from '../assets/fotos/acento/media-manga.jpg';
+import ornamental from '../assets/fotos/acento/ornamental-flores.jpg';
 import Icono from './Icono.astro';
+import Zonas from './Zonas.astro';
+import { ZONAS_TATUAJE, type ZonaTatuaje } from '../data/zonas';
 import { REDES, wa } from '../data/negocio';
 
 const instagram = REDES.find((r) => r.id === 'instagram')!;
 // Trabajos reales del estudio (Instagram y fotos enviadas por el cliente). Los 8 primeros se ven
-// de entrada; el resto con «Ver más trabajos» (en el celular se deslizan todos).
-const trabajos = [
-  { foto: mascota, titulo: 'Retrato de mascota', detalle: 'En homenaje a Max · @bboygabreak', alt: 'Retrato realista de un perro shih tzu dentro de un círculo, tatuado en el antebrazo.' },
-  { foto: cerezo, titulo: 'Cerezo y kanji', detalle: 'Cuello', alt: 'Rama de cerezo en flor con kanji, a color, detrás de la oreja y en el cuello.', pos: '50% 40%' },
-  { foto: columna, titulo: 'Lettering', detalle: 'Columna', alt: 'Frase en letra cursiva a lo largo de la columna, con una rosa arriba.', pos: '50% 35%' },
-  { foto: mariposas, titulo: 'Mariposas', detalle: 'Costillas', alt: 'Cuatro mariposas en negro sobre el costado y las costillas.', pos: '55% 50%' },
-  { foto: alas, titulo: 'Alas y lettering', detalle: 'Antebrazo', alt: 'Tatuaje fino de alas con un nombre en letra cursiva, en el antebrazo, con la luz del estudio al fondo.' },
-  { foto: flores, titulo: 'Flores y caligrafía', detalle: 'Costado', alt: 'Flores en negro con caligrafía en rojo, en el costado.', pos: '50% 45%' },
-  { foto: lettering, titulo: 'Lettering', detalle: 'Dorso de la mano', alt: 'Lettering «Honeymoon» en el dorso de la mano; al fondo, el logo de Tigre en la pared del estudio.' },
-  { foto: palomas, titulo: 'Palomas y lettering', detalle: 'Cuello', alt: 'Palomas y una palabra en letra cursiva tatuadas en el cuello de un hombre.', pos: '50% 40%' },
-  { foto: planetas, titulo: 'Fine line', detalle: 'Hombro', alt: 'Luna, planeta y estrellas en línea fina sobre el hombro.', pos: '55% 45%' },
-  { foto: pareja, titulo: 'Fine line a juego', detalle: 'Antebrazos', alt: 'Dos antebrazos con tatuajes finos a juego de luna y estrellas.', pos: '50% 45%' },
-  { foto: blessed, titulo: 'Lettering «blessed»', detalle: 'Mano', alt: 'Palabra «blessed» en letra cursiva sobre el canto de la mano, con el logo de Tigre al fondo.', pos: '50% 50%' },
+// de entrada; el resto con «Ver más trabajos» (en el celular se deslizan todos). Las fotos llevan
+// la persona en blanco y negro y el tatuaje a color (scripts/acento.mjs). «zonas»: ver por zona.
+type Trabajo = { foto: ImageMetadata; titulo: string; detalle: string; alt: string; pos?: string; zonas: ZonaTatuaje[] };
+const trabajos: Trabajo[] = [
+  { foto: mascota, titulo: 'Retrato de mascota', detalle: 'En homenaje a Max · @bboygabreak', alt: 'Retrato realista de un perro shih tzu dentro de un círculo, tatuado en el antebrazo.', zonas: ['brazos'] },
+  { foto: cerezo, titulo: 'Cerezo y kanji', detalle: 'Cuello', alt: 'Rama de cerezo en flor con kanji, a color, detrás de la oreja y en el cuello.', pos: '50% 40%', zonas: ['cuello'] },
+  { foto: columna, titulo: 'Lettering', detalle: 'Columna', alt: 'Frase en letra cursiva a lo largo de la columna, con una rosa arriba.', pos: '50% 35%', zonas: ['espalda'] },
+  { foto: mariposas, titulo: 'Mariposas', detalle: 'Costillas', alt: 'Cuatro mariposas en negro sobre el costado y las costillas.', pos: '55% 50%', zonas: ['espalda'] },
+  { foto: alas, titulo: 'Alas y lettering', detalle: 'Antebrazo', alt: 'Tatuaje fino de alas con un nombre en letra cursiva, en el antebrazo, con la luz del estudio al fondo.', zonas: ['brazos'] },
+  { foto: flores, titulo: 'Flores y caligrafía', detalle: 'Costado', alt: 'Flores en negro con caligrafía en rojo, en el costado.', pos: '50% 45%', zonas: ['espalda'] },
+  { foto: lettering, titulo: 'Lettering', detalle: 'Dorso de la mano', alt: 'Lettering «Honeymoon» en el dorso de la mano; al fondo, el logo de Tigre en la pared del estudio.', zonas: ['manos'] },
+  { foto: palomas, titulo: 'Palomas y lettering', detalle: 'Cuello', alt: 'Palomas y una palabra en letra cursiva tatuadas en el cuello de un hombre.', pos: '50% 40%', zonas: ['cuello'] },
+  { foto: mediaManga, titulo: 'Media manga', detalle: 'Brazo · Realismo', alt: 'Media manga en realismo negro y gris: retrato de mujer con penacho, rosa y águila, tatuada en el brazo de una clienta.', zonas: ['mangas'] },
+  { foto: ornamental, titulo: 'Ornamental', detalle: 'Cadera', alt: 'Tatuaje ornamental de flores y hojas con una luna creciente, en la cadera.', zonas: ['espalda'] },
+  { foto: planetas, titulo: 'Fine line', detalle: 'Hombro', alt: 'Luna, planeta y estrellas en línea fina sobre el hombro.', pos: '55% 45%', zonas: ['brazos'] },
+  { foto: pareja, titulo: 'Fine line a juego', detalle: 'Antebrazos', alt: 'Dos antebrazos con tatuajes finos a juego de luna y estrellas.', pos: '50% 45%', zonas: ['brazos'] },
+  { foto: blessed, titulo: 'Lettering «blessed»', detalle: 'Mano', alt: 'Palabra «blessed» en letra cursiva sobre el canto de la mano, con el logo de Tigre al fondo.', pos: '50% 50%', zonas: ['manos'] },
   // Traía el nombre y la fecha de una persona: se publican tapados (scripts/imagenes.mjs, TAPADAS).
-  { foto: manos, titulo: 'Manos en fine line', detalle: 'Brazo', alt: 'Tatuaje en línea fina de una mano adulta que sostiene la mano de un bebé, con un corazón rojo, en el brazo. El nombre y la fecha están tapados con una franja negra.', pos: '50% 35%' },
+  { foto: manos, titulo: 'Manos en fine line', detalle: 'Brazo', alt: 'Tatuaje en línea fina de una mano adulta que sostiene la mano de un bebé, con un corazón rojo, en el brazo. El nombre y la fecha están tapados con una franja negra.', pos: '50% 35%', zonas: ['brazos'] },
 ];
 const VISIBLES = 8;
 const extra = trabajos.length - VISIBLES;
+const zonas = ZONAS_TATUAJE.map((z) => ({ ...z, cuenta: trabajos.filter((t) => t.zonas.includes(z.id)).length }));
 ---
 <section class="seccion experiencia" id="tatuajes" aria-labelledby="experiencia-titulo">
   <div class="contenedor">
@@ -47,12 +56,14 @@ const extra = trabajos.length - VISIBLES;
       </div>
     </header>
 
+    <Zonas id="tatuajes-zonas" lista="galeria-tatuajes" zonas={zonas} total={trabajos.length} />
+
     <ul class="galeria" id="galeria-tatuajes" aria-label="Trabajos de tatuaje del estudio">
       {trabajos.map((t, i) => (
-        <li class:list={['galeria__item', { extra: i >= VISIBLES }]} data-revelar>
+        <li class:list={['galeria__item', { extra: i >= VISIBLES }]} data-zonas-item={t.zonas.join(' ')} data-revelar>
           <figure>
             <div class="marco">
-              <div class="foto foto--viva" data-pos={t.pos}>
+              <div class="foto foto--viva foto--acento" data-pos={t.pos}>
                 <Picture src={t.foto} formats={['avif']} fallbackFormat="webp" widths={[300, 440, 600, 760]} sizes="(min-width: 1440px) 19rem, (min-width: 1024px) 22vw, (min-width: 640px) 30vw, 72vw" quality={56} alt={t.alt} loading="lazy" decoding="async" />
               </div>
             </div>
@@ -60,7 +71,7 @@ const extra = trabajos.length - VISIBLES;
           </figure>
         </li>
       ))}
-      <li class="galeria__item galeria__item--ig extra" data-revelar>
+      <li class="galeria__item galeria__item--ig extra" data-cierre data-revelar>
         <a class="galeria__ig" href={instagram.url} target="_blank" rel="noopener noreferrer">
           <Icono nombre="instagram" clase="galeria__ig-icono" />
           <span class="display galeria__ig-titulo">Más trabajos <br />en Instagram</span>
@@ -94,6 +105,10 @@ const extra = trabajos.length - VISIBLES;
   }
   .galeria__item { position: relative; }
   .galeria__item:nth-child(even) { top: var(--desfase); }
+  /* Con filtro por zona hay elementos ocultos en medio: el desfase cuenta solo los visibles.
+     (Si el navegador no entiende «of», la regla se ignora y la galería filtrada queda sin desfase.) */
+  .galeria.filtrada .galeria__item { top: 0; }
+  .galeria.filtrada .galeria__item:nth-child(even of :not([hidden])) { top: var(--desfase); }
   .galeria__item .foto { aspect-ratio: 3 / 4; }
   .foto[data-pos='50% 40%'] :global(img) { object-position: 50% 40%; }
   .foto[data-pos='50% 35%'] :global(img) { object-position: 50% 35%; }
@@ -101,8 +116,9 @@ const extra = trabajos.length - VISIBLES;
   .foto[data-pos='50% 45%'] :global(img) { object-position: 50% 45%; }
   .foto[data-pos='55% 45%'] :global(img) { object-position: 55% 45%; }
 
-  /* Con JS, los trabajos extra esperan al botón (sin JS se ven todos). */
-  :global(html.js) .galeria:not(.abierta) .extra { display: none; }
+  /* Con JS, los trabajos extra esperan al botón (sin JS se ven todos). Al filtrar se ven todos
+     los de esa zona. */
+  :global(html.js) .galeria:not(.abierta):not(.filtrada) .extra { display: none; }
   .galeria__mas { display: flex; justify-content: center; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
   .galeria__cuenta { opacity: 0.6; }
 
@@ -149,11 +165,13 @@ const extra = trabajos.length - VISIBLES;
     .galeria__ig:hover .galeria__ig-usuario :global(svg) { transform: translate(2px, -2px); }
   }
 
-  /* Con 12 trabajos (3 filas de 4 o 4 de 3), Instagram cierra la galería en una franja a lo ancho.
-     El margen deja pasar el desfase de las columnas pares de la fila anterior. */
+  /* Instagram cierra la galería: completa la última fila (el script le da el ancho que falta,
+     data-cierre) o, si la fila está llena, va en una franja a lo ancho. El margen deja pasar el
+     desfase de las columnas pares de la fila anterior. */
   @media (min-width: 640px) {
-    .galeria__item--ig { grid-column: 1 / -1; top: 0 !important; margin-top: var(--desfase); }
-    .galeria.abierta { padding-bottom: 0; }
+    .galeria__item--ig { display: flex; grid-column: 1 / -1; top: 0 !important; margin-top: var(--desfase); }
+    .galeria__item--ig .galeria__ig { flex: 1; }
+    .galeria.abierta, .galeria.filtrada { padding-bottom: 0; }
     .galeria__ig {
       aspect-ratio: auto;
       flex-direction: row;
@@ -163,12 +181,19 @@ const extra = trabajos.length - VISIBLES;
     }
     .galeria__ig-titulo { margin-right: auto; font-size: clamp(1.6rem, 2.6vw, 2.5rem); }
     .galeria__ig-titulo br { display: none; }
+    /* Comparte fila con fotos: tarjeta del alto de la fila (ícono arriba, título abajo). */
+    :global(.galeria__item--ig.en-fila) .galeria__ig { flex-direction: column; align-items: flex-start; justify-content: space-between; padding: clamp(1.25rem, 2vw, 2rem); }
+    :global(.galeria__item--ig.en-fila) .galeria__ig-titulo { font-size: clamp(2rem, 3vw, 3rem); }
+    :global(.galeria__item--ig.en-fila) .galeria__ig-titulo { margin-right: 0; }
+    :global(.galeria__item--ig.en-fila) .galeria__ig-titulo br { display: inline; }
   }
 
   @media (min-width: 640px) and (max-width: 1023px) {
     .galeria { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .galeria__item:nth-child(even) { top: 0; }
     .galeria__item:nth-child(3n + 2) { top: var(--desfase); }
+    .galeria.filtrada .galeria__item:nth-child(even of :not([hidden])) { top: 0; }
+    .galeria.filtrada .galeria__item:nth-child(3n + 2 of :not([hidden])) { top: var(--desfase); }
   }
 
   /* ---------- Móvil: todos los trabajos se deslizan en horizontal ---------- */
@@ -185,7 +210,7 @@ const extra = trabajos.length - VISIBLES;
     }
     .galeria::-webkit-scrollbar { display: none; }
     .galeria__item { flex: 0 0 72%; scroll-snap-align: start; top: 0 !important; }
-    :global(html.js) .galeria:not(.abierta) .extra { display: block; }
+    :global(html.js) .galeria:not(.abierta):not(.filtrada) .extra { display: block; }
     .galeria__mas { display: none; }
     .galeria :global(.pie-foto) { flex-direction: column; gap: 0.2rem; }
   }

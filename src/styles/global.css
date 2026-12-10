@@ -251,10 +251,15 @@ body::after {
   filter: grayscale(1) contrast(1.08) brightness(0.9);
   transition: filter 0.8s var(--ease), transform 1.4s var(--ease);
 }
+/* Tatuajes y piercings: la foto ya trae la persona en gris y el tatuaje o la joya a color
+   (scripts/acento.mjs); no lleva filtro. */
+.foto--acento img { filter: none; }
 @media (hover: hover) {
   .foto--viva:hover img,
   a:hover > .marco .foto--viva img,
   .tile:hover .foto--viva img { filter: grayscale(0) contrast(1.02) brightness(0.96); transform: scale(1.035); }
+  .foto--acento.foto--viva:hover img,
+  .tile:hover .foto--acento.foto--viva img { filter: none; }
 }
 /* Marcas de corte (guiño a la plancha de impresión / al esténcil). */
 .marcas {
@@ -301,25 +306,26 @@ body::after {
     contain-intrinsic-size: auto calc(var(--alto-estimado, 1400px) - 2 * var(--pad-seccion));
   }
 }
-/* Altos medidos con scripts/qa/capturas.mjs (2026-12-02; tienda con fotos el 2026-12-04). */
+/* Altos medidos con scripts/qa/capturas.mjs (2026-12-02; tienda con fotos el 2026-12-04; barra de
+   zonas en tatuajes y piercings el 2026-12-10). */
 #servicios { --alto-estimado: 1749px; }
-#tatuajes { --alto-estimado: 1607px; }
-#piercings { --alto-estimado: 2537px; }
+#tatuajes { --alto-estimado: 1691px; }
+#piercings { --alto-estimado: 2620px; }
 #perfumes { --alto-estimado: 1025px; }
 #insumos { --alto-estimado: 3884px; }
 #contacto { --alto-estimado: 923px; }
 @media (min-width: 640px) and (max-width: 1023px) {
   #servicios { --alto-estimado: 1983px; }
-  #tatuajes { --alto-estimado: 1670px; }
-  #piercings { --alto-estimado: 2319px; }
+  #tatuajes { --alto-estimado: 1788px; }
+  #piercings { --alto-estimado: 2436px; }
   #perfumes { --alto-estimado: 1615px; }
   #insumos { --alto-estimado: 3494px; }
   #contacto { --alto-estimado: 1200px; }
 }
 @media (max-width: 639px) {
   #servicios { --alto-estimado: 2200px; }
-  #tatuajes { --alto-estimado: 950px; }
-  #piercings { --alto-estimado: 1427px; }
+  #tatuajes { --alto-estimado: 1045px; }
+  #piercings { --alto-estimado: 1520px; }
   #perfumes { --alto-estimado: 1190px; }
   #insumos { --alto-estimado: 3711px; }
   #contacto { --alto-estimado: 1330px; }

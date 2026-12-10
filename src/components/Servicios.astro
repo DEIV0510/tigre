@@ -1,7 +1,8 @@
 ---
 import { Picture } from 'astro:assets';
-import fotoTatuajes from '../assets/fotos/tatuajes/ornamental-flores.jpg';
-import fotoPiercing from '../assets/fotos/piercings/piercing-ombligo.jpg';
+// Persona en blanco y negro; el tatuaje y la joya a color (scripts/acento.mjs).
+import fotoTatuajes from '../assets/fotos/acento/ornamental-flores.jpg';
+import fotoPiercing from '../assets/fotos/acento/piercing-ombligo.jpg';
 import Icono from './Icono.astro';
 import { NEGOCIO, wa } from '../data/negocio';
 ---
@@ -17,7 +18,7 @@ import { NEGOCIO, wa } from '../data/negocio';
       <!-- 01 Tatuajes -->
       <article class="tile tile--foto t1" data-revelar>
         <div class="marco">
-          <div class="foto foto--viva t1__foto">
+          <div class="foto foto--viva foto--acento t1__foto">
             <Picture src={fotoTatuajes} formats={['avif']} fallbackFormat="webp" widths={[400, 560, 760, 960, 1200]} sizes="(min-width: 1440px) 47rem, (min-width: 1024px) 55vw, (min-width: 640px) 90vw, calc(100vw - 2.5rem)" quality={52} alt="Tatuaje ornamental de flores y hojas con una luna creciente, en la cadera." loading="lazy" decoding="async" />
           </div>
         </div>
@@ -32,7 +33,7 @@ import { NEGOCIO, wa } from '../data/negocio';
       <!-- 02 Piercings -->
       <article class="tile tile--foto t2" data-revelar>
         <div class="marco">
-          <div class="foto foto--viva t2__foto">
+          <div class="foto foto--viva foto--acento t2__foto">
             <Picture src={fotoPiercing} formats={['avif']} fallbackFormat="webp" widths={[400, 560, 760, 960]} sizes="(min-width: 1440px) 33rem, (min-width: 1024px) 38vw, (min-width: 640px) 45vw, calc(100vw - 2.5rem)" quality={52} alt="Piercing de ombligo con joya de barra curva y piedra." loading="lazy" decoding="async" />
           </div>
         </div>
