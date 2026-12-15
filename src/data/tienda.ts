@@ -1,7 +1,7 @@
 // Productos con foto que mandó el cliente el 2026-12-03 (fotos en src/assets/fotos/tienda,
 // preparadas con scripts/imagenes.mjs). El nombre es el de la etiqueta o lo que se ve en la foto;
 // sin precios ni referencias inventadas: cada tarjeta abre WhatsApp preguntando por ese producto.
-export type Producto = { id: string; nombre: string; detalle?: string; alt: string };
+export type Producto = { id: string; nombre: string; detalle?: string; alt: string; tipo?: string };
 
 export const INSUMOS: Producto[] = [
   { id: 'vice-colors', nombre: 'Tintas Vice Colors', detalle: 'Frascos de 8,5 oz', alt: 'Tres frascos de tinta Vice Colors sobre una repisa de madera.' },
@@ -50,6 +50,36 @@ export const GORRAS: Producto[] = [
   { id: 'gorras-47', nombre: 'Gorras ’47', detalle: 'Visera curva', alt: 'Cuatro gorras ’47 de visera curva con logos de NY, LA y P.' },
   { id: 'gorras-monastery', nombre: 'Gorras Monastery', alt: 'Gorras negras y blancas de Monastery.' },
   { id: 'gorras-monograma', nombre: 'Gorras con monograma', alt: 'Dos gorras con estampado de monograma, una clara y otra color camel.' },
+];
+
+// Ropa (fotos del cliente, 2026-12-14: «Camiseta, buzo, buzo con capucha»). El nombre es lo que se
+// lee en el estampado y el detalle el color y el corte que se ven en la foto: sin tallas, marcas ni
+// precios inventados. Por confirmar con el cliente (ver docs/PENDIENTES.md).
+export const TIPOS_ROPA = [
+  { id: 'camisetas', nombre: 'Camisetas' },
+  { id: 'buzos', nombre: 'Buzos' },
+  { id: 'capucha', nombre: 'Buzos con capucha' },
+] as const;
+
+export const ROPA: Producto[] = [
+  // Camisetas
+  { id: 'camiseta-angel', tipo: 'camisetas', nombre: 'Camiseta Ángel', detalle: 'Negra · Sin mangas', alt: 'Camiseta negra sin mangas con un ángel niño de ojos vendados y manos en oración, sobre una alfombra gris.' },
+  { id: 'camiseta-saints', tipo: 'camisetas', nombre: 'Camiseta Saints', detalle: 'Negra · Sin mangas', alt: 'Camiseta negra sin mangas con la palabra Saints, una figura encapuchada de alas azules y la frase For only heaven.' },
+  { id: 'camiseta-never-abandon', tipo: 'camisetas', nombre: 'Camiseta Never Abandon', detalle: 'Verde · Sin mangas', alt: 'Camiseta verde oscuro sin mangas con un ángel y el texto Never abandon the light.' },
+  { id: 'camiseta-angel-demonio', tipo: 'camisetas', nombre: 'Camiseta Ángel y demonio', detalle: 'Negra · Sin mangas', alt: 'Camiseta negra sin mangas con un ángel de alas doradas que sostiene una lanza sobre un demonio rojo.' },
+  { id: 'camiseta-freedom', tipo: 'camisetas', nombre: 'Camiseta Freedom', detalle: 'Negra', alt: 'Camiseta negra con la palabra Freedom en letras de grafiti rosado y una mujer rubia con gafas azules.' },
+  { id: 'camiseta-blessed', tipo: 'camisetas', nombre: 'Camiseta Blessed', detalle: 'Negra', alt: 'Camiseta negra con la palabra Blessed en grafiti rosado y una mujer encapuchada en oración.' },
+  { id: 'camiseta-trust-the-journey', tipo: 'camisetas', nombre: 'Camiseta Trust the Journey', detalle: 'Negra', alt: 'Camiseta negra con una mujer de pelo rosado y alas de plumas rosadas; abajo, Trust the journey.' },
+  // Buzos
+  { id: 'buzo-faith', tipo: 'buzos', nombre: 'Buzo Faith', detalle: 'Beige', alt: 'Buzo beige con un ángel de alas blancas y la palabra Faith estampados en la espalda.' },
+  { id: 'buzo-rojo-cruz', tipo: 'buzos', nombre: 'Buzo con cruz', detalle: 'Rojo', alt: 'Buzo rojo con una cruz de joyas sobre unos labios en blanco y negro y letras blancas en las mangas.' },
+  { id: 'buzo-rojo-letras', tipo: 'buzos', nombre: 'Buzo con letras', detalle: 'Rojo · Cuello y mangas', alt: 'Buzo rojo liso con letras góticas blancas alrededor del cuello y a lo largo de las mangas.' },
+  // Buzos con capucha
+  { id: 'capucha-oppression', tipo: 'capucha', nombre: 'Buzo con capucha Oppression', detalle: 'Negro', alt: 'Buzo negro con capucha y una medusa y una cabeza de estatua estampadas, con la palabra Oppression.' },
+  { id: 'capucha-mystic', tipo: 'capucha', nombre: 'Buzo con capucha Mystic', detalle: 'Negro · Estampado en la manga', alt: 'Buzo negro doblado con la palabra Mystic y ramas de cerezo rosadas estampadas en la manga.' },
+  { id: 'capucha-blessed-by-chaos', tipo: 'capucha', nombre: 'Buzo con capucha Blessed by Chaos', detalle: 'Negro', alt: 'Buzo negro con capucha y una mujer de colores vivos con la lengua afuera; abajo, Blessed by Chaos.' },
+  { id: 'capucha-angels', tipo: 'capucha', nombre: 'Buzo con capucha Angels', detalle: 'Negro', alt: 'Buzo negro con capucha y una mujer con cuernos y halo sobre un círculo rojo, con la palabra Angels.' },
+  { id: 'capucha-monja', tipo: 'capucha', nombre: 'Buzo con capucha Monja', detalle: 'Negro · Estampado en la espalda', alt: 'Buzo negro con capucha y una monja tatuada que fuma, rodeada de letras góticas, en la espalda.' },
 ];
 
 /** Mensaje de WhatsApp para preguntar por un producto de la tienda. */

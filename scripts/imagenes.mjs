@@ -181,9 +181,27 @@ const TIENDA = [
   ['gorras-visera-plana', 9, 0.5, 0.25], ['gorras-47', 10, 0.5, 0.78], ['gorras-monastery', 12, 0.5, 0.5],
   ['gorras-monograma', 13, 0.5, 0.95],
 ];
+// ---------- Ropa: camisetas, buzos y buzos con capucha (cliente, 2026-12-14) ----------
+// En _material/dic15/r-NN.jpg (copias de Desktop/tigre, en el orden en que llegaron por WhatsApp).
+// Fotos verticales 9:16 sobre una alfombra gris; la prenda queda en el centro. Se recorta a 3:4 con
+// el punto de interés en [x, y] (0–1; y desplaza la caja hacia arriba o abajo).
+const ROPA = [
+  // Camisetas
+  ['camiseta-angel', 1, 0.5, 0.42], ['camiseta-saints', 2, 0.5, 0.56], ['camiseta-never-abandon', 3, 0.5, 0.5],
+  ['camiseta-angel-demonio', 4, 0.5, 0.36], ['camiseta-freedom', 5, 0.5, 0.62], ['camiseta-blessed', 6, 0.5, 0.46],
+  ['camiseta-trust-the-journey', 7, 0.5, 0.56],
+  // Buzos
+  ['buzo-faith', 8, 0.5, 0.2], ['buzo-rojo-cruz', 9, 0.5, 0.48], ['buzo-rojo-letras', 10, 0.5, 0.4],
+  // Buzos con capucha
+  ['capucha-oppression', 11, 0.5, 0.4], ['capucha-mystic', 12, 0.5, 0.7], ['capucha-blessed-by-chaos', 13, 0.5, 0.14],
+  ['capucha-angels', 14, 0.5, 0.14], ['capucha-monja', 15, 0.5, 0.06],
+];
+const fuentesTienda = [
+  ...TIENDA.map(([id, n, px, py]) => [id, path.join(MATERIAL, `dic03/d-${String(n).padStart(2, '0')}.jpg`), px, py]),
+  ...ROPA.map(([id, n, px, py]) => [id, path.join(MATERIAL, `dic15/r-${String(n).padStart(2, '0')}.jpg`), px, py]),
+];
 fs.mkdirSync('src/assets/fotos/tienda', { recursive: true });
-for (const [id, n, px = 0.5, py = 0.5] of TIENDA) {
-  const src = path.join(MATERIAL, `dic03/d-${String(n).padStart(2, '0')}.jpg`);
+for (const [id, src, px = 0.5, py = 0.5] of fuentesTienda) {
   const girada = await sharp(src).rotate().toBuffer();
   const { width: W, height: H } = await sharp(girada).metadata();
   // Caja 3:4 lo más grande posible dentro de la foto, desplazada según [px, py].

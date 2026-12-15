@@ -5,6 +5,7 @@
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Icono from './Icono.astro';
+import Zonas from './Zonas.astro';
 import { wa, waTexto, type Mensaje } from '../data/negocio';
 import { textoProducto, type Producto } from '../data/tienda';
 
@@ -21,8 +22,10 @@ interface Props {
   verTexto?: string;
   /** Columnas en tablet (por defecto 4); 3 deja 9 productos en filas completas. */
   colsTablet?: 3 | 4;
+  /** Barra para ver solo un tipo de producto (cada producto trae su `tipo`). Sin JS no aparece. */
+  filtro?: { id: string; tipos: readonly { id: string; nombre: string }[]; rotulo: string; todos: string };
 }
-const { id, num, nombre, detalle, cuenta, msg, productos, visibles = {}, verTexto, colsTablet = 4 } = Astro.props;
+const { id, num, nombre, detalle, cuenta, msg, productos, visibles = {}, verTexto, colsTablet = 4, filtro } = Astro.props;
 const total = productos.length;
 const vis = { d: visibles.d ?? total, t: visibles.t ?? total, m: visibles.m ?? total };
 const listaId = `lista-${id ?? nombre.toLowerCase().split(' ')[0]}`;
@@ -45,9 +48,21 @@ const foto = (pid: string) => {
     <a class="boton boton--sm vitrina__cta" href={wa(msg)} target="_blank" rel="noopener noreferrer" aria-label={`Consultar ${nombre.toLowerCase()} por WhatsApp`}>Consultar <Icono nombre="flecha" /></a>
   </header>
 
+  {filtro && (
+    <Zonas
+      id={filtro.id}
+      lista={listaId}
+      zonas={filtro.tipos.map((t) => ({ ...t, cuenta: productos.filter((p) => p.tipo === t.id).length }))}
+      total={total}
+      todos={filtro.todos}
+      rotulo={filtro.rotulo}
+      unidad="prenda|prendas"
+    />
+  )}
+
   <ul class="vitrina__lista" id={listaId} aria-label={nombre}>
     {productos.map((p, i) => (
-      <li class:list={{ 'oculto-d': i >= vis.d, 'oculto-t': i >= vis.t, 'oculto-m': i >= vis.m }} data-revelar>
+      <li class:list={{ 'oculto-d': i >= vis.d, 'oculto-t': i >= vis.t, 'oculto-m': i >= vis.m }} data-zonas-item={p.tipo} data-revelar>
         <a class="prod" href={waTexto(textoProducto(p))} target="_blank" rel="noopener noreferrer" aria-label={`Consultar por ${p.nombre}${p.detalle ? ` (${p.detalle})` : ''} en WhatsApp`}>
           <div class="foto">
             <Picture src={foto(p.id)} formats={['avif']} fallbackFormat="webp" widths={[240, 360, 480, 640]} sizes="(min-width: 1440px) 15rem, (min-width: 1024px) 18vw, (min-width: 640px) 23vw, 46vw" quality={58} alt={p.alt} loading="lazy" decoding="async" />
@@ -192,19 +207,21 @@ const foto = (pid: string) => {
 
   /* ---------- «Ver todos» ---------- */
   .vitrina__mas { display: none; justify-content: center; margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+  /* Con un tipo elegido o la lista abierta el botón se esconde: que no quede su margen vacío. */
+  .vitrina__mas:has(> [hidden]) { display: none !important; }
   @media (min-width: 1024px) {
-    :global(html.js) .vitrina__lista:not(.abierta) .oculto-d { display: none; }
+    :global(html.js) .vitrina__lista:not(.abierta):not(.filtrada) .oculto-d { display: none; }
     .vitrina__mas.mas-d { display: flex; }
   }
   @media (min-width: 640px) and (max-width: 1023px) {
     .vitrina__lista { --cols: 4; }
     .vitrina--t3 .vitrina__lista { --cols: 3; }
-    :global(html.js) .vitrina__lista:not(.abierta) .oculto-t { display: none; }
+    :global(html.js) .vitrina__lista:not(.abierta):not(.filtrada) .oculto-t { display: none; }
     .vitrina__mas.mas-t { display: flex; }
   }
   @media (max-width: 639px) {
     .vitrina__lista { --cols: 2; --g: 0.75rem; }
-    :global(html.js) .vitrina__lista:not(.abierta) .oculto-m { display: none; }
+    :global(html.js) .vitrina__lista:not(.abierta):not(.filtrada) .oculto-m { display: none; }
     .vitrina__mas.mas-m { display: flex; }
     .vitrina__mas .boton { width: 100%; }
     .vitrina__cab { grid-template-columns: 2rem minmax(0, 1fr); }

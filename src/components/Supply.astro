@@ -4,10 +4,11 @@ import logo from '../assets/marca/logo-tigre.webp';
 import Icono from './Icono.astro';
 import Vitrina from './Vitrina.astro';
 import { wa } from '../data/negocio';
-import { INSUMOS, JOYERIA, GORRAS } from '../data/tienda';
+import { INSUMOS, JOYERIA, ROPA, TIPOS_ROPA, GORRAS } from '../data/tienda';
 
 // Líneas de producto del PDF del negocio, con las fotos que mandó el cliente (2026-12-03).
-// Sin precios: cada producto se consulta por WhatsApp. Camisas y accesorios 420 aún sin fotos.
+// Sin precios: cada producto se consulta por WhatsApp. Ropa con fotos desde el 2026-12-14;
+// accesorios 420 aún sin fotos.
 ---
 <section class="seccion supply" id="insumos" aria-labelledby="supply-titulo">
   <div class="contenedor">
@@ -22,7 +23,7 @@ import { INSUMOS, JOYERIA, GORRAS } from '../data/tienda';
       <div class="supply__contenido">
         <p class="rotulo" data-revelar><b>05</b> Tienda · Supply</p>
         <h2 class="display supply__titulo" id="supply-titulo" data-revelar>Todo para<br />tatuar<span class="punto">.</span></h2>
-        <p class="lead" data-revelar>Insumos para tatuadores, joyería para piercing y streetwear. Toca un producto y te confirmamos disponibilidad por WhatsApp.</p>
+        <p class="lead" data-revelar>Insumos para tatuadores, joyería para piercing, ropa y gorras. Toca un producto y te confirmamos disponibilidad por WhatsApp.</p>
       </div>
     </div>
 
@@ -51,14 +52,27 @@ import { INSUMOS, JOYERIA, GORRAS } from '../data/tienda';
     />
 
     <Vitrina
-      id="accesorios"
+      id="ropa"
       num="03"
-      nombre="Gorras, camisas y accesorios 420"
+      nombre="Ropa"
+      detalle="Camisetas, buzos y buzos con capucha."
+      cuenta={`${ROPA.length} prendas`}
+      msg="ropa"
+      productos={ROPA}
+      visibles={{ d: 10, t: 8, m: 4 }}
+      verTexto={`Ver las ${ROPA.length} prendas`}
+      filtro={{ id: 'ropa-tipos', tipos: TIPOS_ROPA, rotulo: 'Ver por tipo', todos: 'Todas' }}
+    />
+
+    <Vitrina
+      id="accesorios"
+      num="04"
+      nombre="Gorras y accesorios 420"
       detalle="Streetwear y accesorios 420."
       msg="accesorios"
       productos={GORRAS}
     >
-      <p class="supply__aparte" data-revelar>¿Buscas camisas o accesorios 420? <a href={wa('accesorios')} target="_blank" rel="noopener noreferrer">Escríbenos</a> y te mostramos lo disponible.</p>
+      <p class="supply__aparte" data-revelar>¿Buscas accesorios 420? <a href={wa('accesorios')} target="_blank" rel="noopener noreferrer">Escríbenos</a> y te mostramos lo disponible.</p>
     </Vitrina>
 
     <div class="catalogo" data-revelar>

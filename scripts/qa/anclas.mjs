@@ -11,7 +11,7 @@ for (const [ancho, alto, movil] of TAMANOS) {
   const p = await ctx.newPage();
   await p.addInitScript(() => sessionStorage.setItem('tigre-intro', '1'));
   const res = [];
-  for (const id of ['tatuajes', 'piercings', 'perfumes', 'insumos', 'accesorios', 'contacto']) {
+  for (const id of ['tatuajes', 'piercings', 'perfumes', 'insumos', 'ropa', 'accesorios', 'contacto']) {
     await p.goto('http://localhost:5741/');
     await p.waitForTimeout(500);
     if (hamburguesa) { await p.click('[data-hamburguesa]'); await p.waitForTimeout(700); await p.click(`[data-menu-enlace][href="#${id}"]`); }

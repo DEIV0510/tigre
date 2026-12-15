@@ -9,11 +9,14 @@ interface Props {
   zonas: readonly (Zona & { cuenta: number })[];
   total: number;
   todos?: string;
+  /** Rótulo de la barra y cómo se cuenta lo que hay («trabajo|trabajos»). */
+  rotulo?: string;
+  unidad?: string;
 }
-const { id, lista, zonas, total, todos = 'Todos' } = Astro.props;
+const { id, lista, zonas, total, todos = 'Todos', rotulo = 'Ver por zona', unidad = 'trabajo|trabajos' } = Astro.props;
 ---
-<div class="zonas" id={id} data-zonas={lista} hidden>
-  <p class="zonas__tit" id={`${id}-tit`}>Ver por zona</p>
+<div class="zonas" id={id} data-zonas={lista} data-unidad={unidad} hidden>
+  <p class="zonas__tit" id={`${id}-tit`}>{rotulo}</p>
   <div class="zonas__lista" role="group" aria-labelledby={`${id}-tit`}>
     <button class="zonas__btn" type="button" data-zona="" aria-pressed="true">{todos}<span class="zonas__n">{total}</span></button>
     {zonas.map((z) => (

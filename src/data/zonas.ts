@@ -36,4 +36,11 @@ export const SUBMENUS = {
     { texto: 'Micro dermal', href: '#dermal', ir: '' },
     ...ZONAS_PIERCING.map((z) => ({ texto: z.nombre, href: '#piercings', ir: `lista-piercings:${z.id}` })),
   ],
+  // Ropa (cliente, 2026-12-14): los tipos de prenda; la lista es la de la tienda (Vitrina «ropa»).
+  ropa: [
+    { texto: 'Toda la ropa', href: '#ropa', ir: 'lista-ropa:' },
+    { texto: 'Camisetas', href: '#ropa', ir: 'lista-ropa:camisetas' },
+    { texto: 'Buzos', href: '#ropa', ir: 'lista-ropa:buzos' },
+    { texto: 'Buzos con capucha', href: '#ropa', ir: 'lista-ropa:capucha' },
+  ],
 } as const;

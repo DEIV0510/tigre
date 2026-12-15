@@ -230,7 +230,7 @@ window.addEventListener('resize', () => {
   temporizadorCierre = window.setTimeout(() => listasConCierre.forEach(cerrarFila), 120);
 });
 
-/* ---------- Ver los trabajos por zona (tatuajes y piercings) ---------- */
+/* ---------- Ver por zona o por tipo (trabajos de tatuajes y piercings, ropa de la tienda) ---------- */
 const filtros = new Map<string, (zona: string) => void>();
 document.querySelectorAll<HTMLElement>('[data-zonas]').forEach((barra) => {
   const lista = document.getElementById(barra.dataset.zonas || '');
@@ -240,6 +240,7 @@ document.querySelectorAll<HTMLElement>('[data-zonas]').forEach((barra) => {
   const aviso = barra.querySelector<HTMLElement>('[data-zonas-aviso]');
   const cuenta = document.querySelector<HTMLElement>(`[data-zonas-cuenta="${lista.id}"]`);
   const verMas = document.querySelector<HTMLButtonElement>(`[data-ver-mas][aria-controls="${lista.id}"]`);
+  const [uno, varios] = (barra.dataset.unidad || 'trabajo|trabajos').split('|');
   barra.hidden = false;
 
   function aplicar(zona: string) {
@@ -253,7 +254,7 @@ document.querySelectorAll<HTMLElement>('[data-zonas]').forEach((barra) => {
     botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.zona === zona)));
     // «Ver más» solo tiene sentido con todos los trabajos y la lista sin abrir.
     if (verMas) verMas.hidden = !!zona || lista!.classList.contains('abierta');
-    const texto = `${n} ${n === 1 ? 'trabajo' : 'trabajos'}`;
+    const texto = `${n} ${n === 1 ? uno : varios}`;
     if (cuenta) cuenta.textContent = texto;
     const nombre = botones.find((b) => b.dataset.zona === zona)?.firstChild?.textContent?.trim() || '';
     if (aviso) aviso.textContent = `${nombre}: ${texto}`;

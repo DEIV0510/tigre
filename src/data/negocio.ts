@@ -49,6 +49,7 @@ export const MENSAJES = {
   perfumes: 'Hola, quiero consultar los perfumes disponibles.',
   insumos: 'Hola, estoy interesado en insumos para tatuadores.',
   joyeria: 'Hola, quiero consultar la joyería para piercing disponible.',
+  ropa: 'Hola, quiero consultar la ropa disponible: camisetas y buzos.',
   accesorios: 'Hola, quiero conocer los accesorios disponibles.',
   catalogo: 'Hola, quiero ver el catálogo de insumos y accesorios.',
 } as const;
@@ -72,6 +73,7 @@ export const NAV = [
   { href: '#piercings', texto: 'Piercings', sub: 'piercings' },
   { href: '#perfumes', texto: 'Perfumes' },
   { href: '#insumos', texto: 'Insumos' },
+  { href: '#ropa', texto: 'Ropa', sub: 'ropa' },
   { href: '#accesorios', texto: 'Accesorios' },
   { href: '#contacto', texto: 'Contacto' },
 ] as const;
