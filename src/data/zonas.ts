@@ -50,5 +50,6 @@ export const SUBMENUS = {
     { texto: 'Cueros y blones', href: '#accesorios', ir: 'lista-accesorios:cueros' },
     { texto: 'Candelas', href: '#accesorios', ir: 'lista-accesorios:candelas' },
     { texto: 'Armadores y bongs', href: '#accesorios', ir: 'lista-accesorios:armadores' },
+    { texto: 'Vapes', href: '#vapes', ir: '' },
   ],
 } as const;

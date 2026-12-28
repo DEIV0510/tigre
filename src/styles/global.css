@@ -314,14 +314,14 @@ body::after {
 #tatuajes { --alto-estimado: 1691px; }
 #piercings { --alto-estimado: 2606px; }
 #perfumes { --alto-estimado: 1025px; }
-#insumos { --alto-estimado: 6511px; }
+#insumos { --alto-estimado: 7243px; }
 #contacto { --alto-estimado: 923px; }
 @media (min-width: 640px) and (max-width: 1023px) {
   #servicios { --alto-estimado: 1983px; }
   #tatuajes { --alto-estimado: 1762px; }
   #piercings { --alto-estimado: 2410px; }
   #perfumes { --alto-estimado: 1615px; }
-  #insumos { --alto-estimado: 5595px; }
+  #insumos { --alto-estimado: 6540px; }
   #contacto { --alto-estimado: 1200px; }
 }
 @media (max-width: 639px) {
@@ -329,7 +329,7 @@ body::after {
   #tatuajes { --alto-estimado: 1045px; }
   #piercings { --alto-estimado: 1520px; }
   #perfumes { --alto-estimado: 1188px; }
-  #insumos { --alto-estimado: 5977px; }
+  #insumos { --alto-estimado: 7350px; }
   #contacto { --alto-estimado: 1325px; }
 }
 .cabeza {

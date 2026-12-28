@@ -239,6 +239,9 @@ const ACC = [
   // Armadores y bongs
   ['armadores', 13, 0.5, 0.47, 1], ['bong-mario', 14, 0.5, 0.42, 1], ['bong-kuromi', 15, 0.5, 0.485, 1],
   ['bong-calavera', 16, 0.5, 0.39, 1],
+  // Vapes (a-01: cinco cajas en fila; un recorte por caja, de izquierda a derecha)
+  ['vape-ulit', 1, 0.273, 0.445, 0.62], ['vape-nexa', 1, 0.422, 0.46, 0.62], ['vape-flavor-beast', 1, 0.551, 0.48, 0.62],
+  ['vape-pacha-mama', 1, 0.695, 0.5, 0.62], ['vape-dojo', 1, 0.852, 0.543, 0.62],
 ];
 for (const [id, n, cx, cy, escala] of ACC) {
   const src = path.join(MATERIAL, `dic28/a-${String(n).padStart(2, '0')}.jpg`);

@@ -88,6 +88,17 @@ export const ACCESORIOS: Producto[] = [
   { id: 'bong-calavera', tipo: 'armadores', nombre: 'Bong calavera', detalle: 'Vidrio', alt: 'Bong de vidrio con la base en forma de calavera.' },
 ];
 
+// Vapes (foto del cliente, 2026-12-28: cinco cajas en fila; un recorte por caja). El nombre y los
+// puffs son los que se leen en cada caja; sin precios. Llevan nicotina: la sección avisa que la
+// venta es solo para mayores de edad.
+export const VAPES: Producto[] = [
+  { id: 'vape-ulit', nombre: 'Vape ULIT Shellet Plus', detalle: '60K puffs · Durazno mentolado', alt: 'Caja azul del vape desechable ULIT Shellet Plus, de 60K puffs, con banco de carga.' },
+  { id: 'vape-nexa', nombre: 'Vape NEXA PIX', detalle: '35000 puffs · Miami Mint', alt: 'Caja del vape NEXA PIX de 35000 puffs, sabor Miami Mint.' },
+  { id: 'vape-flavor-beast', nombre: 'Vape Flavor Beast', detalle: '50K puffs · Baja Green Dew', alt: 'Caja verde azulada del vape Flavor Beast Soda Series de 50K puffs, sabor Baja Green Dew.' },
+  { id: 'vape-pacha-mama', nombre: 'Vape Pacha Mama', detalle: '25K puffs · Juicy Mango', alt: 'Caja naranja del vape Pacha Mama de 25K puffs, sabor Juicy Mango.' },
+  { id: 'vape-dojo', nombre: 'Vape Dojo Sphere S', detalle: '40K puffs · Georgia Peach', alt: 'Caja rosada del vape Dojo Sphere S de 40K puffs, sabor Georgia Peach.' },
+];
+
 // Ropa (fotos del cliente, 2026-12-14: «Camiseta, buzo, buzo con capucha»). El nombre es lo que se
 // lee en el estampado y el detalle el color y el corte que se ven en la foto: sin tallas, marcas ni
 // precios inventados. Por confirmar con el cliente (ver docs/PENDIENTES.md).

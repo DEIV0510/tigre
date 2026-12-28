@@ -51,6 +51,7 @@ export const MENSAJES = {
   joyeria: 'Hola, quiero consultar la joyería para piercing disponible.',
   ropa: 'Hola, quiero consultar la ropa disponible: camisetas y buzos.',
   gorras: 'Hola, quiero consultar las gorras disponibles.',
+  vapes: 'Hola, quiero consultar los vapes disponibles.',
   accesorios: 'Hola, quiero conocer los accesorios 420 disponibles.',
   catalogo: 'Hola, quiero ver el catálogo de insumos y accesorios.',
 } as const;

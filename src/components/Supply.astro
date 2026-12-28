@@ -4,11 +4,11 @@ import logo from '../assets/marca/logo-tigre.webp';
 import Icono from './Icono.astro';
 import Vitrina from './Vitrina.astro';
 import { wa } from '../data/negocio';
-import { INSUMOS, JOYERIA, ROPA, TIPOS_ROPA, GORRAS, ACCESORIOS, TIPOS_ACC } from '../data/tienda';
+import { INSUMOS, JOYERIA, ROPA, TIPOS_ROPA, GORRAS, ACCESORIOS, TIPOS_ACC, VAPES } from '../data/tienda';
 
 // Líneas de producto del PDF del negocio, con las fotos que mandó el cliente (2026-12-03).
 // Sin precios: cada producto se consulta por WhatsApp. Ropa con fotos desde el 2026-12-14 y
-// accesorios 420 desde el 2026-12-28.
+// accesorios 420 y vapes desde el 2026-12-28.
 ---
 <section class="seccion supply" id="insumos" aria-labelledby="supply-titulo">
   <div class="contenedor">
@@ -87,6 +87,18 @@ import { INSUMOS, JOYERIA, ROPA, TIPOS_ROPA, GORRAS, ACCESORIOS, TIPOS_ACC } fro
       filtro={{ id: 'acc-tipos', tipos: TIPOS_ACC, rotulo: 'Ver por tipo', todos: 'Todos', unidad: 'producto|productos' }}
     >
       <p class="supply__aparte" data-revelar>¿Buscas otro accesorio 420? <a href={wa('accesorios')} target="_blank" rel="noopener noreferrer">Escríbenos</a> y te mostramos lo disponible.</p>
+    </Vitrina>
+
+    <Vitrina
+      id="vapes"
+      num="06"
+      nombre="Vapes"
+      detalle="Vapes de sabores."
+      cuenta={`${VAPES.length} modelos`}
+      msg="vapes"
+      productos={VAPES}
+    >
+      <p class="supply__aparte" data-revelar>Productos con nicotina: venta solo a mayores de edad.</p>
     </Vitrina>
 
     <div class="catalogo" data-revelar>
