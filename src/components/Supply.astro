@@ -4,11 +4,11 @@ import logo from '../assets/marca/logo-tigre.webp';
 import Icono from './Icono.astro';
 import Vitrina from './Vitrina.astro';
 import { wa } from '../data/negocio';
-import { INSUMOS, JOYERIA, ROPA, TIPOS_ROPA, GORRAS } from '../data/tienda';
+import { INSUMOS, JOYERIA, ROPA, TIPOS_ROPA, GORRAS, ACCESORIOS, TIPOS_ACC } from '../data/tienda';
 
 // Líneas de producto del PDF del negocio, con las fotos que mandó el cliente (2026-12-03).
-// Sin precios: cada producto se consulta por WhatsApp. Ropa con fotos desde el 2026-12-14;
-// accesorios 420 aún sin fotos.
+// Sin precios: cada producto se consulta por WhatsApp. Ropa con fotos desde el 2026-12-14 y
+// accesorios 420 desde el 2026-12-28.
 ---
 <section class="seccion supply" id="insumos" aria-labelledby="supply-titulo">
   <div class="contenedor">
@@ -65,14 +65,28 @@ import { INSUMOS, JOYERIA, ROPA, TIPOS_ROPA, GORRAS } from '../data/tienda';
     />
 
     <Vitrina
-      id="accesorios"
+      id="gorras"
       num="04"
-      nombre="Gorras y accesorios 420"
-      detalle="Streetwear y accesorios 420."
-      msg="accesorios"
+      nombre="Gorras"
+      detalle="Visera plana y curva, con logos y monogramas."
+      cuenta={`${GORRAS.length} modelos`}
+      msg="gorras"
       productos={GORRAS}
+    />
+
+    <Vitrina
+      id="accesorios"
+      num="05"
+      nombre="Accesorios 420"
+      detalle="Cueros y blones, candelas, armadores y bongs."
+      cuenta={`${ACCESORIOS.length} productos`}
+      msg="accesorios"
+      productos={ACCESORIOS}
+      visibles={{ d: 10, t: 8, m: 4 }}
+      verTexto={`Ver los ${ACCESORIOS.length} accesorios`}
+      filtro={{ id: 'acc-tipos', tipos: TIPOS_ACC, rotulo: 'Ver por tipo', todos: 'Todos', unidad: 'producto|productos' }}
     >
-      <p class="supply__aparte" data-revelar>¿Buscas accesorios 420? <a href={wa('accesorios')} target="_blank" rel="noopener noreferrer">Escríbenos</a> y te mostramos lo disponible.</p>
+      <p class="supply__aparte" data-revelar>¿Buscas otro accesorio 420? <a href={wa('accesorios')} target="_blank" rel="noopener noreferrer">Escríbenos</a> y te mostramos lo disponible.</p>
     </Vitrina>
 
     <div class="catalogo" data-revelar>

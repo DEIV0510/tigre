@@ -19,7 +19,7 @@ export const REGLAS = [
       'X-Frame-Options': 'DENY',
       'Content-Security-Policy': "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'none'",
       'Referrer-Policy': 'strict-origin-when-cross-origin',
-      'Permissions-Policy': 'accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), browsing-topics=(), interest-cohort=()',
+      'Permissions-Policy': 'accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()',
       // Sin Cross-Origin-Opener-Policy «same-origin»: con ella Chrome cambia de proceso al cargar
       // y Lighthouse/PageSpeed pierden la traza (NO_NAVSTART). El sitio no tiene sesión ni datos
       // que aislar; ver docs/SEGURIDAD.md.

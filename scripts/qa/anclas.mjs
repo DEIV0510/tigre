@@ -11,10 +11,16 @@ for (const [ancho, alto, movil] of TAMANOS) {
   const p = await ctx.newPage();
   await p.addInitScript(() => sessionStorage.setItem('tigre-intro', '1'));
   const res = [];
-  for (const id of ['tatuajes', 'piercings', 'perfumes', 'insumos', 'ropa', 'accesorios', 'contacto']) {
+  for (const id of ['tatuajes', 'piercings', 'perfumes', 'insumos', 'ropa', 'gorras', 'accesorios', 'contacto']) {
     await p.goto('http://localhost:5741/');
     await p.waitForTimeout(500);
-    if (hamburguesa) { await p.click('[data-hamburguesa]'); await p.waitForTimeout(700); await p.click(`[data-menu-enlace][href="#${id}"]`); }
+    // «gorras» solo está en el submenú de Ropa; el resto, en el primer nivel.
+    const enSub = id === 'gorras';
+    if (hamburguesa) {
+      await p.click('[data-hamburguesa]'); await p.waitForTimeout(700);
+      if (enSub) { await p.click('[data-desp-movil][aria-controls="movil-ropa"]'); await p.waitForTimeout(300); await p.click('#movil-ropa a[href="#gorras"]'); }
+      else await p.click(`[data-menu-enlace][href="#${id}"]`);
+    } else if (enSub) { await p.hover('.nav a[href="#ropa"]'); await p.waitForTimeout(300); await p.click('#desp-ropa a[href="#gorras"]'); }
     else await p.click(`.nav a[href="#${id}"]`);
     await p.waitForTimeout(2200);
     const top = await p.evaluate((id) => Math.round(document.getElementById(id).getBoundingClientRect().top), id);

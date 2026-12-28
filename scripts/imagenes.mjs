@@ -218,6 +218,46 @@ for (const [id, src, px = 0.5, py = 0.5] of fuentesTienda) {
   console.log(`${salida}: ${info.width}×${info.height} ${(info.size / 1024).toFixed(0)} KB`);
 }
 
+// ---------- Accesorios 420: cueros y blones, candelas, armadores y bongs (cliente, 2026-12-28) ----------
+// En _material/dic28/a-NN.jpg (copias de Desktop/tigre, en el orden de llegada). Hay fotos
+// horizontales (1280×720) con 2 o 3 productos: de cada una salen tantas tarjetas como productos, con
+// un recorte 3:4 centrado en cada uno. [id, foto, cx, cy, escala]: cx y cy = centro del recorte (0–1
+// de la foto) y escala = tamaño de la caja respecto a la más grande que cabe (1 = toda).
+const ACC = [
+  // Cueros y blones
+  ['cueros-tusi-mango', 2, 0.5, 0.43, 0.85],
+  ['cueros-ocb-organico', 3, 0.27, 0.5, 1], ['cueros-ocb-premium-filtros', 3, 0.685, 0.5, 1],
+  ['cueros-raw-black', 4, 0.29, 0.5, 1], ['cueros-raw-classic', 7, 0.5, 0.46, 1],
+  ['cueros-gorilla-lila', 5, 0.221, 0.52, 0.75], ['cueros-gorilla-fucsia', 5, 0.521, 0.52, 0.75],
+  ['cueros-gorilla-verde', 5, 0.8125, 0.52, 0.75],
+  ['cueros-ocb-premium', 9, 0.275, 0.5, 1], ['cueros-ocb-canamo', 9, 0.685, 0.5, 1],
+  ['blones-salpicon', 6, 0.5, 0.43, 1], ['blunt-wrap-platinum', 8, 0.5, 0.41, 1],
+  // Candelas
+  ['candelas-clipper', 10, 0.5, 0.49, 1], ['candela-revolver', 11, 0.47, 0.45, 0.9],
+  ['candela-dorada', 12, 0.211, 0.5, 0.72], ['candela-renault', 12, 0.49, 0.5, 0.8],
+  ['candela-iron-man', 12, 0.795, 0.5, 0.72],
+  // Armadores y bongs
+  ['armadores', 13, 0.5, 0.47, 1], ['bong-mario', 14, 0.5, 0.42, 1], ['bong-kuromi', 15, 0.5, 0.485, 1],
+  ['bong-calavera', 16, 0.5, 0.39, 1],
+];
+for (const [id, n, cx, cy, escala] of ACC) {
+  const src = path.join(MATERIAL, `dic28/a-${String(n).padStart(2, '0')}.jpg`);
+  const girada = await sharp(src).rotate().toBuffer();
+  const { width: W, height: H } = await sharp(girada).metadata();
+  const w0 = Math.min(W, Math.round((H * 3) / 4));
+  const w = Math.round(w0 * escala);
+  const h = Math.round((w * 4) / 3);
+  const left = Math.max(0, Math.min(W - w, Math.round(cx * W - w / 2)));
+  const top = Math.max(0, Math.min(H - h, Math.round(cy * H - h / 2)));
+  const salida = `src/assets/fotos/tienda/${id}.jpg`;
+  const info = await sharp(girada)
+    .extract({ left, top, width: w, height: h })
+    .resize({ width: 1200, withoutEnlargement: true })
+    .jpeg({ quality: 88, mozjpeg: true })
+    .toFile(salida);
+  console.log(`${salida}: ${info.width}×${info.height} ${(info.size / 1024).toFixed(0)} KB`);
+}
+
 // ---------- Imagen para redes (Open Graph 1200×630) ----------
 // Izquierda: la media manga en blanco y negro. Derecha: el logo sobre negro. Sin texto añadido:
 // el logo ya trae el nombre.

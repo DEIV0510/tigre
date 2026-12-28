@@ -23,7 +23,7 @@ interface Props {
   /** Columnas en tablet (por defecto 4); 3 deja 9 productos en filas completas. */
   colsTablet?: 3 | 4;
   /** Barra para ver solo un tipo de producto (cada producto trae su `tipo`). Sin JS no aparece. */
-  filtro?: { id: string; tipos: readonly { id: string; nombre: string }[]; rotulo: string; todos: string };
+  filtro?: { id: string; tipos: readonly { id: string; nombre: string }[]; rotulo: string; todos: string; unidad?: string };
 }
 const { id, num, nombre, detalle, cuenta, msg, productos, visibles = {}, verTexto, colsTablet = 4, filtro } = Astro.props;
 const total = productos.length;
@@ -56,7 +56,7 @@ const foto = (pid: string) => {
       total={total}
       todos={filtro.todos}
       rotulo={filtro.rotulo}
-      unidad="prenda|prendas"
+      unidad={filtro.unidad ?? 'prenda|prendas'}
     />
   )}
 

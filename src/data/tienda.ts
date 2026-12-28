@@ -52,6 +52,42 @@ export const GORRAS: Producto[] = [
   { id: 'gorras-monograma', nombre: 'Gorras con monograma', alt: 'Dos gorras con estampado de monograma, una clara y otra color camel.' },
 ];
 
+// Accesorios 420 (fotos del cliente, 2026-12-28: «Cueros y blones, Candelas, Armadores y bongs»).
+// El nombre es el que se lee en el empaque o lo que se ve en la foto; sin precios ni tamaños
+// inventados. De una misma foto con varios productos salen varias tarjetas (un recorte por producto).
+export const TIPOS_ACC = [
+  { id: 'cueros', nombre: 'Cueros y blones' },
+  { id: 'candelas', nombre: 'Candelas' },
+  { id: 'armadores', nombre: 'Armadores y bongs' },
+] as const;
+
+export const ACCESORIOS: Producto[] = [
+  // Cueros y blones
+  { id: 'cueros-tusi-mango', tipo: 'cueros', nombre: 'Cueros Tusi y Mango', detalle: 'Cajas exhibidoras', alt: 'Dos cajas exhibidoras de cueros, una rosada con la palabra Tusi y otra de colores con la palabra Mango.' },
+  { id: 'cueros-ocb-organico', tipo: 'cueros', nombre: 'Cueros OCB Organic Hemp', detalle: '1 1/4 · Con filtros', alt: 'Paquete crema de cueros OCB Organic Hemp 1 1/4 con filtros.' },
+  { id: 'cueros-ocb-premium-filtros', tipo: 'cueros', nombre: 'Cueros OCB Premium', detalle: '1 1/4 · Con filtros', alt: 'Paquete negro de cueros OCB Premium 1 1/4 con filtros.' },
+  { id: 'cueros-ocb-premium', tipo: 'cueros', nombre: 'Cueros OCB Premium', detalle: '1 1/4', alt: 'Paquete negro de cueros OCB Premium 1 1/4.' },
+  { id: 'cueros-ocb-canamo', tipo: 'cueros', nombre: 'Cueros OCB Cáñamo Orgánico', detalle: '1 1/4', alt: 'Paquete color kraft de cueros OCB de cáñamo orgánico 1 1/4.' },
+  { id: 'cueros-raw-black', tipo: 'cueros', nombre: 'Cueros RAW Black', detalle: 'Classic · Single Wide', alt: 'Paquete negro de cueros RAW Black Classic Single Wide, atado con un hilo.' },
+  { id: 'cueros-raw-classic', tipo: 'cueros', nombre: 'Cueros RAW Classic', detalle: 'Single Wide', alt: 'Paquete color kraft de cueros RAW Classic Single Wide, en su envoltorio de plástico.' },
+  { id: 'cueros-gorilla-lila', tipo: 'cueros', nombre: 'Cueros Gorilla Rolling Stars', detalle: 'Lila · 50 hojas', alt: 'Paquete lila de cueros Gorilla Rolling Stars con un gorila en la tapa.' },
+  { id: 'cueros-gorilla-fucsia', tipo: 'cueros', nombre: 'Cueros Gorilla Rolling Stars', detalle: 'Fucsia · 50 hojas', alt: 'Paquete fucsia de cueros Gorilla Rolling Stars con un gorila con gafas.' },
+  { id: 'cueros-gorilla-verde', tipo: 'cueros', nombre: 'Cueros Gorilla Rolling Stars', detalle: 'Verde · 50 hojas', alt: 'Paquete verde de cueros Gorilla Rolling Stars con un gorila de gafas rojas.' },
+  { id: 'blones-salpicon', tipo: 'cueros', nombre: 'Blones Papers Salpicón', detalle: 'Mix Fruits · 1 1/4', alt: 'Caja alta de Blones Papers, sabor Salpicón Mix Fruits, con frutas estampadas.' },
+  { id: 'blunt-wrap-platinum', tipo: 'cueros', nombre: 'Blunt Wrap Double Platinum', detalle: 'Chocolate y Bubble Gum', alt: 'Dos cajas de Blunt Wrap Double Platinum, una de chocolate y otra de bubble gum.' },
+  // Candelas
+  { id: 'candelas-clipper', tipo: 'candelas', nombre: 'Candelas Clipper', detalle: 'Reutilizables', alt: 'Exhibidor amarillo con cuatro encendedores Clipper reutilizables de distintos diseños.' },
+  { id: 'candela-revolver', tipo: 'candelas', nombre: 'Candela revólver', detalle: 'Metálica', alt: 'Encendedor metálico con forma de revólver y empuñadura negra, sobre una funda de cuero.' },
+  { id: 'candela-dorada', tipo: 'candelas', nombre: 'Candela dorada', detalle: 'Metálica · Con relieve', alt: 'Encendedor metálico dorado con una figura femenina en relieve.' },
+  { id: 'candela-renault', tipo: 'candelas', nombre: 'Candela Renault', detalle: 'Metálica · Con relieve', alt: 'Encendedor metálico abierto con un auto de carreras Renault en relieve.' },
+  { id: 'candela-iron-man', tipo: 'candelas', nombre: 'Candela Iron Man', detalle: 'Metálica · Negra', alt: 'Encendedor metálico negro con la máscara de Iron Man.' },
+  // Armadores y bongs
+  { id: 'armadores', tipo: 'armadores', nombre: 'Armadores', detalle: 'Tres modelos', alt: 'Tres armadores sobre una superficie negra: uno blanco con base de aluminio, uno negro y uno rosado.' },
+  { id: 'bong-mario', tipo: 'armadores', nombre: 'Bong Mario', detalle: 'Figura', alt: 'Bong con forma de Mario, con gorra roja, que sostiene una cazoleta verde.' },
+  { id: 'bong-kuromi', tipo: 'armadores', nombre: 'Bong Kuromi', detalle: 'Figura', alt: 'Bong morado con forma de Kuromi, con cuernos y un tubo de vidrio.' },
+  { id: 'bong-calavera', tipo: 'armadores', nombre: 'Bong calavera', detalle: 'Vidrio', alt: 'Bong de vidrio con la base en forma de calavera.' },
+];
+
 // Ropa (fotos del cliente, 2026-12-14: «Camiseta, buzo, buzo con capucha»). El nombre es lo que se
 // lee en el estampado y el detalle el color y el corte que se ven en la foto: sin tallas, marcas ni
 // precios inventados. Por confirmar con el cliente (ver docs/PENDIENTES.md).

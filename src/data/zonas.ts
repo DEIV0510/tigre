@@ -42,5 +42,13 @@ export const SUBMENUS = {
     { texto: 'Camisetas', href: '#ropa', ir: 'lista-ropa:camisetas' },
     { texto: 'Buzos', href: '#ropa', ir: 'lista-ropa:buzos' },
     { texto: 'Buzos con capucha', href: '#ropa', ir: 'lista-ropa:capucha' },
+    { texto: 'Gorras', href: '#gorras', ir: '' },
+  ],
+  // Accesorios 420 (cliente, 2026-12-28).
+  accesorios: [
+    { texto: 'Todos los accesorios', href: '#accesorios', ir: 'lista-accesorios:' },
+    { texto: 'Cueros y blones', href: '#accesorios', ir: 'lista-accesorios:cueros' },
+    { texto: 'Candelas', href: '#accesorios', ir: 'lista-accesorios:candelas' },
+    { texto: 'Armadores y bongs', href: '#accesorios', ir: 'lista-accesorios:armadores' },
   ],
 } as const;
